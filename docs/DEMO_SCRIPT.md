@@ -23,7 +23,7 @@
 
 **Visual:** Title slide / repo name / hackathon badge.  
 **Voiceover:**  
-> "This is the Voice Distress Monitor for Perfios × IIT Bombay Techfest 2026, Problem 1.  
+> "This is SvaraGuard for Perfios × IIT Bombay Techfest 2026, Problem 1.\
 > We detect vocal distress in real time from streaming audio — no transcripts, no ASR.  
 > The system runs on frozen WavLM features with a safety-critical decision layer that irreversibly hands off to a human when sustained distress is detected."
 
@@ -99,7 +99,7 @@
 
 **Visual:** Repo URL, team, hackathon tag.  
 **Voiceover:**  
-> "Voice Distress Monitor — real-time, voice-only, safety-latched.  
+> "SvaraGuard — real-time, voice-only, safety-latched.\
 > All code, frozen artifacts, and evaluation reports are in the repository.  
 > Thank you."
 

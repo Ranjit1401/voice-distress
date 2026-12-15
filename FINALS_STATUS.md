@@ -1,5 +1,11 @@
 # FINALS_STATUS — SvaraGuard (Team Decoders)
 
+> **OUTDATED (snapshot from 2026-12-14).** Since then "Balanced" mode was removed
+> (Safety-first is the only mode: thr_extreme 0.85, thr_high 0.5908, smooth_w 3,
+> latch_k 3), the audio quality gate, matched-text pair test, demo files and ECE were
+> added, and the telephony docs were corrected to "test subset". For current numbers see
+> `README.md` §7.1–§7.3 and §8.3.
+
 Perfios × Techfest finals, Theme 1, Problem 1. Status as of 2026-12-14.
 
 Repository: `C:\MyProjects\voice-distress`. The code and docs call the system **"Voice Distress Monitor"**; the name "SvaraGuard" does not appear anywhere in the repository.
