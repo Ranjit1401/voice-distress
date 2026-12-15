@@ -1,0 +1,13 @@
+{
+  "best_layer_arousal": "layer_07",
+  "best_layer_valence": "avg_3_9",
+  "best_layer_state": "avg_3_9",
+  "CCC_arousal": 0.6873,
+  "CCC_valence": 0.6631,
+  "UAR_state": 0.7394,
+  "distress_threshold": 0.5908,
+  "distress_recall": 0.7676,
+  "distress_false_alarm_test": 0.0937,
+  "UAR_state_ravdess": 0.684,
+  "UAR_state_cremad": 0.7403
+}

@@ -1,0 +1,662 @@
+{
+  "protocol": {
+    "note": "Validation only; test split never selected. Full-training candidates evaluated on combined validation (same 1306 clips for every model).",
+    "production_threshold_fixed": 0.5908,
+    "bootstrap_reps": 2000,
+    "seed": 42,
+    "warning": "Only 13 CREMA-unseen and 17 combined validation speakers exist; speaker-cluster intervals are rough. C=0.003 was selected in Step 6 using this same validation data, so the corrected interval is NOT independent confirmatory evidence."
+  },
+  "counts_and_separation": {
+    "full_train": {
+      "clips": 6112,
+      "speakers": 79
+    },
+    "regimeA_train": {
+      "clips": 4607,
+      "speakers": 79
+    },
+    "train_val_speaker_overlap": 0,
+    "crema_seen": {
+      "clips": 754,
+      "speakers": 13
+    },
+    "crema_unseen": {
+      "clips": 312,
+      "speakers": 13
+    },
+    "crema_val_all": {
+      "clips": 1066,
+      "speakers": 13
+    },
+    "ravdess_val": {
+      "clips": 240,
+      "speakers": 4
+    },
+    "combined_val": {
+      "clips": 1306,
+      "speakers": 17
+    }
+  },
+  "far_cap_production_val": 0.10022779043280182,
+  "full_training_candidates": {
+    "production_C0.1": {
+      "UAR": {
+        "crema_seen": 0.6871794871794871,
+        "crema_unseen": 0.689102564102564,
+        "crema_val_all": 0.6877289377289376,
+        "ravdess_val": 0.6753472222222223,
+        "combined_val": 0.6875436710661774
+      },
+      "per_class_recall_combined_val": {
+        "angry": {
+          "recall": 0.7336448598130841,
+          "support": 214
+        },
+        "calm": {
+          "recall": 0.8578431372549019,
+          "support": 204
+        },
+        "cooperative": {
+          "recall": 0.705607476635514,
+          "support": 214
+        },
+        "distressed": {
+          "recall": 0.6355140186915887,
+          "support": 214
+        },
+        "resigned": {
+          "recall": 0.5747663551401869,
+          "support": 214
+        },
+        "stressed": {
+          "recall": 0.6178861788617886,
+          "support": 246
+        }
+      },
+      "distress_at_fixed_0.5908": {
+        "threshold": 0.5908,
+        "recall": 0.6892523364485982,
+        "FAR": 0.10022779043280182,
+        "precision": 0.7702349869451697,
+        "confusion": {
+          "TP": 295,
+          "FP": 88,
+          "TN": 790,
+          "FN": 133
+        }
+      },
+      "sweep_at_far_targets": {
+        "FAR<=0.0200": {
+          "threshold": 0.9444054961204529,
+          "recall": 0.42757009345794394,
+          "exact_FAR_achieved": 0.018223234624145785,
+          "precision": 0.9195979899497487,
+          "confusion": {
+            "TP": 183,
+            "FP": 16,
+            "TN": 862,
+            "FN": 245
+          }
+        },
+        "FAR<=0.0500": {
+          "threshold": 0.8534265160560608,
+          "recall": 0.5420560747663551,
+          "exact_FAR_achieved": 0.0489749430523918,
+          "precision": 0.8436363636363636,
+          "confusion": {
+            "TP": 232,
+            "FP": 43,
+            "TN": 835,
+            "FN": 196
+          }
+        },
+        "FAR<=0.1000": {
+          "threshold": 0.6051079630851746,
+          "recall": 0.6869158878504673,
+          "exact_FAR_achieved": 0.09567198177676538,
+          "precision": 0.7777777777777778,
+          "confusion": {
+            "TP": 294,
+            "FP": 84,
+            "TN": 794,
+            "FN": 134
+          }
+        },
+        "FAR<=0.1002": {
+          "threshold": 0.5917375087738037,
+          "recall": 0.6892523364485982,
+          "exact_FAR_achieved": 0.10022779043280182,
+          "precision": 0.7702349869451697,
+          "confusion": {
+            "TP": 295,
+            "FP": 88,
+            "TN": 790,
+            "FN": 133
+          }
+        },
+        "FAR<=0.1500": {
+          "threshold": 0.3495001792907715,
+          "recall": 0.7780373831775701,
+          "exact_FAR_achieved": 0.1480637813211845,
+          "precision": 0.7192224622030238,
+          "confusion": {
+            "TP": 333,
+            "FP": 130,
+            "TN": 748,
+            "FN": 95
+          }
+        },
+        "FAR<=0.2000": {
+          "threshold": 0.22170773148536682,
+          "recall": 0.8504672897196262,
+          "exact_FAR_achieved": 0.1970387243735763,
+          "precision": 0.6778398510242085,
+          "confusion": {
+            "TP": 364,
+            "FP": 173,
+            "TN": 705,
+            "FN": 64
+          }
+        }
+      },
+      "at_production_FAR_constraint": {
+        "threshold": 0.5917375087738037,
+        "recall": 0.6892523364485982,
+        "exact_FAR_achieved": 0.10022779043280182,
+        "precision": 0.7702349869451697,
+        "confusion": {
+          "TP": 295,
+          "FP": 88,
+          "TN": 790,
+          "FN": 133
+        }
+      }
+    },
+    "candidate_C0.003": {
+      "UAR": {
+        "crema_seen": 0.6977564102564102,
+        "crema_unseen": 0.6762820512820511,
+        "crema_val_all": 0.6923076923076924,
+        "ravdess_val": 0.7005208333333334,
+        "combined_val": 0.694210911322967
+      },
+      "per_class_recall_combined_val": {
+        "angry": {
+          "recall": 0.7336448598130841,
+          "support": 214
+        },
+        "calm": {
+          "recall": 0.8529411764705882,
+          "support": 204
+        },
+        "cooperative": {
+          "recall": 0.7149532710280374,
+          "support": 214
+        },
+        "distressed": {
+          "recall": 0.6121495327102804,
+          "support": 214
+        },
+        "resigned": {
+          "recall": 0.6214953271028038,
+          "support": 214
+        },
+        "stressed": {
+          "recall": 0.6300813008130082,
+          "support": 246
+        }
+      },
+      "distress_at_fixed_0.5908": {
+        "threshold": 0.5908,
+        "recall": 0.6004672897196262,
+        "FAR": 0.0683371298405467,
+        "precision": 0.8107255520504731,
+        "confusion": {
+          "TP": 257,
+          "FP": 60,
+          "TN": 818,
+          "FN": 171
+        }
+      },
+      "sweep_at_far_targets": {
+        "FAR<=0.0200": {
+          "threshold": 0.8180315494537354,
+          "recall": 0.37616822429906543,
+          "exact_FAR_achieved": 0.0193621867881549,
+          "precision": 0.9044943820224719,
+          "confusion": {
+            "TP": 161,
+            "FP": 17,
+            "TN": 861,
+            "FN": 267
+          }
+        },
+        "FAR<=0.0500": {
+          "threshold": 0.6699218153953552,
+          "recall": 0.530373831775701,
+          "exact_FAR_achieved": 0.04783599088838269,
+          "precision": 0.8438661710037175,
+          "confusion": {
+            "TP": 227,
+            "FP": 42,
+            "TN": 836,
+            "FN": 201
+          }
+        },
+        "FAR<=0.1000": {
+          "threshold": 0.4827529788017273,
+          "recall": 0.7009345794392523,
+          "exact_FAR_achieved": 0.09908883826879271,
+          "precision": 0.7751937984496124,
+          "confusion": {
+            "TP": 300,
+            "FP": 87,
+            "TN": 791,
+            "FN": 128
+          }
+        },
+        "FAR<=0.1002": {
+          "threshold": 0.47796714305877686,
+          "recall": 0.7079439252336449,
+          "exact_FAR_achieved": 0.10022779043280182,
+          "precision": 0.7749360613810742,
+          "confusion": {
+            "TP": 303,
+            "FP": 88,
+            "TN": 790,
+            "FN": 125
+          }
+        },
+        "FAR<=0.1500": {
+          "threshold": 0.38386300206184387,
+          "recall": 0.7780373831775701,
+          "exact_FAR_achieved": 0.14464692482915717,
+          "precision": 0.7239130434782609,
+          "confusion": {
+            "TP": 333,
+            "FP": 127,
+            "TN": 751,
+            "FN": 95
+          }
+        },
+        "FAR<=0.2000": {
+          "threshold": 0.3113292157649994,
+          "recall": 0.8387850467289719,
+          "exact_FAR_achieved": 0.1958997722095672,
+          "precision": 0.6760828625235404,
+          "confusion": {
+            "TP": 359,
+            "FP": 172,
+            "TN": 706,
+            "FN": 69
+          }
+        }
+      },
+      "at_production_FAR_constraint": {
+        "threshold": 0.47796714305877686,
+        "recall": 0.7079439252336449,
+        "exact_FAR_achieved": 0.10022779043280182,
+        "precision": 0.7749360613810742,
+        "confusion": {
+          "TP": 303,
+          "FP": 88,
+          "TN": 790,
+          "FN": 125
+        }
+      }
+    },
+    "candidate_C0.01": {
+      "UAR": {
+        "crema_seen": 0.6897435897435896,
+        "crema_unseen": 0.701923076923077,
+        "crema_val_all": 0.6938339438339439,
+        "ravdess_val": 0.7005208333333334,
+        "combined_val": 0.6962683865431286
+      },
+      "per_class_recall_combined_val": {
+        "angry": {
+          "recall": 0.7289719626168224,
+          "support": 214
+        },
+        "calm": {
+          "recall": 0.8431372549019608,
+          "support": 204
+        },
+        "cooperative": {
+          "recall": 0.7336448598130841,
+          "support": 214
+        },
+        "distressed": {
+          "recall": 0.6308411214953271,
+          "support": 214
+        },
+        "resigned": {
+          "recall": 0.602803738317757,
+          "support": 214
+        },
+        "stressed": {
+          "recall": 0.6382113821138211,
+          "support": 246
+        }
+      },
+      "distress_at_fixed_0.5908": {
+        "threshold": 0.5908,
+        "recall": 0.6612149532710281,
+        "FAR": 0.07061503416856492,
+        "precision": 0.8202898550724638,
+        "confusion": {
+          "TP": 283,
+          "FP": 62,
+          "TN": 816,
+          "FN": 145
+        }
+      },
+      "sweep_at_far_targets": {
+        "FAR<=0.0200": {
+          "threshold": 0.8619391918182373,
+          "recall": 0.39485981308411217,
+          "exact_FAR_achieved": 0.0193621867881549,
+          "precision": 0.9086021505376344,
+          "confusion": {
+            "TP": 169,
+            "FP": 17,
+            "TN": 861,
+            "FN": 259
+          }
+        },
+        "FAR<=0.0500": {
+          "threshold": 0.7057119011878967,
+          "recall": 0.5584112149532711,
+          "exact_FAR_achieved": 0.0489749430523918,
+          "precision": 0.8475177304964538,
+          "confusion": {
+            "TP": 239,
+            "FP": 43,
+            "TN": 835,
+            "FN": 189
+          }
+        },
+        "FAR<=0.1000": {
+          "threshold": 0.5091448426246643,
+          "recall": 0.7126168224299065,
+          "exact_FAR_achieved": 0.09567198177676538,
+          "precision": 0.7840616966580977,
+          "confusion": {
+            "TP": 305,
+            "FP": 84,
+            "TN": 794,
+            "FN": 123
+          }
+        },
+        "FAR<=0.1002": {
+          "threshold": 0.4996930956840515,
+          "recall": 0.7172897196261683,
+          "exact_FAR_achieved": 0.10022779043280182,
+          "precision": 0.7772151898734178,
+          "confusion": {
+            "TP": 307,
+            "FP": 88,
+            "TN": 790,
+            "FN": 121
+          }
+        },
+        "FAR<=0.1500": {
+          "threshold": 0.37713393568992615,
+          "recall": 0.7967289719626168,
+          "exact_FAR_achieved": 0.1492027334851936,
+          "precision": 0.722457627118644,
+          "confusion": {
+            "TP": 341,
+            "FP": 131,
+            "TN": 747,
+            "FN": 87
+          }
+        },
+        "FAR<=0.2000": {
+          "threshold": 0.271042138338089,
+          "recall": 0.8598130841121495,
+          "exact_FAR_achieved": 0.19817767653758542,
+          "precision": 0.6789667896678967,
+          "confusion": {
+            "TP": 368,
+            "FP": 174,
+            "TN": 704,
+            "FN": 60
+          }
+        }
+      },
+      "at_production_FAR_constraint": {
+        "threshold": 0.4996930956840515,
+        "recall": 0.7172897196261683,
+        "exact_FAR_achieved": 0.10022779043280182,
+        "precision": 0.7772151898734178,
+        "confusion": {
+          "TP": 307,
+          "FP": 88,
+          "TN": 790,
+          "FN": 121
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "production": {
+      "path": "models\\wavlm_state.joblib",
+      "already_existed": true,
+      "steps": [
+        "StandardScaler",
+        "LogisticRegression"
+      ],
+      "C": 0.1,
+      "classes": [
+        "angry",
+        "calm",
+        "cooperative",
+        "distressed",
+        "resigned",
+        "stressed"
+      ],
+      "classes_match_production": true,
+      "input_dim": 768,
+      "sha256": "1823e53b6ae137788a7f6e984910e9586d9b44fd1bf120055eaa0c8fda154e5f"
+    },
+    "candidate_C0.003_existing": {
+      "path": "models\\step6_candidate_wavlm_state_C0.003.joblib",
+      "already_existed": true,
+      "steps": [
+        "StandardScaler",
+        "LogisticRegression"
+      ],
+      "C": 0.003,
+      "classes": [
+        "angry",
+        "calm",
+        "cooperative",
+        "distressed",
+        "resigned",
+        "stressed"
+      ],
+      "classes_match_production": true,
+      "input_dim": 768,
+      "sha256": "19c3d70025e14a0a5deee95cf9b68b8173b403f9ac84e4bd725a67d520179c3b"
+    },
+    "candidate_C0.01": {
+      "path": "models\\step6_candidate_wavlm_state_C0.01.joblib",
+      "already_existed": true,
+      "steps": [
+        "StandardScaler",
+        "LogisticRegression"
+      ],
+      "C": 0.01,
+      "classes": [
+        "angry",
+        "calm",
+        "cooperative",
+        "distressed",
+        "resigned",
+        "stressed"
+      ],
+      "classes_match_production": true,
+      "input_dim": 768,
+      "sha256": "ad7960b3317b79c977b9d867857295b004ec6a7ba9d69a6c3f43380c15db3dc9"
+    }
+  },
+  "regimeA_refit_verification_max_abs_diff_vs_step6": {
+    "0.003": 0.0,
+    "0.1": 0.0
+  },
+  "corrected_bootstrap_regimeA_C003_vs_C01baseline": {
+    "crema_unseen": {
+      "comparison": "RegimeA_C0.003 minus RegimeA_C0.1_baseline",
+      "n_speakers": 13,
+      "speakers": [
+        "crema_1007",
+        "crema_1012",
+        "crema_1017",
+        "crema_1031",
+        "crema_1035",
+        "crema_1045",
+        "crema_1050",
+        "crema_1055",
+        "crema_1059",
+        "crema_1074",
+        "crema_1077",
+        "crema_1080",
+        "crema_1082"
+      ],
+      "repetitions": 2000,
+      "replicates_all_six_classes": 2000,
+      "replicates_with_absent_class": 0,
+      "min_classes_per_speaker": 6,
+      "speakers_missing_a_class": [],
+      "point_diff_full_subset": 0.06410256410256421,
+      "corrected": {
+        "mean_diff": 0.06418589743589743,
+        "ci95": [
+          0.01602564102564108,
+          0.11217948717948717
+        ],
+        "pct_positive": 0.996
+      },
+      "old_step6_method_same_resamples": {
+        "mean_diff": 0.06418589743589743,
+        "ci95": [
+          0.01602564102564108,
+          0.11217948717948717
+        ],
+        "pct_positive": 0.996
+      },
+      "method": "speaker-cluster bootstrap; corrected macro recall over classes represented in each replicate (identical represented set for both models)",
+      "step6_reported_interval": [
+        0.01602564102564108,
+        0.11217948717948717
+      ],
+      "step6_reported_mean_diff": 0.06418589743589743
+    },
+    "combined_val": {
+      "comparison": "RegimeA_C0.003 minus RegimeA_C0.1_baseline",
+      "n_speakers": 17,
+      "speakers": [
+        "crema_1007",
+        "crema_1012",
+        "crema_1017",
+        "crema_1031",
+        "crema_1035",
+        "crema_1045",
+        "crema_1050",
+        "crema_1055",
+        "crema_1059",
+        "crema_1074",
+        "crema_1077",
+        "crema_1080",
+        "crema_1082",
+        "rav_17",
+        "rav_18",
+        "rav_19",
+        "rav_20"
+      ],
+      "repetitions": 2000,
+      "replicates_all_six_classes": 2000,
+      "replicates_with_absent_class": 0,
+      "min_classes_per_speaker": 6,
+      "speakers_missing_a_class": [],
+      "point_diff_full_subset": 0.019888678820817796,
+      "corrected": {
+        "mean_diff": 0.01985445072447126,
+        "ci95": [
+          0.0024915334899952846,
+          0.03906230959305661
+        ],
+        "pct_positive": 0.9915
+      },
+      "old_step6_method_same_resamples": {
+        "mean_diff": 0.01985445072447126,
+        "ci95": [
+          0.0024915334899952846,
+          0.03906230959305661
+        ],
+        "pct_positive": 0.9915
+      },
+      "method": "speaker-cluster bootstrap; corrected macro recall over classes represented in each replicate (identical represented set for both models)",
+      "step6_reported_interval": [
+        0.0024915334899952846,
+        0.03906230959305661
+      ],
+      "step6_reported_mean_diff": 0.01985445072447126
+    }
+  },
+  "bootstrap_audit": "Step 6 speaker_bootstrap averaged diag/max(rowsum,1) over all six classes, assigning recall 0 to classes absent from a resample. Corrected version averages only over represented classes (same set for both paired models). Impact here: every validation speaker covers all 6 states in both subsets, so no replicate can miss a class (counts reported per subset); corrected and old intervals therefore coincide on these data - the flaw was latent, not active, for these subsets. It would bite on subsets with sparse speakers.",
+  "exploratory_full_C003_vs_C001_crema_unseen": {
+    "comparison": "full_C0.003 minus full_C0.01",
+    "n_speakers": 13,
+    "speakers": [
+      "crema_1007",
+      "crema_1012",
+      "crema_1017",
+      "crema_1031",
+      "crema_1035",
+      "crema_1045",
+      "crema_1050",
+      "crema_1055",
+      "crema_1059",
+      "crema_1074",
+      "crema_1077",
+      "crema_1080",
+      "crema_1082"
+    ],
+    "repetitions": 2000,
+    "replicates_all_six_classes": 2000,
+    "replicates_with_absent_class": 0,
+    "min_classes_per_speaker": 6,
+    "speakers_missing_a_class": [],
+    "point_diff_full_subset": -0.025641025641025883,
+    "corrected": {
+      "mean_diff": -0.025576923076923084,
+      "ci95": [
+        -0.05128205128205121,
+        0.0
+      ],
+      "pct_positive": 0.0225
+    },
+    "old_step6_method_same_resamples": {
+      "mean_diff": -0.025576923076923084,
+      "ci95": [
+        -0.05128205128205121,
+        0.0
+      ],
+      "pct_positive": 0.0225
+    },
+    "method": "speaker-cluster bootstrap; corrected macro recall over classes represented in each replicate (identical represented set for both models)",
+    "label": "EXPLORATORY/descriptive only: both candidates were compared using validation data; not confirmatory, and full-training models saw these sentences (other speakers) in training, so this is not an unseen-sentence generalisation estimate.",
+    "point_UAR_full_C0.003_crema_unseen": 0.6762820512820511,
+    "point_UAR_full_C0.01_crema_unseen": 0.701923076923077
+  },
+  "hashes": {
+    "production_before": "1823e53b6ae137788a7f6e984910e9586d9b44fd1bf120055eaa0c8fda154e5f",
+    "production_after": "1823e53b6ae137788a7f6e984910e9586d9b44fd1bf120055eaa0c8fda154e5f",
+    "production_unchanged": true,
+    "candidate_C0.003_before": "19c3d70025e14a0a5deee95cf9b68b8173b403f9ac84e4bd725a67d520179c3b",
+    "candidate_C0.003_after": "19c3d70025e14a0a5deee95cf9b68b8173b403f9ac84e4bd725a67d520179c3b",
+    "candidate_C0.003_unchanged": true
+  }
+}

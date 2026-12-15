@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SvaraGuard — Paralinguistic State Detection</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230e1624'/%3E%3Cpath d='M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4' stroke='%237db4ff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070b12; --bg2:#0a101b; --panel:#0e1624; --panel2:#111c2e; --panel3:#0b1220;
+    --line:rgba(148,176,219,.16); --line2:rgba(148,176,219,.26);
+    --text:#e8eff8; --mute:#8fa3bd; --mute2:#607690;
+    --blue:#5b8def; --teal:#2dd4a8; --green:#34d399; --amber:#f2b84b; --orange:#fb923c;
+    --red:#fb5e6a; --violet:#93a7ff;
+    --radius:14px; --radius-s:10px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Inter",system-ui,"Segoe UI",Arial,sans-serif;background:
+    radial-gradient(1100px 500px at 75% -10%, rgba(91,141,239,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(45,212,168,.06), transparent 55%),
+    var(--bg);color:var(--text);min-height:100vh}
+  a{color:var(--blue)}
+  button{font-family:inherit}
+  ::selection{background:rgba(91,141,239,.4)}
+
+  .app{display:flex;min-height:100vh}
+
+  /* ---------- Sidebar ---------- */
+  .side{width:248px;flex:0 0 248px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(13,22,36,.92),rgba(8,13,23,.96));
+    padding:20px 14px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{display:flex;gap:11px;align-items:center;padding:2px 8px 16px}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:#16283f;
+    border:1px solid var(--line2);display:grid;place-items:center;flex:0 0 auto}
+  .brand h1{font-size:15px;margin:0;line-height:1.25;letter-spacing:.01em}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--mute);line-height:1.35}
+  .nav-label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute2);margin:12px 10px 6px}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--mute);
+    padding:9px 11px;border-radius:9px;font-size:13.5px;cursor:pointer;transition:all .15s}
+  .nav button:hover{color:var(--text);background:rgba(91,141,239,.08)}
+  .nav button.active{color:var(--text);background:rgba(91,141,239,.14);border-color:rgba(91,141,239,.35)}
+  .nav button svg{flex:0 0 auto;opacity:.85}
+  .nav .live-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--mute2)}
+  .nav button.is-live .live-dot{background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,168,.15);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .side-foot{margin-top:auto;border:1px solid var(--line);border-radius:var(--radius-s);padding:11px 12px;background:var(--panel3);font-size:11.5px;color:var(--mute);line-height:1.55}
+  .side-foot b{color:var(--text);font-weight:600}
+
+  /* ---------- Main ---------- */
+  .main{flex:1;min-width:0;padding:20px 26px 28px;max-width:1440px;margin:0 auto;width:100%}
+  .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .topbar .titles{flex:1;min-width:240px}
+  .topbar h2{margin:0;font-size:21px;font-weight:650;letter-spacing:-.01em}
+  .topbar .sub{color:var(--mute);font-size:13px;margin-top:3px}
+  .top-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+
+  .btn{background:var(--panel2);color:var(--text);border:1px solid var(--line2);padding:9px 15px;border-radius:9px;font-size:13.5px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;transition:all .15s;text-decoration:none}
+  .btn:hover:not(:disabled){border-color:rgba(148,176,219,.5);background:#16263f}
+  .btn.primary{background:linear-gradient(180deg,#2f6bd6,#2560c4);border-color:#2f6bd6;color:#fff;font-weight:600}
+  .btn.primary:hover:not(:disabled){background:linear-gradient(180deg,#3a78e2,#2b6ad2)}
+  .btn.stop{background:rgba(251,94,106,.14);border-color:rgba(251,94,106,.5);color:#ffb3b9}
+  .btn.stop:hover:not(:disabled){background:rgba(251,94,106,.24)}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .btn.big{padding:13px 20px;font-size:15px;border-radius:11px}
+  select.btn{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  input[type=file]{display:none}
+  .check{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:13px;cursor:pointer;user-select:none}
+  .check input{accent-color:var(--blue);width:15px;height:15px}
+
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line2);color:var(--mute);background:var(--panel)}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--mute2);display:inline-block}
+  .pill.ok{color:#7debca;border-color:rgba(45,212,168,.45)} .pill.ok i{background:var(--teal)}
+  .pill.warn{color:#ffd27d;border-color:rgba(242,184,75,.5)} .pill.warn i{background:var(--amber)}
+  .pill.crit{color:#ffb3b9;border-color:rgba(251,94,106,.6);background:rgba(251,94,106,.12)} .pill.crit i{background:var(--red)}
+  .pill.run{color:#a9c6ff;border-color:rgba(91,141,239,.5)} .pill.run i{background:var(--blue);animation:pulse 1.4s infinite}
+
+  #banner{display:none;background:linear-gradient(180deg,#7f1d27,#671722);border:1px solid rgba(251,94,106,.7);color:#ffe1e4;
+    padding:15px 18px;border-radius:var(--radius);font-weight:650;font-size:15px;margin-bottom:16px;box-shadow:0 0 0 1px rgba(251,94,106,.15), var(--shadow)}
+  #banner small{display:block;font-weight:400;font-size:12.5px;color:#f3b8bf;margin-top:4px}
+  #errbar{display:none;background:rgba(242,184,75,.12);border:1px solid rgba(242,184,75,.55);color:#ffe1a3;padding:11px 15px;border-radius:var(--radius-s);font-size:13px;margin-bottom:16px}
+  #errbar.show{display:block}
+
+  .panel{display:none;animation:fade .22s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel3));border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);font-weight:650}
+  .card .hint{font-size:12.5px;color:var(--mute);line-height:1.55;margin-top:8px}
+  .span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}.span3{grid-column:span 3}
+  @media (max-width:1080px){.span8,.span6,.span4,.span3{grid-column:span 12}}
+
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:1080px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.kpi-row{grid-template-columns:1fr}}
+  .kpi .label{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-bottom:8px}
+  .kpi .value{font-size:27px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+  .kpi .sub{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.5}
+  .v-ok{color:var(--teal)} .v-warn{color:var(--amber)} .v-crit{color:var(--red)} .v-mute{color:var(--mute2)} .v-blue{color:#8db4ff}
+
+  #action{font-size:clamp(19px,2.4vw,27px);font-weight:750;padding:20px 18px;border-radius:var(--radius-s);text-align:center;background:#162134;color:var(--mute);transition:all .25s;border:1px solid var(--line)}
+  .a-continue{background:linear-gradient(180deg,#14532d,#0f4425)!important;color:#bbf7d0!important;border-color:rgba(52,211,153,.5)!important}
+  .a-slow_down_and_empathise{background:linear-gradient(180deg,#6b4c08,#5a3d06)!important;color:#ffe1a3!important;border-color:rgba(242,184,75,.55)!important}
+  .a-offer_restructuring{background:linear-gradient(180deg,#1d3a6e,#17305d)!important;color:#bfdbfe!important;border-color:rgba(91,141,239,.55)!important}
+  .a-handoff_to_human{background:linear-gradient(180deg,#7f1d27,#671722)!important;color:#ffe1e4!important;border-color:rgba(251,94,106,.65)!important}
+  #reason{color:var(--mute);margin-top:10px;font-size:14px;text-align:center;min-height:20px}
+  #reason:empty::before{content:""}
+
+  .big{font-size:28px;font-weight:700}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:7px 0}
+  .mute{color:var(--mute);font-size:13px}
+  .bar{height:12px;background:#182439;border-radius:7px;overflow:hidden;margin-top:7px;border:1px solid var(--line)}
+  .bar>div{height:100%;width:0;background:var(--green);transition:width .3s ease,background .3s ease}
+  .meter{height:9px;background:#182439;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+  .meter>div{height:100%;width:0;background:var(--blue);transition:width .2s}
+  canvas.chart{width:100%;height:230px;display:block}
+  canvas.chart-sm{width:100%;height:170px;display:block}
+  canvas.wave{width:100%;height:150px;display:block}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:650;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .tablewrap{overflow:auto;max-height:380px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:650;border:1px solid var(--line2);color:var(--mute)}
+  .tag.crit{color:#ffb3b9;border-color:rgba(251,94,106,.55);background:rgba(251,94,106,.10)}
+  .tag.warn{color:#ffd27d;border-color:rgba(242,184,75,.5)}
+  .tag.ok{color:#7debca;border-color:rgba(45,212,168,.45)}
+
+  .empty{border:1.5px dashed var(--line2);border-radius:var(--radius-s);padding:26px 18px;text-align:center;color:var(--mute);font-size:13.5px;line-height:1.65}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:1080px){.steps{grid-template-columns:1fr}}
+  .step{border:1px solid var(--line);border-radius:var(--radius-s);padding:15px;background:var(--panel3)}
+  .step .n{width:26px;height:26px;border-radius:50%;background:rgba(91,141,239,.18);border:1px solid rgba(91,141,239,.45);color:#a9c6ff;
+    display:grid;place-items:center;font-size:13px;font-weight:700;margin-bottom:9px}
+  .step b{display:block;font-size:14px;margin-bottom:5px}
+  .step p{margin:0;font-size:12.5px;color:var(--mute);line-height:1.6}
+
+  .seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+  .seg button{background:var(--panel2);color:var(--mute);border:none;padding:10px 18px;font-size:13.5px;cursor:pointer}
+  .seg button.active{background:#244a86;color:#fff;font-weight:650}
+  .seg button:disabled{opacity:.45;cursor:not-allowed}
+
+  .dropzone{border:1.5px dashed var(--line2);border-radius:var(--radius-s);padding:22px;text-align:center;color:var(--mute);font-size:13.5px;line-height:1.6;transition:all .15s}
+  .dropzone.over{border-color:var(--blue);background:rgba(91,141,239,.08);color:var(--text)}
+
+  .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:1080px){.ladder{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.ladder{grid-template-columns:1fr}}
+  .rung{border:1px solid var(--line);border-radius:var(--radius-s);padding:15px;background:var(--panel3);transition:all .2s;opacity:.72}
+  .rung .lvl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute2);margin-bottom:7px}
+  .rung b{font-size:15px;display:block;line-height:1.35}
+  .rung p{font-size:12.5px;color:var(--mute);line-height:1.6;margin:7px 0 0}
+  .rung.on-continue{border-color:rgba(52,211,153,.65);background:rgba(20,83,45,.35);opacity:1;box-shadow:0 0 0 1px rgba(52,211,153,.25)}
+  .rung.on-slow_down_and_empathise{border-color:rgba(242,184,75,.65);background:rgba(107,76,8,.32);opacity:1;box-shadow:0 0 0 1px rgba(242,184,75,.25)}
+  .rung.on-offer_restructuring{border-color:rgba(91,141,239,.65);background:rgba(29,58,110,.4);opacity:1;box-shadow:0 0 0 1px rgba(91,141,239,.25)}
+  .rung.on-handoff_to_human{border-color:rgba(251,94,106,.7);background:rgba(127,29,39,.38);opacity:1;box-shadow:0 0 0 1px rgba(251,94,106,.3)}
+
+  .emo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:1080px){.emo-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.emo-grid{grid-template-columns:1fr}}
+  .emo{border:1px solid var(--line);border-radius:var(--radius-s);padding:15px;background:var(--panel3);transition:all .2s}
+  .emo .name{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .emo .meta{font-size:12.5px;color:var(--mute);line-height:1.6;margin-top:7px}
+  .emo.active{border-color:rgba(91,141,239,.6);background:rgba(29,58,110,.35)}
+  .emo.unsupported{opacity:.62;border-style:dashed}
+  .emo .share{height:7px;background:#182439;border-radius:5px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+  .emo .share>div{height:100%;background:var(--blue);width:0;transition:width .3s}
+
+  .kv{display:grid;grid-template-columns:190px 1fr;gap:8px 16px;font-size:13.5px}
+  .kv dt{color:var(--mute)} .kv dd{margin:0;font-weight:550;word-break:break-word}
+  @media (max-width:640px){.kv{grid-template-columns:1fr}}
+  code{background:#0a1322;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:#a9c6ff}
+
+  footer{max-width:1440px;margin:4px auto 0;padding:16px 26px 26px;color:var(--mute2);font-size:12px;line-height:1.7}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  @media (max-width:920px){
+    .app{flex-direction:column}
+    .side{width:100%;flex:none;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line)}
+    .nav{flex-direction:row;flex-wrap:wrap}
+    .nav button{width:auto}
+    .side-foot{display:none}
+    .main{padding:16px 14px 22px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#7db4ff" stroke-width="2" stroke-linecap="round">
+          <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SvaraGuard</h1>
+        <p>Paralinguistic state detection from voice — acoustic only, no transcript</p>
+      </div>
+    </div>
+
+    <div class="nav-label">Analytics</div>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <button data-view="overview" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Overview<span class="live-dot"></span></button>
+      <button data-view="live"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2.5-6 4 12L16 12h5" stroke-linejoin="round"/></svg>Live Voice Monitoring<span class="live-dot"></span></button>
+      <button data-view="emotion"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01" stroke-linecap="round"/></svg>Emotion Intelligence<span class="live-dot"></span></button>
+      <button data-view="analytics"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2" stroke-linecap="round" transform="translate(-1 0)"/></svg>Arousal &amp; Valence<span class="live-dot"></span></button>
+      <button data-view="safety"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z" stroke-linejoin="round"/><path d="M12 8v4M12 15h.01" stroke-linecap="round"/></svg>Distress &amp; Safety<span class="live-dot"></span></button>
+      <button data-view="decision"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4v16M5 5h12l-2.5 3.5L17 12H5" stroke-linejoin="round"/></svg>Decision Intelligence<span class="live-dot"></span></button>
+      <button data-view="matched"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM16 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM3 14h6M15 14h6" stroke-linejoin="round" opacity=".9"/></svg>Matched-Text Experiment<span class="live-dot"></span></button>
+      <button data-view="evaluation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6M9 4a1 1 0 0 0-1 1v1h8V5a1 1 0 0 0-1-1M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2M9 12l2 2 4-4M9 17h6" stroke-linejoin="round" stroke-linecap="round"/></svg>Evaluation &amp; Limitations<span class="live-dot"></span></button>
+    </nav>
+
+    <div class="nav-label">Operate</div>
+    <nav class="nav" aria-label="Operate">
+      <button data-view="lab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3" stroke-linejoin="round"/></svg>Audio &amp; Demo Lab<span class="live-dot"></span></button>
+      <button data-view="collect"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg>Record Speech<span class="live-dot"></span></button>
+      <button data-view="annotate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg>Blind Annotation<span class="live-dot"></span></button>
+      <button data-view="system"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4L9.8 5.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z" stroke-linejoin="round"/></svg>System Information<span class="live-dot"></span></button>
+    </nav>
+
+    <div class="side-foot">
+      <b>Research prototype.</b> Estimates acoustic state from acted emotional speech — not truth or intent. A human makes the final decision on any borrower.
+    </div>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <div style="flex:1;min-width:0">
+  <div class="main">
+
+    <div class="topbar">
+      <div class="titles">
+        <h2 id="viewTitle">Overview Dashboard</h2>
+        <div class="sub">Live acoustic state, distress risk and recommended next action — decisions driven entirely by the existing backend.</div>
+      </div>
+      <span class="pill js-conn-pill" id="connPill"><i></i><span class="js-conn-text">Disconnected</span></span>
+      <span class="pill" id="qualPill" title="Audio quality gate: estimated SNR and clipping of the analysed window. Three poor updates in a row hand the call to a human.">Line quality: —</span>
+      <div class="top-controls">
+        <select id="mode" class="btn" aria-label="Operating mode" title="Safety-first is the only mode">
+          <option value="safety" selected>Safety-first mode</option>
+        </select>
+        <button id="btnMic" class="btn primary js-btn-mic">▶ Start microphone</button>
+        <button class="btn js-btn-file">⬆ Upload audio</button>
+        <button id="btnStop" class="btn stop js-btn-stop" disabled>■ Stop</button>
+      </div>
+    </div>
+
+    <div id="banner" role="alert">
+      <span id="bannerMain">DISTRESS DETECTED — HAND OFF TO HUMAN AGENT. Bot is locked: no collection pressure is possible in this call.</span>
+      <small>The backend handoff latch is protected: once active, only a human handoff can follow. This UI cannot bypass or reverse it. <span class="js-prot-since"></span></small>
+    </div>
+    <div id="errbar" role="alert"></div>
+
+    <!-- ============ A. OVERVIEW ============ -->
+    <section class="panel active" data-panel="overview">
+      <div class="kpi-row">
+        <div class="card kpi"><div class="label">System status</div><div class="value js-sys-status v-mute" id="ovStatus">Waiting</div><div class="sub js-sys-sub" id="ovStatusSub">No session running. Start the microphone or upload audio to begin.</div></div>
+        <div class="card kpi"><div class="label">Detected state</div><div class="value js-state" id="ovState">—</div><div class="sub js-conf" id="ovConf">No prediction yet</div></div>
+        <div class="card kpi"><div class="label">Arousal · Valence</div><div class="value" style="font-size:22px"><span class="js-ar" id="ovAr">—</span> <span class="v-mute">·</span> <span class="js-va" id="ovVa">—</span></div><div class="sub">Scale −1 to +1, from the latest speech update.</div></div>
+        <div class="card kpi"><div class="label">Distress probability</div><div class="value js-pd" id="ovPd">—</div><div class="sub js-handoff-sub" id="ovHandoff">Human handoff: not triggered</div></div>
+      </div>
+
+      <div class="grid" style="margin-top:16px">
+        <div class="card span8">
+          <h3>Current decision</h3>
+          <div id="actionOv" class="js-action-box" style="font-size:clamp(17px,2vw,23px);font-weight:750;padding:18px;border-radius:10px;text-align:center;background:#162134;color:var(--mute);border:1px solid var(--line);transition:all .25s">Waiting for audio…</div>
+          <div class="js-reason" style="color:var(--mute);margin-top:9px;font-size:13.5px;text-align:center;min-height:19px"></div>
+          <div class="hint">Open <a href="#/live">Live Voice Monitoring</a> for the waveform and full update log, or <a href="#/lab">Audio &amp; Demo Lab</a> to run a file.</div>
+        </div>
+        <div class="card span4">
+          <h3>Recent session</h3>
+          <dl class="kv" style="grid-template-columns:118px 1fr">
+            <dt>Source</dt><dd class="js-source">—</dd>
+            <dt>Mode</dt><dd class="js-mode-label">Safety-first</dd>
+            <dt>Started</dt><dd class="js-started">—</dd>
+            <dt>Elapsed (audio)</dt><dd class="js-elapsed">0.0 s</dd>
+            <dt>Updates</dt><dd class="js-updates">0</dd>
+            <dt>Last update</dt><dd class="js-last-wall">—</dd>
+          </dl>
+        </div>
+        <div class="card span12">
+          <h3>Arousal &amp; valence — latest trend</h3>
+          <canvas id="chart" class="chart-sm" height="170"></canvas>
+          <div class="legend"><span><i class="dot" style="background:#fb923c"></i>arousal</span><span><i class="dot" style="background:#5b8def"></i>valence</span><span>Live from backend predictions · session time (s) on x-axis</span></div>
+        </div>
+        <div class="card span12">
+          <h3>Go to a module</h3>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px">
+            <a class="btn" href="#/live">Live Voice Monitoring</a>
+            <a class="btn" href="#/emotion">Emotion Intelligence</a>
+            <a class="btn" href="#/analytics">Arousal &amp; Valence</a>
+            <a class="btn" href="#/safety">Distress &amp; Safety</a>
+            <a class="btn" href="#/decision">Decision Intelligence</a>
+            <a class="btn" href="#/matched">Matched-Text Experiment</a>
+            <a class="btn" href="#/evaluation">Evaluation &amp; Limitations</a>
+            <a class="btn" href="#/lab">Audio &amp; Demo Lab</a>
+            <a class="btn" href="#/system">System Information</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ B. LIVE MONITORING ============ -->
+    <section class="panel" data-panel="live">
+      <div class="grid">
+        <div class="card span12">
+          <h3>Live audio</h3>
+          <canvas id="wave" class="wave" height="150"></canvas>
+          <div class="row" style="margin-top:6px">
+            <span class="mute js-wave-caption">Waiting — start the microphone or upload a file. Waveform shows real captured / decoded audio, never simulated activity.</span>
+            <span class="mute js-level-label">Input level <span class="js-level-pct">—</span></span>
+          </div>
+          <div class="meter"><div class="js-level-bar"></div></div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center">
+            <button class="btn primary big js-btn-mic">▶ Start microphone</button>
+            <button class="btn big js-btn-file">⬆ Upload audio</button>
+            <label class="check"><input type="checkbox" id="rt" checked> real-time speed (file playback pacing)</label>
+            <button class="btn stop big js-btn-stop" disabled>■ Stop</button>
+          </div>
+          <div class="hint js-live-status" id="status">Not connected</div>
+        </div>
+
+        <div class="card span12">
+          <h3>Decision</h3>
+          <div id="action">Waiting for audio…</div>
+          <div id="reason"></div>
+        </div>
+
+        <div class="card span6">
+          <h3>Detected state</h3>
+          <div class="row"><span class="big js-state" id="state">-</span><span class="mute js-conf" id="conf"></span></div>
+          <div class="row"><span class="mute">Distress probability · p(distress)</span><span class="js-pd" id="pd">-</span></div>
+          <div class="bar"><div id="pdbar"></div></div>
+          <div class="row" style="margin-top:14px"><span class="mute">Arousal (calm − agitated)</span><span class="js-ar" id="ar">-</span></div>
+          <div class="row"><span class="mute">Valence (negative − positive)</span><span class="js-va" id="va">-</span></div>
+          <div class="hint">Last prediction: <span class="js-last-wall">—</span> · session <span class="js-last-t">—</span></div>
+        </div>
+
+        <div class="card span6">
+          <h3>Latency per update (target &lt; 500 ms)</h3>
+          <div class="row"><span class="big" id="lat">-</span><span class="mute" id="latstats"></span></div>
+          <div class="mute">Model + decision layer on this machine's CPU, returned by the backend per update. Browser→server transfer is not included.</div>
+          <div class="hint">Session: <span class="js-updates">0</span> updates · <span class="js-speech-count">0</span> speech · <span class="js-silence-count">0</span> silence · elapsed <span class="js-elapsed">0.0 s</span></div>
+        </div>
+
+        <div class="card span12">
+          <h3>Update log (latest first)</h3>
+          <div class="tablewrap">
+          <table><thead><tr><th>Wall time</th><th>t (s)</th><th>state</th><th>p(distress)</th><th>action</th><th>reason (backend)</th></tr></thead>
+          <tbody id="log"></tbody></table>
+          </div>
+          <div class="hint js-log-empty">No updates yet. Start monitoring or upload audio — every backend response (including silence / no-update) is logged here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ C. EMOTION INTELLIGENCE ============ -->
+    <section class="panel" data-panel="emotion">
+      <div class="card" style="margin-bottom:16px">
+        <h3>Detected emotional state</h3>
+        <div class="row"><span class="big js-state" style="font-size:34px">—</span><span class="mute js-conf"></span></div>
+        <div class="hint">The backend returns only the top predicted state and its confidence per speech update (not a full probability distribution), so per-state bars below show the <b>share of this session's speech updates</b> whose top state was each class — computed from real predictions only.</div>
+        <div class="hint">Confidence is the model's top-class probability, <b>not accuracy</b>. On 50 of our own recordings the median top-class probability was 0.93 while six-state agreement with a human annotator was near chance. See <a href="#/evaluation">Evaluation &amp; Limitations</a>.</div>
+      </div>
+      <div class="emo-grid" id="emoGrid"></div>
+      <div class="card" style="margin-top:16px">
+        <h3>About “Evasive”</h3>
+        <p class="hint" style="margin:0">The deployed state classifier has exactly six classes — <code>angry</code>, <code>calm</code>, <code>cooperative</code>, <code>distressed</code>, <code>resigned</code>, <code>stressed</code>. There is no <code>evasive</code> class in the backend, so this dashboard shows Evasive as <b>unsupported</b> rather than inventing a prediction for it. If a future model adds that class, it will appear here from real backend output.</p>
+      </div>
+    </section>
+
+    <!-- ============ D. AROUSAL & VALENCE ANALYTICS ============ -->
+    <section class="panel" data-panel="analytics">
+      <div class="grid">
+        <div class="card span6">
+          <h3>Arousal over time</h3>
+          <div class="row"><span class="big js-ar" style="color:var(--orange)">-</span><span class="mute">calm (−1) → agitated (+1)</span></div>
+          <canvas id="arChart" class="chart-sm" height="170"></canvas>
+          <div class="hint">Latest speech updates only. X-axis: session time (s). <span class="js-last-wall"></span></div>
+        </div>
+        <div class="card span6">
+          <h3>Valence over time</h3>
+          <div class="row"><span class="big js-va" style="color:#8db4ff">-</span><span class="mute">negative (−1) → positive (+1)</span></div>
+          <canvas id="vaChart" class="chart-sm" height="170"></canvas>
+          <div class="hint">Latest speech updates only. X-axis: session time (s). <span class="js-last-wall"></span></div>
+        </div>
+        <div class="card span12">
+          <h3>Both together</h3>
+          <canvas id="avChart" class="chart" height="230"></canvas>
+          <div class="legend"><span><i class="dot" style="background:#fb923c"></i>arousal</span><span><i class="dot" style="background:#5b8def"></i>valence</span><span>Scale fixed at −1 to +1 · updated from real incoming predictions</span></div>
+          <div class="js-chart-empty empty" style="margin-top:12px">No speech predictions yet — charts will draw here as soon as the backend returns arousal/valence values.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ E. DISTRESS & SAFETY ============ -->
+    <section class="panel" data-panel="safety">
+      <div class="grid">
+        <div class="card span4">
+          <h3>Distress probability</h3>
+          <div class="big js-pd" id="sfPd">-</div>
+          <div class="bar" style="margin-top:10px"><div class="js-pd-bar"></div></div>
+          <div class="hint">Backend-supplied <code>p_distress</code> = predicted probability mass of <code>distressed + resigned</code> for the latest speech update.</div>
+        </div>
+        <div class="card span4">
+          <h3>Human handoff</h3>
+          <div class="big js-handoff-big" id="sfHandoff" style="font-size:21px;line-height:1.3">Not triggered</div>
+          <div class="hint js-prot-since2">The protected latch has not activated in this session.</div>
+        </div>
+        <div class="card span4">
+          <h3>Protection latch</h3>
+          <div class="big js-latch-big" id="sfLatch" style="font-size:21px">Inactive</div>
+          <div class="hint">Once the backend latches “protected”, every later decision is forced to <b>handoff_to_human</b>. There is deliberately no UI control that bypasses or reverses this.</div>
+        </div>
+        <div class="card span12" style="border-color:rgba(251,94,106,.35)">
+          <h3 style="color:#ffb3b9">Safety notice</h3>
+          <p class="hint" style="margin:0;font-size:13.5px">This system <b>recommends human review</b> when acoustic distress signals are detected. It does not make an autonomous high-stakes decision about any person, and it estimates acoustic state only — not truth, intent, or creditworthiness. The final decision always rests with a human.</p>
+        </div>
+        <div class="card span12">
+          <h3>Alert history — this session</h3>
+          <div class="tablewrap">
+          <table><thead><tr><th>Wall time</th><th>t (s)</th><th>state</th><th>p(distress)</th><th>action</th><th>reason (backend)</th></tr></thead>
+          <tbody id="alertLog"></tbody></table>
+          </div>
+          <div class="hint js-alert-empty">No handoff or protected-latch events in this session yet. Elevated updates (slow-down / restructuring / handoff) will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ F. DECISION INTELLIGENCE ============ -->
+    <section class="panel" data-panel="decision">
+      <div class="card" style="margin-bottom:16px">
+        <h3>Current backend decision</h3>
+        <div id="actionDec" class="js-action-box" style="font-size:clamp(17px,2vw,23px);font-weight:750;padding:18px;border-radius:10px;text-align:center;background:#162134;color:var(--mute);border:1px solid var(--line);transition:all .25s">Waiting for audio…</div>
+        <div class="js-reason" style="color:var(--mute);margin-top:9px;font-size:13.5px;text-align:center;min-height:19px"></div>
+        <div class="hint" style="text-align:center">Reason text is shown verbatim from the backend when supplied; it is never fabricated by this UI.</div>
+      </div>
+      <div class="ladder" id="ladder">
+        <div class="rung" data-action="continue"><div class="lvl">Level 0 · default</div><b>Continue</b><p>Normal call flow. No distress signs in the latest backend decision.</p></div>
+        <div class="rung" data-action="slow_down_and_empathise"><div class="lvl">Level 1 · caution</div><b>Slow down / empathise</b><p>Possible distress or agitation — de-escalate and slow the conversation.</p></div>
+        <div class="rung" data-action="offer_restructuring"><div class="lvl">Level 2 · support</div><b>Offer restructuring</b><p>Possible hardship signal — offer a restructuring option.</p></div>
+        <div class="rung" data-action="handoff_to_human"><div class="lvl">Level 3 · protected</div><b>Human handoff</b><p>Distress threshold or protection latch — hand off to a human agent. Irreversible within the session by design.</p></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Latest decision trail</h3>
+        <div class="tablewrap"><table><thead><tr><th>Wall time</th><th>t (s)</th><th>action</th><th>reason (backend)</th></tr></thead><tbody id="decLog"></tbody></table></div>
+        <div class="hint js-dec-empty">No decisions yet this session.</div>
+      </div>
+    </section>
+
+    <!-- ============ F2. MATCHED-TEXT EXPERIMENT ============ -->
+    <section class="panel" data-panel="matched">
+      <div class="card" style="margin-bottom:16px;border-color:rgba(91,141,239,.4)">
+        <h3>Matched-Text Experiment</h3>
+        <p class="hint" style="font-size:13.5px;margin:4px 0 0">Load two recordings that contain <b style="color:var(--text)">exactly the same words</b> but differ in emotional delivery (for example, the same sentence spoken calmly and then in distress). Both recordings are processed through the <b style="color:var(--text)">existing backend/model pipeline</b> over the same WebSocket protocol as live monitoring — on separate connections that do not disturb a live session. Nothing is simulated: every value below comes from a real backend response.</p>
+        <p class="hint" style="font-size:13.5px;color:#ffd27d;border:1px solid rgba(242,184,75,.45);background:rgba(242,184,75,.08);border-radius:9px;padding:10px 13px">This demonstration explores whether acoustic emotional predictions remain similar or change when spoken content is held constant. It does not establish complete content independence.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card span12">
+          <h3>Shared transcript — user-provided, not verified</h3>
+          <input type="text" id="mtTranscript" placeholder="Type the sentence spoken in both recordings…" autocomplete="off"
+                 style="width:100%;background:var(--panel3);border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit">
+          <div class="hint">Label: <b style="color:var(--text)">user-provided transcript</b>. The system cannot verify spoken words (it works on acoustics only, with no speech recognition), so it does <b>not</b> claim the two recordings contain identical words — that is your responsibility when choosing the pair. The transcript is for documentation only and is never sent to the model.</div>
+        </div>
+
+        <div class="card span6">
+          <h3>Recording A</h3>
+          <button class="btn js-mt-pick-a" id="mtPickA">⬆ Choose audio for A</button>
+          <input type="file" id="mtFileA" accept="audio/*" class="sr-only" aria-label="Recording A audio file">
+          <div class="hint" id="mtNameA">No file selected for A.</div>
+          <div class="hint js-mt-status-a" id="mtStatusA"></div>
+        </div>
+        <div class="card span6">
+          <h3>Recording B</h3>
+          <button class="btn js-mt-pick-b" id="mtPickB">⬆ Choose audio for B</button>
+          <input type="file" id="mtFileB" accept="audio/*" class="sr-only" aria-label="Recording B audio file">
+          <div class="hint" id="mtNameB">No file selected for B.</div>
+          <div class="hint js-mt-status-b" id="mtStatusB"></div>
+        </div>
+
+        <div class="card span12">
+          <h3>Compare</h3>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary big" id="mtRun">▶ Process A vs B through backend</button>
+            <button class="btn stop big" id="mtCancel" disabled>■ Cancel</button>
+            <span class="mute">Operating mode: <b class="js-mode-label" style="color:var(--text)">Safety-first</b> (the only mode)</span>
+          </div>
+          <div class="bar" style="margin-top:13px"><div id="mtBar"></div></div>
+          <div class="hint" id="mtStatus">Select both recordings to enable a valid comparison.</div>
+          <div id="mtValid" style="display:none;color:#ffd27d;font-size:13px;margin-top:8px" role="alert"></div>
+          <div id="mtError" style="display:none;color:#ffb3b9;font-size:13px;margin-top:8px" role="alert"></div>
+        </div>
+      </div>
+
+      <div class="grid" id="mtResults" style="display:none;margin-top:16px">
+        <div class="card span6">
+          <h3>Recording A — backend result</h3>
+          <div class="mute" id="mtFileLabelA">—</div>
+          <div class="row"><span class="big js-mt-state" id="mtStateA">—</span><span class="mute" id="mtConfA"></span></div>
+          <div class="row"><span class="mute">Arousal (final speech update)</span><span id="mtArA">—</span></div>
+          <div class="meter"><div id="mtArBarA" style="background:var(--orange)"></div></div>
+          <div class="row"><span class="mute">Valence (final speech update)</span><span id="mtVaA">—</span></div>
+          <div class="meter"><div id="mtVaBarA" style="background:var(--blue)"></div></div>
+          <div class="row"><span class="mute">Distress probability p(distress)</span><span id="mtPdA">—</span></div>
+          <div class="bar"><div id="mtPdBarA"></div></div>
+          <div class="hint" id="mtDetailA">—</div>
+          <canvas id="mtChartA" class="chart-sm" height="150" style="margin-top:10px"></canvas>
+          <div class="legend"><span><i class="dot" style="background:#fb923c"></i>arousal</span><span><i class="dot" style="background:#5b8def"></i>valence</span></div>
+          <div id="mtActionA" style="font-size:15px;font-weight:700;padding:13px;border-radius:9px;text-align:center;background:#162134;color:var(--mute);border:1px solid var(--line);margin-top:12px">No decision yet</div>
+          <div class="hint" id="mtReasonA" style="text-align:center"></div>
+          <div class="hint" id="mtProtA"></div>
+        </div>
+
+        <div class="card span6">
+          <h3>Recording B — backend result</h3>
+          <div class="mute" id="mtFileLabelB">—</div>
+          <div class="row"><span class="big js-mt-state" id="mtStateB">—</span><span class="mute" id="mtConfB"></span></div>
+          <div class="row"><span class="mute">Arousal (final speech update)</span><span id="mtArB">—</span></div>
+          <div class="meter"><div id="mtArBarB" style="background:var(--orange)"></div></div>
+          <div class="row"><span class="mute">Valence (final speech update)</span><span id="mtVaB">—</span></div>
+          <div class="meter"><div id="mtVaBarB" style="background:var(--blue)"></div></div>
+          <div class="row"><span class="mute">Distress probability p(distress)</span><span id="mtPdB">—</span></div>
+          <div class="bar"><div id="mtPdBarB"></div></div>
+          <div class="hint" id="mtDetailB">—</div>
+          <canvas id="mtChartB" class="chart-sm" height="150" style="margin-top:10px"></canvas>
+          <div class="legend"><span><i class="dot" style="background:#fb923c"></i>arousal</span><span><i class="dot" style="background:#5b8def"></i>valence</span></div>
+          <div id="mtActionB" style="font-size:15px;font-weight:700;padding:13px;border-radius:9px;text-align:center;background:#162134;color:var(--mute);border:1px solid var(--line);margin-top:12px">No decision yet</div>
+          <div class="hint" id="mtReasonB" style="text-align:center"></div>
+          <div class="hint" id="mtProtB"></div>
+        </div>
+
+        <div class="card span12">
+          <h3>Side-by-side differences (B − A, computed only from the returned values above)</h3>
+          <div class="tablewrap" style="max-height:none">
+          <table><thead><tr><th>Measure</th><th>Recording A</th><th>Recording B</th><th>Difference / verdict</th></tr></thead>
+          <tbody>
+            <tr><td>Predicted state (final speech update)</td><td id="mtDiffStateA">—</td><td id="mtDiffStateB">—</td><td id="mtDiffState">—</td></tr>
+            <tr><td>Arousal (final)</td><td id="mtDiffArA">—</td><td id="mtDiffArB">—</td><td id="mtDiffAr">—</td></tr>
+            <tr><td>Valence (final)</td><td id="mtDiffVaA">—</td><td id="mtDiffVaB">—</td><td id="mtDiffVa">—</td></tr>
+            <tr><td>Distress probability (final)</td><td id="mtDiffPdA">—</td><td id="mtDiffPdB">—</td><td id="mtDiffPd">—</td></tr>
+            <tr><td>Mean arousal / valence (derived)</td><td id="mtDiffMeanA">—</td><td id="mtDiffMeanB">—</td><td id="mtDiffMean">—</td></tr>
+            <tr><td>Backend action (final)</td><td id="mtDiffActA">—</td><td id="mtDiffActB">—</td><td id="mtDiffAct">—</td></tr>
+          </tbody></table>
+          </div>
+          <div class="hint" id="mtVerdict">Run both recordings to see the comparison.</div>
+          <div class="hint" style="color:#ffd27d">Reminder: this demonstration explores whether acoustic emotional predictions remain similar or change when spoken content is held constant. It does not establish complete content independence.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ F3. EVALUATION & LIMITATIONS (static, aggregate figures only) ============ -->
+    <section class="panel" data-panel="evaluation">
+      <div class="card" style="margin-bottom:16px;border-color:rgba(242,184,75,.45)">
+        <h3 style="color:#ffd27d">Research prototype — not production-ready</h3>
+        <p class="hint" style="font-size:13.5px;color:#ffd27d;border:1px solid rgba(242,184,75,.45);background:rgba(242,184,75,.08);border-radius:9px;padding:10px 13px;margin-bottom:0">The model's performance on the acted held-out test did <b>not</b> transfer to our own recordings: six-state agreement with a human annotator was near chance. Real-world distress detection, including on borrower calls, has not been validated. Every handoff recommendation must be reviewed by a human.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card span12">
+          <h3>Human-label evaluation — own recordings</h3>
+          <p class="hint" style="margin-top:4px">50 recordings · 6 speakers · English 23 / Hindi 27 · labelled blind by <b>one</b> annotator · frozen production model, inference only (no training, refitting, recalibration or tuning on these clips). Aggregate figures only. 95% CIs are clip-level bootstrap. These intervals do not account for speaker clustering and may be too narrow given the 6-speaker sample.</p>
+          <div class="tablewrap" style="max-height:none">
+          <table><thead><tr><th>metric</th><th>n</th><th>value</th><th>95% CI</th></tr></thead><tbody>
+            <tr><td>Arousal CCC</td><td>50</td><td>0.257</td><td>[0.083, 0.409]</td></tr>
+            <tr><td>Valence CCC</td><td>50</td><td>−0.084</td><td>[−0.280, 0.130]</td></tr>
+            <tr><td>Six-state UAR (chance 0.167)</td><td>48</td><td>0.126</td><td>[0.049, 0.215]</td></tr>
+            <tr><td>Perceived-distress recall</td><td>33 positive</td><td>0.273</td><td>[0.121, 0.432]</td></tr>
+            <tr><td>Perceived-distress FAR</td><td>17 negative</td><td>0.412</td><td>[0.182, 0.667]</td></tr>
+          </tbody></table>
+          </div>
+          <div class="hint">Six-state UAR uses 48 clips (English 22 / Hindi 26): the 2 <code>evasive</code> labels (one per language) have no model class and are excluded from six-state metrics only. Distress recall and FAR are measured against the annotator's “perceived distress” answer, not a dataset flag.</div>
+        </div>
+
+        <div class="card span12">
+          <h3>Step 7 acted held-out test — a different dataset</h3>
+          <p class="hint" style="margin-top:4px">RAVDESS + CREMA-D acted speech, 1,464 clips from 19 unseen speakers, labelled by the dataset (not by our annotator). Shown for context only: the datasets, speakers, recording conditions and label sources differ, so these figures are <b>not directly comparable</b> with the table above.</p>
+          <dl class="kv">
+            <dt>Arousal CCC</dt><dd>0.6873</dd>
+            <dt>Valence CCC</dt><dd>0.6631</dd>
+            <dt>Six-state UAR</dt><dd>0.7394</dd>
+            <dt>Distress recall / FAR</dt><dd>0.768 / 0.094 <span class="mute">(against the dataset distress flag)</span></dd>
+          </dl>
+        </div>
+
+        <div class="card span6">
+          <h3>Domain shift</h3>
+          <ul class="hint" style="margin:8px 0 0;padding-left:18px">
+            <li>Median similarity to the nearest training clip (WavLM features): <b>0.43</b> on own recordings vs <b>0.77</b> on the Step 7 test.</li>
+            <li>All 50 recordings lie further from the training data than 95% of Step 7 test clips.</li>
+            <li>Domain shift is <b>strongly supported</b> as a major factor, but <b>not proven to be the only cause</b>: annotation subjectivity, speaker/device effects and acting style may also contribute, and cannot be separated at n = 50.</li>
+          </ul>
+        </div>
+        <div class="card span6">
+          <h3>Confidence is not accuracy</h3>
+          <p class="hint" style="margin:8px 0 0">The median top-class probability was <b>0.93</b> on own recordings (0.90 on the Step 7 test) despite near-chance six-state agreement. The “confidence” shown elsewhere in this dashboard is model confidence, not calibrated prediction correctness.</p>
+        </div>
+
+        <div class="card span12">
+          <h3>Limitations</h3>
+          <ul class="hint" style="margin:8px 0 0;padding-left:18px">
+            <li>One annotator only, so no inter-annotator agreement can be computed.</li>
+            <li>Small sample: 50 recordings from only 6 speakers.</li>
+            <li>The English and Hindi subsets are too small and too confounded with speaker for reliable language comparisons.</li>
+            <li>The model estimates acoustic state only. It does not judge truth or intent.</li>
+            <li>Lexical information remains decodable from the frozen representation (Step 5 sentence probe 0.9988); no claim of lexical independence is made.</li>
+            <li>Performance on real borrower calls has not been tested.</li>
+          </ul>
+          <div class="hint">Sources: <code>results/human_label_eval.md</code> · <code>results/human_label_diagnostics.md</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="collect">
+      <div class="card" style="margin-bottom:16px;border-color:rgba(91,141,239,.4)">
+        <h3>Record a matched-text pair (consented data collection)</h3>
+        <p class="hint" style="font-size:13.5px;margin:4px 0 0">Speak the <b style="color:var(--text)">same sentence</b> twice — once with calm delivery (Condition A) and once with mildly stressed delivery (Condition B). The words must stay identical; only delivery changes. These are <b>self-directed/elicited</b> recordings: the condition you pick is your intended delivery prompt, <b>not</b> objective ground truth, and it is stored separately from the blind annotations.</p>
+        <p style="font-size:17px;line-height:1.5;margin:12px 0 4px">“I am fine. Don't worry about me. Everything is under control.”</p>
+        <p class="hint">Audio is saved <b style="color:var(--text)">locally on this server only</b> (16&nbsp;kHz mono WAV) — never uploaded to third-party services. Purpose: future evaluation/annotation research. Access: the project team running this local server. Deletion: you can delete a recording and its annotations at any time using the recording ID shown after saving. The microphone is never started without your explicit button press below, and never before consent is ticked. Ticking consent is your self-attestation in this browser; the server receives <span style="font-family:monospace">consent=true</span> and cannot cryptographically prove informed consent.</p>
+        <p class="hint" style="color:#ffd27d;border:1px solid rgba(242,184,75,.45);background:rgba(242,184,75,.08);border-radius:9px;padding:10px 13px;margin-top:8px">This is a local demo without login or production access control. Anyone who can access the server may access available recordings and may annotate or delete data. Keep recording IDs and participant deletion tokens private.</p>
+        <label style="display:flex;gap:9px;align-items:flex-start;font-size:13.5px;margin-top:10px;cursor:pointer">
+          <input type="checkbox" id="recConsent" style="margin-top:2px">
+          <span>I consent to this recording being stored locally for the purpose, storage, access and deletion described above. I will not use real names, phone numbers or personal details in speech or ID fields.</span>
+        </label>
+      </div>
+
+      <div class="grid">
+        <div class="card span12">
+          <h3>Recording</h3>
+          <label class="mute" for="recCondition">Intended delivery (private — annotators never see this)</label>
+          <select id="recCondition" style="width:100%;background:var(--panel3);border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit;margin:6px 0 12px">
+            <option value="calm_delivery">Condition A — calm delivery</option>
+            <option value="stressed_delivery">Condition B — mildly stressed delivery</option>
+          </select>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary big" id="recStart" disabled>● Request mic &amp; start recording</button>
+            <button class="btn stop big" id="recStop" disabled>■ Stop</button>
+            <button class="btn big" id="recSave" disabled>⬇ Save locally (16 kHz WAV)</button>
+            <span class="mute">Duration: <b id="recDuration" style="color:var(--text)">0.0 s</b></span>
+          </div>
+          <audio id="recAudio" controls style="width:100%;margin-top:12px;display:none"></audio>
+          <div class="hint" id="recStatus" style="margin-top:8px">Tick consent, then press start. Pressing start again re-records (the previous take is discarded, never overwritten).</div>
+          <div class="hint" id="recSavedId" style="color:#7ee2a8;font-size:13px;margin-top:6px"></div>
+        </div>
+
+        <div class="card span12">
+          <h3>Delete a recording</h3>
+          <p class="hint">Enter the random recording ID shown after saving to permanently delete that audio file and all of its annotations. To delete <b style="color:var(--text)">all</b> recordings made with the participant token shown at your first save, use the token field below instead — anyone holding that token can delete the linked recordings, so keep it private.</p>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <input type="text" id="recDeleteId" placeholder="rec_…" autocomplete="off" style="flex:1;min-width:220px;background:var(--panel3);border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit">
+            <button class="btn stop" id="recDelete">Delete recording &amp; annotations</button>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:9px">
+            <input type="text" id="recParticipantToken" placeholder="Participant deletion token (from first save)" autocomplete="off" style="flex:1;min-width:220px;background:var(--panel3);border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit">
+            <button class="btn stop" id="recBulkDelete">Delete ALL my linked recordings</button>
+          </div>
+          <div class="hint" id="recDeleteStatus" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="annotate">
+      <div class="card" style="margin-bottom:16px;border-color:rgba(91,141,239,.4)">
+        <h3>Blind annotation</h3>
+        <p class="hint" style="font-size:13.5px;margin:4px 0 0">You will only see a <b style="color:var(--text)">random recording ID</b> and playback controls. No model prediction, confidence, intended condition, or revealing filename is shown. Label what you hear; choose “Uncertain / cannot determine” whenever the audio does not support a label — you are never forced to guess.</p>
+        <p class="hint" style="color:#ffd27d;border:1px solid rgba(242,184,75,.45);background:rgba(242,184,75,.08);border-radius:9px;padding:10px 13px;margin-top:8px">This is a local demo without login or production access control. Anyone who can access the server may access available recordings and may annotate or delete data. Keep recording IDs and participant deletion tokens private.</p>
+      </div>
+      <div class="grid">
+        <div class="card span12">
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary big" id="annLoadImported">Load imported recording (random)</button>
+            <span class="mute">Recording ID: <b id="annRecId" style="color:var(--text)">—</b></span>
+          </div>
+          <div class="hint" style="margin-top:6px">Dataset annotation: use <b style="color:var(--text)">Load imported recording (random)</b> only.</div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <button class="btn" id="annLoad">Load browser demo recording (not for dataset annotation)</button>
+            <span class="mute" style="font-size:12.5px">Browser-recorded demo clips only — separate from the imported dataset.</span>
+          </div>
+          <audio id="annAudio" controls style="width:100%;margin-top:12px;display:none"></audio>
+          <div class="hint" id="annStatus" style="margin-top:8px">Enter your pseudonym below, then press “Load imported recording (random)”. Play it, then complete the labels below.</div>
+        </div>
+
+        <div class="card span12">
+          <h3>Your labels</h3>
+          <label class="mute" for="annPseudo">Annotator pseudonym (non-identifying — do not enter a real name, phone or email)</label>
+          <input type="text" id="annPseudo" placeholder="e.g. annotator-07" autocomplete="off" style="width:100%;background:var(--panel3);border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit;margin:6px 0 12px">
+          <div class="row"><span class="mute">Arousal (−1 calm/quiet … +1 activated)</span><span><b id="annArousalVal" style="color:var(--text)">0.00</b></span></div>
+          <input type="range" id="annArousal" min="-1" max="1" step="0.01" value="0" style="width:100%">
+          <div class="row" style="margin-top:8px"><span class="mute">Valence (−1 unpleasant … +1 pleasant)</span><span><b id="annValenceVal" style="color:var(--text)">0.00</b></span></div>
+          <input type="range" id="annValence" min="-1" max="1" step="0.01" value="0" style="width:100%">
+          <label class="mute" for="annState" style="display:block;margin-top:12px">Discrete state</label>
+          <select id="annState" style="width:100%;background:var(--panel3);border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit;margin-top:6px">
+            <option value="uncertain">Uncertain / cannot determine</option>
+            <option value="calm">Calm</option>
+            <option value="stressed">Stressed</option>
+            <option value="angry">Angry</option>
+            <option value="evasive">Evasive</option>
+            <option value="distressed">Distressed</option>
+            <option value="resigned">Resigned</option>
+            <option value="cooperative">Cooperative</option>
+          </select>
+          <label class="mute" for="annDistress" style="display:block;margin-top:12px">Perceived distress</label>
+          <select id="annDistress" style="width:100%;background:var(--panel3);border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit;margin-top:6px">
+            <option value="uncertain">Uncertain</option>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+          <div class="row" style="margin-top:12px"><span class="mute">Your annotation confidence (0 = unsure, 1 = sure)</span><span><b id="annConfVal" style="color:var(--text)">0.50</b></span></div>
+          <input type="range" id="annConf" min="0" max="1" step="0.01" value="0.5" style="width:100%">
+          <label class="mute" for="annReason" style="display:block;margin-top:12px">Short reason (optional, max 280 chars — no personal details)</label>
+          <input type="text" id="annReason" maxlength="280" placeholder="Optional: what you heard…" autocomplete="off" style="width:100%;background:var(--panel3);border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit;margin-top:6px">
+          <div style="margin-top:14px"><button class="btn primary big" id="annSubmit">Submit annotation</button></div>
+          <div class="hint" id="annMsg" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ G. AUDIO & DEMO LAB ============ -->
+    <section class="panel" data-panel="lab">
+      <div class="steps" style="margin-bottom:16px">
+        <div class="step"><div class="n">1</div><b>Safety-first mode</b><p><b>Safety-first</b> is the only operating mode: handoff latches when the smoothed distress score stays at or above 0.5908 for 3 updates, or reaches 0.85 once. The mode is sent to the backend on session start and cannot change mid-session.</p></div>
+        <div class="step"><div class="n">2</div><b>Speak live or upload a file</b><p>Use the microphone for a live demo, or upload any audio file. The browser resamples to 16&nbsp;kHz mono and streams 1-second chunks — the same protocol as before. Live laptop-microphone speech is outside the training recording conditions (acted corpora recorded under controlled conditions), so state, distress and handoff outcomes are not guaranteed.</p></div>
+        <div class="step"><div class="n">3</div><b>Watch state, risk &amp; decision</b><p>Predictions arrive about once per second. If distress latches, the red handoff banner appears everywhere and stays for the session.</p></div>
+      </div>
+
+      <div class="grid">
+        <div class="card span6">
+          <h3>Operating mode</h3>
+          <div class="seg" role="group" aria-label="Operating mode">
+            <button data-mode-set="safety" class="active">Safety-first</button>
+          </div>
+          <div class="hint js-mode-desc" id="modeDesc">Safety-first mode — sent to the backend as <code>mode: "safety"</code> on start.</div>
+          <div class="hint">Selected mode: <b class="js-mode-label" style="color:var(--text)">Safety-first</b> · Session sample rate declared: <code>16000</code> Hz</div>
+        </div>
+
+        <div class="card span6">
+          <h3>Microphone</h3>
+          <button class="btn primary big js-btn-mic">▶ Start microphone monitoring</button>
+          <button class="btn stop big js-btn-stop" disabled>■ Stop</button>
+          <div class="hint">Requests microphone access with echo cancellation, noise suppression and auto-gain disabled (unchanged from the original UI) so the acoustic signal reaches the model unaltered. Device rate: <span class="js-device-sr">—</span></div>
+        </div>
+
+        <div class="card span12">
+          <h3>Upload audio file</h3>
+          <div class="dropzone js-dropzone" id="dropzone">
+            Drop an audio file here, or
+            <button class="btn js-btn-file" style="margin-left:6px">⬆ Choose file</button>
+            <div class="js-file-info" style="margin-top:8px">Accepts any format the browser can decode (wav, mp3, m4a, ogg…). Decoded, downmixed to mono and resampled to 16&nbsp;kHz in-browser, then streamed in 1-second chunks.</div>
+          </div>
+          <label class="check" style="margin-top:12px"><input type="checkbox" id="rtLab" checked> real-time speed — pace file chunks to playback duration (uncheck to analyse as fast as the backend responds)</label>
+          <div class="hint">During a presentation: keep “real-time speed” on for a natural demo, or off to process a long file quickly. Stop ends the session immediately; completed predictions remain on screen.</div>
+        </div>
+      </div>
+      <input type="file" id="file" accept="audio/*" class="sr-only" aria-label="Upload audio file">
+    </section>
+
+    <!-- ============ H. SYSTEM INFORMATION ============ -->
+    <section class="panel" data-panel="system">
+      <div class="grid">
+        <div class="card span6">
+          <h3>Connection</h3>
+          <dl class="kv">
+            <dt>Backend status</dt><dd class="js-conn-text2">Disconnected</dd>
+            <dt>WebSocket</dt><dd><code class="js-ws-url">ws://—/ws</code></dd>
+            <dt>Session source</dt><dd class="js-source">—</dd>
+            <dt>Session started</dt><dd class="js-started">—</dd>
+            <dt>Last prediction</dt><dd class="js-last-wall">—</dd>
+            <dt>Sound chunks sent</dt><dd class="js-sent">0</dd>
+            <dt>Responses received</dt><dd class="js-updates">0</dd>
+          </dl>
+        </div>
+        <div class="card span6">
+          <h3>Audio &amp; model pipeline</h3>
+          <dl class="kv">
+            <dt>Operating mode</dt><dd class="js-mode-label">Safety-first</dd>
+            <dt>Declared session rate</dt><dd>16,000 Hz <span class="mute">(backend also accepts an explicit 8 kHz declaration; this UI resamples to 16 kHz, as the original did)</span></dd>
+            <dt>Microphone device rate</dt><dd class="js-device-sr">— <span class="mute">(shown while the mic is live)</span></dd>
+            <dt>Chunk size</dt><dd>1 second · float32 little-endian · mono</dd>
+            <dt>Model (backend)</dt><dd>microsoft/wavlm-base-plus + arousal / valence / state heads, loaded by the existing backend — unchanged by this UI</dd>
+            <dt>State classes</dt><dd>angry · calm · cooperative · distressed · resigned · stressed <span class="mute">(no “evasive” class)</span></dd>
+          </dl>
+        </div>
+        <div class="card span6">
+          <h3>Processing latency (measured)</h3>
+          <div class="row"><span class="big" id="lat2">-</span><span class="mute" id="latstats2"></span></div>
+          <div class="mute">Per-update latency returned by the backend (<code>latency_ms</code>). Target &lt; 500 ms. Statistics cover the last 50 speech updates, as in the original UI.</div>
+        </div>
+        <div class="card span6">
+          <h3>Errors</h3>
+          <div class="js-error-box mute" id="errorBox">No errors this session. Server errors, microphone-denied and decode failures will be listed here and in the alert bar above.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <footer>SvaraGuard — research prototype trained on acted emotional speech. It estimates acoustic state, not truth or intent. Humans must make the final decision on any borrower. This frontend talks to the existing backend only: no mock predictions, no threshold or model changes.</footer>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   SvaraGuard — redesigned frontend (feature parity)
+   Backend contract (from app/server.py). Besides GET / and WS /ws, this page
+   also calls the HTTP APIs used by Record Speech and Blind Annotation:
+     POST   /api/recordings                               (save consented recording)
+     DELETE /api/recordings/{id}                          (delete one recording)
+     POST   /api/participant-recordings/delete            (delete by participant token)
+     GET    /api/annotation-queue, /api/imported/annotation-queue   (next recording id)
+     GET    /api/recordings/{id}/audio, /api/imported/recordings/{id}/audio
+     POST   /api/recordings/{id}/annotations, /api/imported/recordings/{id}/annotations
+   (No route lists annotations.)
+     GET  /            -> this page
+     WS   /ws          -> bidirectional
+       client -> server : {"type":"start","mode":"safety","sample_rate":16000}
+       client -> server : binary float32 little-endian mono chunks (~1 s @ 16 kHz)
+       server -> client : JSON per chunk, either
+         {t, speech:false, state:"(silence)", action:"(no update)", protected, latency_ms}
+         {t, speech:true, arousal, valence, state, conf, p_distress, action, reason, protected, latency_ms}
+         {error: "..."}
+   Classifier classes (backend): angry, calm, cooperative, distressed, resigned, stressed.
+   "evasive" is NOT a backend class and is shown as unsupported — never fabricated.
+   ===================================================================== */
+const SR = 16000;
+const ACTION_TEXT = {
+  "continue": "CONTINUE — normal call",
+  "slow_down_and_empathise": "SLOW DOWN AND EMPATHISE",
+  "offer_restructuring": "OFFER RESTRUCTURING OPTION",
+  "handoff_to_human": "HAND OFF TO HUMAN AGENT"
+};
+const ACTION_BOXES = ["action", "actionOv", "actionDec"];
+const SUPPORTED_STATES = ["calm", "stressed", "angry", "distressed", "resigned", "cooperative"];
+const STATE_LABEL = {calm:"Calm", stressed:"Stressed", angry:"Angry", distressed:"Distressed", resigned:"Resigned", cooperative:"Cooperative", evasive:"Evasive"};
+
+const $  = id => document.getElementById(id);
+const $$ = (sel, root) => Array.from((root||document).querySelectorAll(sel));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nowTime = () => new Date().toLocaleTimeString([], {hour12:false});
+const f2 = x => (typeof x === "number" && isFinite(x)) ? x.toFixed(2) : "—";
+
+/* ---------------- State store ---------------- */
+const S = {
+  ws: null, pending: null, running: false, micStop: null, analyser: null, rafId: null,
+  source: null,            // "mic" | "file"
+  hist: [],                // {t, a, v}
+  lats: [],
+  logRows: [],             // newest first, capped
+  alertRows: [], decRows: [],
+  stateCounts: {}, stateLastT: {},
+  updates: 0, speechCount: 0, silenceCount: 0, sentChunks: 0, recvCount: 0,
+  last: null,              // last speech response
+  protected: false, protectedSince: null, protectedT: null,
+  sessionStartWall: null, lastWall: null, lastT: null,
+  deviceSR: null, levelAvg: 0,
+  fileWave: null, fileDuration: 0, fileProgress: -1, fileName: null,
+  errors: []
+};
+
+/* ---------------- Small render helpers ---------------- */
+function setAll(sel, text){ $$(sel).forEach(el => { el.textContent = text; }); }
+function setStatus(t){ const el = $("status"); if (el) el.textContent = t; setAll(".js-live-status", t); }
+function showError(msg){
+  S.errors.unshift({wall: nowTime(), msg});
+  if (S.errors.length > 8) S.errors.length = 8;
+  const bar = $("errbar"); bar.textContent = msg; bar.classList.add("show");
+  const box = $("errorBox");
+  box.innerHTML = S.errors.map(e => `<div style="margin:4px 0"><span class="mute">${esc(e.wall)}</span> · ${esc(e.msg)}</div>`).join("");
+  box.classList.remove("mute");
+}
+function clearError(){ $("errbar").classList.remove("show"); $("errbar").textContent = ""; }
+
+function modeLabel(){ return "Safety-first"; }  // Safety-first is the only mode
+function syncModeUI(){
+  const m = $("mode").value, lab = modeLabel();
+  setAll(".js-mode-label", lab);
+  $$("[data-mode-set]").forEach(b => b.classList.toggle("active", b.dataset.modeSet === m));
+  const d = $("modeDesc");
+  if (d) d.innerHTML = lab + ' mode — sent to the backend as <code>mode: "' + m + '"</code> on start.';
+}
+function setRunning(on){
+  S.running = on;
+  $$(".js-btn-mic").forEach(b => b.disabled = on);
+  $$(".js-btn-file").forEach(b => b.disabled = on);
+  $$(".js-btn-stop").forEach(b => b.disabled = !on);
+  $("btnMic") && ($("btnMic").disabled = on);
+  $("btnStop") && ($("btnStop").disabled = !on);
+  $("mode").disabled = on;
+  $$("[data-mode-set]").forEach(b => b.disabled = on);
+  $("file").disabled = on;
+  $$("[data-view='live'],[data-view='lab'],[data-view='overview']").forEach(b => b.classList.toggle("is-live", on));
+  renderStatus();
+}
+function connState(){
+  if (S.errors.length && S.ws && S.ws.readyState !== 1 && !S.running) return ["crit", "Connection error"];
+  if (S.running && S.ws && S.ws.readyState === 1) return S.protected ? ["crit", "Protected — handoff active"] : ["run", "Connected · listening"];
+  if (S.running) return ["warn", "Connecting…"];
+  return ["", "Disconnected"];
+}
+function renderStatus(){
+  const [cls, txt] = connState();
+  const pill = $("connPill"); pill.className = "pill js-conn-pill " + cls;
+  setAll(".js-conn-text", txt); setAll(".js-conn-text2", txt);
+  const ov = $("ovStatus"), sub = $("ovStatusSub");
+  if (S.protected){ ov.textContent = "Handoff latched"; ov.className = "value js-sys-status v-crit"; sub.textContent = "Protection latch active — human handoff required. Started " + (S.protectedSince || "—") + "."; }
+  else if (S.running){ ov.textContent = S.last ? "Monitoring live" : "Waiting for predictions"; ov.className = "value js-sys-status v-blue"; sub.textContent = (S.source === "mic" ? "Microphone streaming" : "Analysing " + (S.fileName || "audio")) + " · mode: " + modeLabel() + "."; }
+  else if (S.updates > 0){ ov.textContent = "Session paused"; ov.className = "value js-sys-status v-mute"; sub.textContent = "Last session ended — " + S.updates + " updates received. Start again to record a new session."; }
+  else { ov.textContent = "Waiting"; ov.className = "value js-sys-status v-mute"; sub.textContent = "No session running. Start the microphone or upload audio to begin."; }
+}
+
+/* ---------------- Reset / session bookkeeping ---------------- */
+function resetUI(){
+  S.hist = []; S.lats = []; S.logRows = []; S.alertRows = []; S.decRows = [];
+  S.stateCounts = {}; S.stateLastT = {};
+  S.updates = 0; S.speechCount = 0; S.silenceCount = 0; S.sentChunks = 0; S.recvCount = 0;
+  S.last = null; S.protected = false; S.protectedSince = null; S.protectedT = null;
+  S.lastWall = null; S.lastT = null; S.errors = []; S.levelAvg = 0;
+  S.sessionStartWall = nowTime();
+  clearError();
+  $("banner").style.display = "none";
+  $("bannerMain").textContent = "DISTRESS DETECTED — HAND OFF TO HUMAN AGENT. Bot is locked: no collection pressure is possible in this call.";
+  setQuality(null);
+  ACTION_BOXES.forEach(id => { const el = $(id); if (el){ el.className = el.className.replace(/\ba-\S+/g,"").trim(); el.textContent = "Waiting for audio…"; }});
+  $$(".js-reason").forEach(el => el.textContent = "");
+  if ($("reason")) $("reason").textContent = "";
+  ["state","ar","va","lat"].forEach(id => { const e = $(id); if (e) e.textContent = "-"; });
+  if ($("conf")) $("conf").textContent = "";
+  if ($("pd")) $("pd").textContent = "-";
+  if ($("pdbar")){ $("pdbar").style.width = "0"; }
+  if ($("latstats")) $("latstats").textContent = "";
+  if ($("lat2")) $("lat2").textContent = "-";
+  if ($("latstats2")) $("latstats2").textContent = "";
+  $("log").innerHTML = ""; $("alertLog").innerHTML = ""; $("decLog").innerHTML = "";
+  setAll(".js-state", "—"); setAll(".js-ar", "—"); setAll(".js-va", "—"); setAll(".js-pd", "—");
+  setAll(".js-conf", "No prediction yet");
+  $$(".js-pd-bar,.js-level-bar").forEach(el => el.style.width = "0");
+  setAll(".js-level-pct", "—");
+  setAll(".js-source", S.source === "mic" ? "Microphone (live)" : (S.source === "file" ? "Uploaded file" : "—"));
+  setAll(".js-started", S.sessionStartWall || "—");
+  setAll(".js-last-wall", "—"); setAll(".js-last-t", "—");
+  setAll(".js-elapsed", "0.0 s"); setAll(".js-updates", "0"); setAll(".js-sent", "0");
+  setAll(".js-speech-count", "0"); setAll(".js-silence-count", "0");
+  setAll(".js-handoff-sub", "Human handoff: not triggered");
+  setAll(".js-handoff-big", "Not triggered");
+  setAll(".js-latch-big", "Inactive");
+  setAll(".js-prot-since", ""); setAll(".js-prot-since2", "The protected latch has not activated in this session.");
+  setAll(".js-device-sr", S.deviceSR ? (S.deviceSR + " Hz") : "—");
+  $$(".js-log-empty").forEach(e => e.style.display = "");
+  $$(".js-alert-empty").forEach(e => e.style.display = "");
+  $$(".js-dec-empty").forEach(e => e.style.display = "");
+  $$(".js-chart-empty").forEach(e => e.style.display = "");
+  $$(".rung").forEach(r => r.className = "rung");
+  if ($("errorBox")){ $("errorBox").textContent = "No errors this session. Server errors, microphone-denied and decode failures will be listed here and in the alert bar above."; $("errorBox").classList.add("mute"); }
+  renderEmotions(); drawAllCharts(); drawWaveIdle();
+  renderStatus();
+}
+
+/* ---------------- WebSocket (protocol preserved) ---------------- */
+function connect(){
+  return new Promise((resolve, reject) => {
+    const url = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
+    setAll(".js-ws-url", url.replace(/^wss?/, location.protocol === "https:" ? "wss" : "ws"));
+    ws = new WebSocket(url); S.ws = ws;
+    ws.binaryType = "arraybuffer";
+    ws.onopen = () => {
+      ws.send(JSON.stringify({type: "start", mode: $("mode").value, sample_rate: SR}));
+      setStatus("Connected"); renderStatus(); resolve();
+    };
+    ws.onerror = () => { setStatus("Connection error"); showError("WebSocket connection error — is the backend running at " + location.host + "?"); renderStatus(); reject(new Error("ws error")); };
+    ws.onclose = () => {
+      if (!S._intentionalClose) setStatus(S.running ? "Disconnected" : "Not connected");
+      S._intentionalClose = false;
+      if (S.pending){ const p = S.pending; S.pending = null; p(); }
+      renderStatus();
+    };
+    ws.onmessage = e => {
+      let r; try { r = JSON.parse(e.data); } catch (err){ return; }
+      handle(r);
+      if (S.pending){ const p = S.pending; S.pending = null; p(); }
+    };
+  });
+}
+let ws = null;
+
+/* ---------------- Audio quality gate (Task 4) ---------------- */
+const QUALITY_GATE_MSG = "Line too noisy to assess safely – handed to a human";
+function setQuality(q){
+  const el = $("qualPill"); if (!el) return;
+  if (!q){ el.className = "pill"; el.textContent = "Line quality: —"; return; }
+  el.className = "pill " + (q.ok ? "ok" : "warn");
+  el.textContent = "Line quality: " + (q.ok ? "OK" : "Poor");
+}
+
+/* ---------------- Prediction handling (mirrors legacy logic) ---------------- */
+function handle(r){
+  S.recvCount++;
+  if (r.error){ setStatus("Server error: " + r.error); showError("Server error: " + r.error); return; }
+  const wall = nowTime();
+  S.lastWall = wall; S.lastT = (typeof r.t === "number") ? r.t.toFixed(1) + " s" : "—";
+  S.updates++;
+  const wasProtected = S.protected;
+  if (r.protected && !S.protected){
+    S.protected = true; S.protectedSince = wall; S.protectedT = r.t;
+    $("banner").style.display = "block";
+    setAll(".js-prot-since", "Latch activated at " + wall + " (session t = " + r.t + " s).");
+    setAll(".js-prot-since2", "Latch activated at " + wall + " (session t = " + r.t + " s). This cannot be reversed from the UI — start a new session to reset.");
+    setAll(".js-latch-big", "ACTIVE — protected");
+    setAll(".js-handoff-big", "Handoff required");
+    setAll(".js-handoff-sub", "Human handoff: ACTIVE since " + wall);
+  }
+  if (r.quality) setQuality(r.quality);
+  if (r.quality_gate_triggered){
+    $("bannerMain").textContent = QUALITY_GATE_MSG;
+    setAll(".js-handoff-big", "Handoff required: line too noisy");
+  }
+
+  if (!r.speech){
+    S.silenceCount++;
+    S.logRows.unshift({wall, t:r.t, state:r.state, pd:null, action:r.action, reason:(r.quality_gate_triggered ? QUALITY_GATE_MSG : "— (no update)"), silence:true});
+    if (S.logRows.length > 200) S.logRows.length = 200;
+    renderLogs(); renderCounts(); renderStatus();
+    return;
+  }
+
+  S.speechCount++;
+  if (typeof r.latency_ms === "number") S.lats.push(r.latency_ms);
+  S.hist.push({t:r.t, a:r.arousal, v:r.valence});
+  if (S.hist.length > 900) S.hist.splice(0, S.hist.length - 900);
+  S.last = r;
+  if (r.state){ S.stateCounts[r.state] = (S.stateCounts[r.state] || 0) + 1; S.stateLastT[r.state] = r.t; }
+
+  const act = r.action;
+  ACTION_BOXES.forEach(id => { const el = $(id); if (!el) return; el.className = ("js-action-box " + (id==="action" ? "" : "") + "a-" + act).replace(/\s+/g," ").trim(); if (id !== "action"){ el.style.cssText = ""; } el.textContent = ACTION_TEXT[act] || act; });
+  if ($("action")) $("action").className = "a-" + act;
+  ["actionOv","actionDec"].forEach(id => { const el = $(id); if (el){ el.className = "js-action-box a-" + act; el.style.background=""; el.style.color=""; el.style.borderColor=""; }});
+  setAll(".js-reason", r.reason || "");
+  if ($("reason")) $("reason").textContent = r.reason || "";
+
+  const stateLabel = r.state ? (STATE_LABEL[r.state] || r.state) : "—";
+  setAll(".js-state", stateLabel);
+  setAll(".js-conf", (typeof r.conf === "number") ? "confidence " + r.conf.toFixed(2) : "No prediction yet");
+  if ($("conf")) $("conf").textContent = (typeof r.conf === "number") ? "confidence " + r.conf.toFixed(2) : "";
+  setAll(".js-pd", (typeof r.p_distress === "number") ? r.p_distress.toFixed(2) : "—");
+  if ($("pd")) $("pd").textContent = (typeof r.p_distress === "number") ? r.p_distress.toFixed(2) : "-";
+  const pdv = (typeof r.p_distress === "number") ? r.p_distress : 0;
+  const pdColor = pdv >= 0.5 ? "var(--red)" : (pdv >= 0.25 ? "var(--amber)" : "var(--green)");
+  if ($("pdbar")){ $("pdbar").style.width = Math.round(pdv * 100) + "%"; $("pdbar").style.background = pdColor; }
+  $$(".js-pd-bar").forEach(el => { el.style.width = Math.round(pdv * 100) + "%"; el.style.background = pdColor; });
+  setAll(".js-ar", f2(r.arousal)); setAll(".js-va", f2(r.valence));
+  if ($("ar")) $("ar").textContent = f2(r.arousal);
+  if ($("va")) $("va").textContent = f2(r.valence);
+  if ($("sfPd")) $("sfPd").textContent = f2(r.p_distress);
+
+  if (typeof r.latency_ms === "number"){
+    const latTxt = Math.round(r.latency_ms) + " ms";
+    if ($("lat")) $("lat").textContent = latTxt;
+    if ($("lat2")) $("lat2").textContent = latTxt;
+    const recent = S.lats.slice(-50).slice().sort((x,y) => x - y);
+    if (recent.length){
+      const p95 = recent[Math.min(recent.length - 1, Math.floor(recent.length * 0.95))];
+      const avg = recent.reduce((s,x) => s + x, 0) / recent.length;
+      const stats = "avg " + Math.round(avg) + " ms, p95 " + Math.round(p95) + " ms (last " + recent.length + ")";
+      if ($("latstats")) $("latstats").textContent = stats;
+      if ($("latstats2")) $("latstats2").textContent = stats;
+    }
+  }
+
+  S.logRows.unshift({wall, t:r.t, state:r.state, pd:r.p_distress, action:act, reason:r.reason || "", silence:false});
+  if (S.logRows.length > 200) S.logRows.length = 200;
+  S.decRows.unshift({wall, t:r.t, action:act, reason:r.reason || ""});
+  if (S.decRows.length > 60) S.decRows.length = 60;
+  if ((act && act !== "continue") || r.protected){
+    S.alertRows.unshift({wall, t:r.t, state:r.state, pd:r.p_distress, action:act, reason:r.reason || ""});
+    if (S.alertRows.length > 60) S.alertRows.length = 60;
+  }
+
+  $$(".rung").forEach(el => { el.className = "rung" + (el.dataset.action === act ? " on-" + act : ""); });
+  renderLogs(); renderCounts(); renderEmotions(); drawAllCharts(); renderStatus();
+  $$(".js-chart-empty").forEach(e => e.style.display = S.hist.length ? "none" : "");
+  void wasProtected;
+}
+function renderCounts(){
+  setAll(".js-updates", String(S.updates));
+  setAll(".js-sent", String(S.sentChunks));
+  setAll(".js-speech-count", String(S.speechCount));
+  setAll(".js-silence-count", String(S.silenceCount));
+  setAll(".js-last-wall", S.lastWall || "—");
+  setAll(".js-last-t", S.lastT || "—");
+  setAll(".js-elapsed", (S.lastT && S.last) ? (Number(S.last.t).toFixed(1) + " s") : (S.lastT || "0.0 s"));
+}
+function rowHtml(r, withState){
+  const pd = (r.pd === null || r.pd === undefined) ? "—" : Number(r.pd).toFixed(2);
+  const act = r.action || "—";
+  const tagCls = act === "handoff_to_human" ? "tag crit" : (act === "continue" ? "tag ok" : (act === "(no update)" ? "tag" : "tag warn"));
+  const st = STATE_LABEL[r.state] || r.state || "—";
+  return `<tr><td>${esc(r.wall)}</td><td>${esc(r.t)}</td>` +
+    (withState ? `<td>${esc(st)}</td><td>${pd}</td>` : "") +
+    `<td><span class="${tagCls}">${esc(act)}</span></td><td>${esc(r.reason || "")}</td></tr>`;
+}
+function renderLogs(){
+  $("log").innerHTML = S.logRows.map(r => rowHtml(r, true)).join("");
+  $("alertLog").innerHTML = S.alertRows.map(r => rowHtml(r, true)).join("");
+  $("decLog").innerHTML = S.decRows.map(r => `<tr><td>${esc(r.wall)}</td><td>${esc(r.t)}</td><td><span class="${r.action==="handoff_to_human"?"tag crit":(r.action==="continue"?"tag ok":"tag warn")}">${esc(r.action)}</span></td><td>${esc(r.reason||"")}</td></tr>`).join("");
+  $$(".js-log-empty").forEach(e => e.style.display = S.logRows.length ? "none" : "");
+  $$(".js-alert-empty").forEach(e => e.style.display = S.alertRows.length ? "none" : "");
+  $$(".js-dec-empty").forEach(e => e.style.display = S.decRows.length ? "none" : "");
+}
+
+/* ---------------- Emotion cards ---------------- */
+function renderEmotions(){
+  const grid = $("emoGrid"); if (!grid) return;
+  const cur = S.last ? S.last.state : null;
+  const total = Math.max(1, S.speechCount);
+  const card = (key, label, supported) => {
+    const n = supported ? (S.stateCounts[key] || 0) : 0;
+    const share = supported ? Math.round(n / total * 100) : 0;
+    const lastT = supported && S.stateLastT[key] !== undefined ? ("last at t = " + S.stateLastT[key] + " s") : "not yet predicted this session";
+    const active = supported && key === cur;
+    const meta = supported
+      ? `${n} update${n===1?"":"s"} · ${share}% of speech updates<br>${lastT}${active ? '<br><b style="color:#a9c6ff">Current detected state</b>' : ""}`
+      : `Not supported by the backend classifier.<br>No prediction is shown for this state.`;
+    return `<div class="emo${active?" active":""}${supported?"":" unsupported"}">
+      <div class="name">${label} ${supported ? "" : '<span class="tag warn">unsupported</span>'} ${active ? '<span class="tag" style="color:#a9c6ff;border-color:rgba(91,141,239,.55)">current</span>' : ""}</div>
+      <div class="meta">${meta}</div>
+      ${supported ? `<div class="share"><div style="width:${share}%"></div></div>` : `<div class="share"><div style="width:0"></div></div>`}
+    </div>`;
+  };
+  grid.innerHTML =
+    card("calm","Calm",true) + card("stressed","Stressed",true) + card("angry","Angry",true) +
+    card("evasive","Evasive",false) +
+    card("distressed","Distressed",true) + card("resigned","Resigned",true) + card("cooperative","Cooperative",true);
+}
+
+/* ---------------- Charts (canvas, no dependencies) ---------------- */
+function setupCanvas(c){
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  if (!w || !h) return null;
+  if (c.width !== Math.round(w*dpr) || c.height !== Math.round(h*dpr)){ c.width = Math.round(w*dpr); c.height = Math.round(h*dpr); }
+  const g = c.getContext("2d");
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,w,h);
+  return {g,w,h};
+}
+function drawAxes(g,w,h,pts){
+  const left = 36, right = 8, top = 8, bottom = 22;
+  const iw = w - left - right, ih = h - top - bottom;
+  g.font = "11px system-ui"; g.lineWidth = 1;
+  [-1,-0.5,0,0.5,1].forEach(v => {
+    const y = top + (1 - (v + 1)/2) * ih;
+    g.strokeStyle = v === 0 ? "rgba(148,176,219,.38)" : "rgba(148,176,219,.15)";
+    g.beginPath(); g.moveTo(left,y); g.lineTo(left+iw,y); g.stroke();
+    g.fillStyle = "#8fa3bd"; g.fillText(v.toFixed(v===0||v===1||v===-1?0:1), 10, y+4);
+  });
+  if (pts.length){
+    const t0 = pts[0].t, t1 = pts[pts.length-1].t;
+    g.fillStyle = "#8fa3bd";
+    g.fillText(t0.toFixed(0)+"s", left, h-6);
+    const lab = t1.toFixed(0)+"s"; g.fillText(lab, left+iw-g.measureText(lab).width, h-6);
+  }
+  return {left, iw, top, ih, t0: pts.length?pts[0].t:0, t1: pts.length?pts[pts.length-1].t:1};
+}
+const clampAV = v => Math.max(-1, Math.min(1, Number(v) || 0));
+function drawLine(g, ax, pts, key, color){
+  if (pts.length < 1) return;
+  const span = Math.max(1, ax.t1 - ax.t0);
+  const x = p => ax.left + (p.t - ax.t0)/span * ax.iw;
+  const y = v => ax.top + (1 - (clampAV(v)+1)/2) * ax.ih;
+  g.strokeStyle = color; g.lineWidth = 2; g.lineJoin = "round"; g.beginPath();
+  pts.forEach((p,i) => i ? g.lineTo(x(p), y(p[key])) : g.moveTo(x(p), y(p[key])));
+  g.stroke();
+  const last = pts[pts.length-1];
+  g.fillStyle = color; g.beginPath(); g.arc(x(last), y(last[key]), 3.2, 0, Math.PI*2); g.fill();
+}
+function drawSingle(id, key, color){
+  const c = $(id); if (!c) return;
+  const s = setupCanvas(c); if (!s) return;
+  const pts = S.hist.slice(-240);
+  const ax = drawAxes(s.g, s.w, s.h, pts);
+  drawLine(s.g, ax, pts, key, color);
+  if (!pts.length){ s.g.fillStyle = "#607690"; s.g.font = "12px system-ui"; s.g.fillText("No speech predictions yet", ax.left+10, ax.top+22); }
+}
+function drawCombined(id){
+  const c = $(id); if (!c) return;
+  const s = setupCanvas(c); if (!s) return;
+  const pts = S.hist.slice(-240);
+  const ax = drawAxes(s.g, s.w, s.h, pts);
+  drawLine(s.g, ax, pts, "a", "#fb923c");
+  drawLine(s.g, ax, pts, "v", "#5b8def");
+  if (!pts.length){ s.g.fillStyle = "#607690"; s.g.font = "12px system-ui"; s.g.fillText("No speech predictions yet", ax.left+10, ax.top+22); }
+}
+function drawAllCharts(){ drawCombined("chart"); drawCombined("avChart"); drawSingle("arChart","a","#fb923c"); drawSingle("vaChart","v","#5b8def"); }
+
+/* ---------------- Waveform ---------------- */
+function drawWaveIdle(){
+  const c = $("wave"); if (!c) return;
+  const s = setupCanvas(c); if (!s) return;
+  const {g,w,h} = s;
+  if (S.fileWave && S.fileWave.length){
+    drawFileWaveform(g,w,h);
+    return;
+  }
+  g.strokeStyle = "rgba(148,176,219,.25)"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(0,h/2); g.lineTo(w,h/2); g.stroke();
+  g.fillStyle = "#607690"; g.font = "12px system-ui";
+  g.fillText(S.running ? "Listening…" : "No audio yet — waveform will show the live microphone signal or decoded file peaks.", 12, h/2 - 10);
+}
+function drawFileWaveform(g,w,h){
+  const y = S.fileWave, n = y.length;
+  const peaks = 220, done = S.fileProgress >= 0 ? (S.fileProgress / Math.max(1, Math.ceil(n / SR))) : 0;
+  g.fillStyle = "#16283f"; g.fillRect(0,0,w,h);
+  for (let i=0;i<peaks;i++){
+    const a = Math.floor(i/peaks*n), b = Math.max(a+1, Math.floor((i+1)/peaks*n));
+    let mx = 0; const step = Math.max(1, Math.floor((b-a)/64));
+    for (let j=a;j<b;j+=step){ const v = Math.abs(y[j] || 0); if (v > mx) mx = v; }
+    const bh = Math.max(1.5, Math.min(1,mx) * (h*0.44));
+    g.fillStyle = (i/peaks <= done) ? "#5b8def" : "rgba(125,180,255,.45)";
+    g.fillRect(6 + i*(w-12)/peaks, h/2 - bh, Math.max(1,(w-12)/peaks - 0.6), bh*2);
+  }
+  if (S.fileProgress >= 0){
+    g.fillStyle = "#e8eff8"; g.font = "11px system-ui";
+    g.fillText("Analysed " + Math.min(S.fileProgress+1, Math.ceil(n/SR)) + "s chunk(s) of " + Math.ceil(n/SR) + "s", 10, 16);
+  }
+}
+function startWaveLoop(){
+  cancelAnimationFrame(S.rafId);
+  const c = $("wave"); if (!c) return;
+  const data = new Uint8Array(1024);
+  const tick = () => {
+    if (!S.running || S.source !== "mic" || !S.analyser) return;
+    const s = setupCanvas(c); if (!s) return;
+    const {g,w,h} = s;
+    S.analyser.getByteTimeDomainData(data);
+    g.fillStyle = "#0a1322"; g.fillRect(0,0,w,h);
+    g.strokeStyle = "#7db4ff"; g.lineWidth = 1.8; g.beginPath();
+    let sum = 0;
+    for (let i=0;i<data.length;i+=4){
+      const v = (data[i]-128)/128; sum += v*v;
+      const x = i/(data.length-4)*w, yy = h/2 + v*h*0.44;
+      i===0 ? g.moveTo(x,yy) : g.lineTo(x,yy);
+    }
+    g.stroke();
+    const rms = Math.sqrt(sum/(data.length/4));
+    S.levelAvg = S.levelAvg*0.82 + rms*0.18;
+    const pct = Math.min(100, Math.round(S.levelAvg*320));
+    $$(".js-level-bar").forEach(el => el.style.width = pct + "%");
+    setAll(".js-level-pct", pct + "%");
+    S.rafId = requestAnimationFrame(tick);
+  };
+  S.rafId = requestAnimationFrame(tick);
+}
+
+/* ---------------- Mic (protocol + processing preserved from legacy UI) ---------------- */
+function downsample(buf, inRate){
+  const ratio = inRate / SR, out = new Float32Array(SR);
+  for (let i = 0; i < SR; i++){
+    const s = Math.floor(i * ratio), e = Math.min(buf.length, Math.max(s + 1, Math.floor((i + 1) * ratio)));
+    let sum = 0; for (let j = s; j < e; j++) sum += buf[j];
+    out[i] = sum / (e - s);
+  }
+  return out;
+}
+async function startMic(){
+  S.source = "mic"; S.fileWave = null; S.fileProgress = -1; S.fileName = null;
+  resetUI();
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+  } catch (e){ setStatus("Mic access nahi mila: " + e.message); showError("Microphone access denied: " + e.message); return; }
+  try { await connect(); }
+  catch (e){ stream.getTracks().forEach(t => t.stop()); return; }
+  setRunning(true); setStatus("Listening…");
+  setAll(".js-source", "Microphone (live)");
+  setAll(".js-wave-caption", "Live microphone waveform (browser-analysed, local only) — predictions stream from the backend about once per second.");
+  const actx = new AudioContext();
+  const src = actx.createMediaStreamSource(stream);
+  const proc = actx.createScriptProcessor(4096, 1, 1);
+  S.deviceSR = actx.sampleRate;
+  setAll(".js-device-sr", actx.sampleRate + " Hz");
+  try { S.analyser = actx.createAnalyser(); S.analyser.fftSize = 2048; src.connect(S.analyser); } catch(e){ S.analyser = null; }
+  const sr = actx.sampleRate; let acc = [], accLen = 0;
+  proc.onaudioprocess = ev => {
+    const d = ev.inputBuffer.getChannelData(0); acc.push(new Float32Array(d)); accLen += d.length;
+    while (accLen >= sr){
+      const all = new Float32Array(accLen); let o = 0;
+      for (const a of acc){ all.set(a, o); o += a.length; }
+      const one = all.subarray(0, Math.round(sr)), rest = all.slice(Math.round(sr));
+      acc = rest.length ? [rest] : []; accLen = rest.length;
+      if (ws && ws.readyState === 1){ ws.send(downsample(one, sr).buffer); S.sentChunks++; renderCounts(); }
+    }
+  };
+  src.connect(proc); proc.connect(actx.destination);
+  S.micStop = () => { try{proc.disconnect();}catch(e){} try{src.disconnect();}catch(e){} stream.getTracks().forEach(t => t.stop()); actx.close().catch(()=>{}); };
+  startWaveLoop();
+}
+
+/* ---------------- File (protocol + pacing preserved from legacy UI) ---------------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function rtChecked(){ const a = $("rt"), b = $("rtLab"); const v = (b && !b.checked) ? false : (a ? a.checked : true); if (a) a.checked = v; if (b) b.checked = v; return v; }
+async function runFile(file){
+  if (!file) return;
+  S.source = "file"; S.fileName = file.name; S.fileWave = null; S.fileProgress = -1;
+  resetUI();
+  setStatus("Audio decode ho raha hai…");
+  setAll(".js-file-info", "Decoding “" + file.name + "” …");
+  let y;
+  try {
+    const actx = new AudioContext();
+    const buf = await actx.decodeAudioData(await file.arrayBuffer());
+    actx.close();
+    const off = new OfflineAudioContext(1, Math.ceil(buf.duration * SR), SR);
+    const s = off.createBufferSource(); s.buffer = buf; s.connect(off.destination); s.start();
+    y = (await off.startRendering()).getChannelData(0);
+  } catch (e){ setStatus("Audio decode fail: " + e.message); showError("Audio decode failed for “" + file.name + "”: " + e.message); return; }
+  S.fileWave = y; S.fileDuration = y.length / SR;
+  setAll(".js-file-info", "“" + file.name + "” · " + S.fileDuration.toFixed(1) + " s decoded · streaming in 1-second chunks at 16 kHz.");
+  setAll(".js-source", "Uploaded file");
+  setAll(".js-wave-caption", "Decoded waveform of “" + file.name + "” (real audio peaks; blue = analysed so far).");
+  drawWaveIdle();
+  try { await connect(); } catch (e){ return; }
+  setRunning(true); setStatus("Analysing: " + file.name);
+  for (let sIdx = 0; (sIdx + 1) * SR <= y.length && S.running; sIdx++){
+    const done = new Promise(res => S.pending = res);
+    const t0 = performance.now();
+    ws.send(y.slice(sIdx * SR, (sIdx + 1) * SR).buffer); S.sentChunks++; renderCounts();
+    S.fileProgress = sIdx; drawWaveIdle();
+    await done;
+    if (rtChecked()) await sleep(Math.max(0, 1000 - (performance.now() - t0)));
+  }
+  S.fileProgress = Math.ceil(y.length / SR);
+  drawWaveIdle();
+  stopAll(S.running ? "Finished: " + file.name : "Stopped");
+}
+function stopAll(msg){
+  const was = S.running; S.running = false;
+  cancelAnimationFrame(S.rafId);
+  if (S.micStop){ try{S.micStop();}catch(e){} S.micStop = null; }
+  S.analyser = null;
+  if (ws){ S._intentionalClose = true; try{ ws.close(); }catch(e){} ws = null; S.ws = null; }
+  setRunning(false);
+  setStatus(msg || "Stopped");
+  setAll(".js-wave-caption", was ? "Session stopped — predictions above remain from the last session." : "Waiting — start the microphone or upload a file.");
+  renderStatus();
+}
+
+/* ---------------- Matched-Text Experiment ----------------
+   Reuses the EXISTING /ws protocol exactly as live/file monitoring does:
+   {type:"start",mode,sample_rate:16000} then binary float32 1s chunks,
+   waiting for each JSON response. Each recording gets its OWN connection
+   (the backend creates an isolated session per connection), so a live
+   session on the dashboard is not disturbed. No new endpoint, no mock data.
+   Reported per-recording state/arousal/valence/p_distress/action are the
+   LAST speech response verbatim; means/majority are labelled as derived. */
+const MT = { running: false, abort: false };
+
+function mtSetStatus(t){ const el = $("mtStatus"); if (el) el.textContent = t; }
+function mtShowError(msg){
+  const e = $("mtError"); if (e){ e.textContent = msg; e.style.display = msg ? "" : "none"; }
+  if (msg) mtSetStatus(msg);
+}
+function mtShowValid(msg){
+  const e = $("mtValid"); if (e){ e.textContent = msg || ""; e.style.display = msg ? "" : "none"; }
+}
+function mtSetBusy(on){
+  MT.running = on;
+  if ($("mtRun")) $("mtRun").disabled = on;
+  if ($("mtCancel")) $("mtCancel").disabled = !on;
+  if ($("mtPickA")) $("mtPickA").disabled = on;
+  if ($("mtPickB")) $("mtPickB").disabled = on;
+}
+function mtFileLabel(inputId, nameId){
+  const f = $(inputId) && $(inputId).files && $(inputId).files[0];
+  const el = $(nameId);
+  if (el) el.textContent = f ? ("Selected: " + f.name + " (" + Math.max(1, Math.round(f.size/1024)) + " KB)") : "No file selected.";
+  return f || null;
+}
+
+async function mtDecode16k(file, label){
+  if (!file || file.size === 0) throw new Error("Recording " + label + " is empty (0 bytes) — please choose a non-empty audio file.");
+  let y;
+  try {
+    const actx = new AudioContext();
+    const buf = await actx.decodeAudioData(await file.arrayBuffer());
+    actx.close();
+    const off = new OfflineAudioContext(1, Math.ceil(buf.duration * SR), SR);
+    const s = off.createBufferSource(); s.buffer = buf; s.connect(off.destination); s.start();
+    y = (await off.startRendering()).getChannelData(0);
+  } catch (e) {
+    throw new Error("Recording " + label + " could not be decoded (" + (e && e.message ? e.message : e) + "). Unsupported or corrupt audio file.");
+  }
+  if (!y || y.length < SR) throw new Error("Recording " + label + " is shorter than 1 second after decoding — no complete analysis chunk. Please choose a longer recording.");
+  return y;
+}
+
+function mtConnectOnce(mode){
+  return new Promise((resolve, reject) => {
+    const url = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
+    let done = false;
+    const w = new WebSocket(url);
+    w.binaryType = "arraybuffer";
+    const fail = (msg) => { if (!done){ done = true; try{ w.close(); }catch(e){} reject(new Error(msg)); } };
+    const timer = setTimeout(() => fail("Connection to the backend timed out while opening " + url + ". Is the backend running?"), 15000);
+    w.onopen = () => { clearTimeout(timer); done = true; w.send(JSON.stringify({type:"start", mode:mode, sample_rate:SR})); resolve(w); };
+    w.onerror = () => fail("WebSocket connection failed (" + url + "). Is the backend running and reachable?");
+    w.onclose = () => { if (!done) fail("Connection to the backend closed unexpectedly before it opened."); };
+  });
+}
+
+async function mtProcess(file, label, mode, onProgress){
+  const y = await mtDecode16k(file, label);
+  const total = Math.floor(y.length / SR);
+  const w = await mtConnectOnce(mode);
+  const responses = [];
+  let pendingRes = null;
+  let connError = null;
+  w.onmessage = e => {
+    let r; try { r = JSON.parse(e.data); } catch (err){ return; }
+    if (r && r.error){ connError = new Error("Backend returned an error for recording " + label + ": " + r.error); }
+    else responses.push(r);
+    if (pendingRes){ const p = pendingRes; pendingRes = null; p(r); }
+  };
+  w.onerror = () => { connError = connError || new Error("WebSocket error while processing recording " + label + "."); if (pendingRes){ const p = pendingRes; pendingRes = null; p(null); } };
+  w.onclose = () => { if (pendingRes){ const p = pendingRes; pendingRes = null; p(null); } };
+  try {
+    for (let sIdx = 0; sIdx < total; sIdx++){
+      if (MT.abort) throw new Error("Comparison cancelled by user.");
+      onProgress(label, sIdx + 1, total);
+      const done = new Promise(res => { pendingRes = res; });
+      w.send(y.slice(sIdx * SR, (sIdx + 1) * SR).buffer);
+      const r = await Promise.race([done, sleep(60000).then(() => "__timeout__")]);
+      if (r === "__timeout__") throw new Error("Timed out waiting for a backend prediction for recording " + label + " (chunk " + (sIdx+1) + "/" + total + ").");
+      if (connError) throw connError;
+      if (r === null) throw new Error("Connection to the backend closed while processing recording " + label + ".");
+      if (r && r.error) throw new Error("Backend returned an error for recording " + label + ": " + r.error);
+    }
+  } finally {
+    MT._mtIntentional = true;
+    try { w.close(); } catch(e){}
+  }
+  const speech = responses.filter(r => r && r.speech);
+  const silence = responses.filter(r => r && !r.speech).length;
+  const last = speech.length ? speech[speech.length - 1] : null;
+  const mean = k => speech.length ? speech.reduce((s,r) => s + (typeof r[k] === "number" ? r[k] : 0), 0) / speech.length : null;
+  const latVals = speech.map(r => r.latency_ms).filter(v => typeof v === "number");
+  const counts = {};
+  speech.forEach(r => { if (r.state) counts[r.state] = (counts[r.state] || 0) + 1; });
+  let majority = null, majorityN = 0;
+  Object.keys(counts).forEach(k => { if (counts[k] > majorityN){ majority = k; majorityN = counts[k]; } });
+  return {
+    label, fileName: file.name, duration: y.length / SR, totalChunks: total,
+    responses, speech, silenceCount: silence, last,
+    meanArousal: speech.length ? mean("arousal") : null,
+    meanValence: speech.length ? mean("valence") : null,
+    meanLatency: latVals.length ? latVals.reduce((a,b)=>a+b,0)/latVals.length : null,
+    majorityState: majority, majorityN,
+    protectedEver: responses.some(r => r && r.protected),
+    finalProtected: last ? !!last.protected : (responses.length ? !!responses[responses.length-1].protected : false)
+  };
+}
+
+function mtBarAV(el, v){
+  if (!el) return;
+  if (typeof v !== "number" || !isFinite(v)){ el.style.width = "0%"; return; }
+  el.style.width = Math.round((clampAV(v) + 1) / 2 * 100) + "%";
+}
+function mtSpark(canvasId, speech){
+  const c = $(canvasId); if (!c) return;
+  const s = setupCanvas(c); if (!s) return;
+  const pts = (speech || []).map(r => ({t:r.t, a:r.arousal, v:r.valence})).filter(p => typeof p.a === "number");
+  const ax = drawAxes(s.g, s.w, s.h, pts);
+  drawLine(s.g, ax, pts, "a", "#fb923c");
+  drawLine(s.g, ax, pts, "v", "#5b8def");
+  if (!pts.length){ s.g.fillStyle = "#607690"; s.g.font = "12px system-ui"; s.g.fillText("No speech predictions returned", ax.left + 10, ax.top + 22); }
+}
+function mtRenderSide(side, res){
+  const S_ = side; // "A" | "B"
+  const set = (id, txt) => { const e = $(id); if (e) e.textContent = txt; };
+  set("mtFileLabel" + S_, res.fileName + " · " + res.duration.toFixed(1) + " s decoded · " + res.totalChunks + " chunk(s) sent");
+  const last = res.last;
+  const actEl = $("mtAction" + S_);
+  if (!last){
+    set("mtState" + S_, "No speech prediction");
+    set("mtConf" + S_, "");
+    set("mtAr" + S_, "—"); set("mtVa" + S_, "—"); set("mtPd" + S_, "—");
+    mtBarAV($("mtArBar" + S_), null); mtBarAV($("mtVaBar" + S_), null);
+    const pb = $("mtPdBar" + S_); if (pb){ pb.style.width = "0%"; }
+    set("mtDetail" + S_, "Backend returned no speech updates for this recording (" + res.silenceCount + " silence / no-update response(s)). Nothing is estimated in place of a prediction.");
+    if (actEl){ actEl.className = ""; actEl.style.cssText = "font-size:15px;font-weight:700;padding:13px;border-radius:9px;text-align:center;background:#162134;color:var(--mute);border:1px solid var(--line);margin-top:12px"; actEl.textContent = "NO SPEECH PREDICTION RETURNED"; }
+    set("mtReason" + S_, "");
+  } else {
+    set("mtState" + S_, STATE_LABEL[last.state] || last.state || "—");
+    set("mtConf" + S_, (typeof last.conf === "number") ? "confidence " + last.conf.toFixed(2) : "");
+    set("mtAr" + S_, f2(last.arousal)); set("mtVa" + S_, f2(last.valence));
+    mtBarAV($("mtArBar" + S_), last.arousal); mtBarAV($("mtVaBar" + S_), last.valence);
+    const hasPd = typeof last.p_distress === "number";
+    set("mtPd" + S_, hasPd ? last.p_distress.toFixed(2) : "not returned");
+    const pb = $("mtPdBar" + S_);
+    if (pb){ pb.style.width = hasPd ? Math.round(last.p_distress * 100) + "%" : "0%"; pb.style.background = hasPd ? (last.p_distress >= 0.5 ? "var(--red)" : (last.p_distress >= 0.25 ? "var(--amber)" : "var(--green)")) : "transparent"; }
+    const parts = [];
+    parts.push(res.speech.length + " speech update(s), " + res.silenceCount + " silence/no-update, from " + res.totalChunks + " chunk(s).");
+    if (res.meanArousal !== null) parts.push("Derived means over speech updates: arousal " + res.meanArousal.toFixed(2) + ", valence " + res.meanValence.toFixed(2) + ".");
+    if (res.majorityState) parts.push("Most frequent predicted state: " + (STATE_LABEL[res.majorityState] || res.majorityState) + " (" + res.majorityN + " of " + res.speech.length + ").");
+    if (res.meanLatency !== null) parts.push("Mean backend latency " + Math.round(res.meanLatency) + " ms.");
+    set("mtDetail" + S_, parts.join(" "));
+    if (actEl){ actEl.className = "a-" + last.action; actEl.style.cssText = "font-size:15px;font-weight:700;padding:13px;border-radius:9px;text-align:center;margin-top:12px"; actEl.textContent = ACTION_TEXT[last.action] || last.action || "—"; }
+    set("mtReason" + S_, last.reason ? ("Backend reason: " + last.reason) : "");
+  }
+  set("mtProt" + S_, res.protectedEver ? "Protection latch: ACTIVATED during this recording (backend). A human handoff is required for that session." : "Protection latch: not activated during this recording.");
+  mtSpark("mtChart" + S_, res.speech);
+}
+function mtFmt(v, digits){ return (typeof v === "number" && isFinite(v)) ? v.toFixed(digits || 2) : "—"; }
+function mtDelta(a, b){ return (typeof a === "number" && typeof b === "number") ? (b - a) : null; }
+function mtRenderDiff(A, B){
+  const set = (id, txt) => { const e = $(id); if (e) e.textContent = txt; };
+  const badge = (same, sameTxt, diffTxt) => same ? (sameTxt) : (diffTxt);
+  const la = A.last, lb = B.last;
+  set("mtDiffStateA", la ? (STATE_LABEL[la.state] || la.state) : "no prediction");
+  set("mtDiffStateB", lb ? (STATE_LABEL[lb.state] || lb.state) : "no prediction");
+  set("mtDiffArA", la ? mtFmt(la.arousal) : "—"); set("mtDiffArB", lb ? mtFmt(lb.arousal) : "—");
+  set("mtDiffVaA", la ? mtFmt(la.valence) : "—"); set("mtDiffVaB", lb ? mtFmt(lb.valence) : "—");
+  set("mtDiffPdA", la && typeof la.p_distress === "number" ? mtFmt(la.p_distress) : "—");
+  set("mtDiffPdB", lb && typeof lb.p_distress === "number" ? mtFmt(lb.p_distress) : "—");
+  set("mtDiffMeanA", A.meanArousal !== null ? (mtFmt(A.meanArousal) + " / " + mtFmt(A.meanValence)) : "—");
+  set("mtDiffMeanB", B.meanArousal !== null ? (mtFmt(B.meanArousal) + " / " + mtFmt(B.meanValence)) : "—");
+  set("mtDiffActA", la ? (ACTION_TEXT[la.action] || la.action) : "—");
+  set("mtDiffActB", lb ? (ACTION_TEXT[lb.action] || lb.action) : "—");
+
+  if (!la || !lb){
+    set("mtDiffState", "—"); set("mtDiffAr", "—"); set("mtDiffVa", "—"); set("mtDiffPd", "—"); set("mtDiffMean", "—"); set("mtDiffAct", "—");
+    set("mtVerdict", "At least one recording returned no speech prediction, so no state difference can be computed. Check that both files contain audible speech.");
+    return;
+  }
+  const dAr = mtDelta(la.arousal, lb.arousal), dVa = mtDelta(la.valence, lb.valence), dPd = mtDelta(la.p_distress, lb.p_distress);
+  set("mtDiffState", badge(la.state === lb.state, "Same predicted state", "Different predicted state"));
+  set("mtDiffAr", dAr === null ? "—" : (dAr >= 0 ? "+" : "") + dAr.toFixed(2) + (Math.abs(dAr) < 0.005 ? " (no change)" : ""));
+  set("mtDiffVa", dVa === null ? "—" : (dVa >= 0 ? "+" : "") + dVa.toFixed(2) + (Math.abs(dVa) < 0.005 ? " (no change)" : ""));
+  set("mtDiffPd", dPd === null ? "not returned by backend" : (dPd >= 0 ? "+" : "") + dPd.toFixed(2));
+  const dmA = mtDelta(A.meanArousal, B.meanArousal), dmV = mtDelta(A.meanValence, B.meanValence);
+  set("mtDiffMean", (dmA === null || dmV === null) ? "—" : ("Δarousal " + (dmA>=0?"+":"") + dmA.toFixed(2) + ", Δvalence " + (dmV>=0?"+":"") + dmV.toFixed(2)));
+  set("mtDiffAct", badge(la.action === lb.action, "Same backend action", "Different backend action"));
+  const tr = ($("mtTranscript") && $("mtTranscript").value.trim()) ? (" User-provided transcript: \u201C" + $("mtTranscript").value.trim() + "\u201D (not verified by the system).") : "";
+  set("mtVerdict",
+    "Final predicted state: " + (la.state === lb.state ? "unchanged (" + (STATE_LABEL[la.state] || la.state) + ")" : "changed (" + (STATE_LABEL[la.state] || la.state) + " \u2192 " + (STATE_LABEL[lb.state] || lb.state) + ")") +
+    ". Final backend action: " + (la.action === lb.action ? "unchanged." : "changed.") + tr +
+    " These are observed differences between two backend runs only — see the disclaimer above.");
+}
+
+async function mtRunComparison(){
+  if (MT.running) return;
+  mtShowError(""); mtShowValid("");
+  const fa = $("mtFileA") && $("mtFileA").files[0];
+  const fb = $("mtFileB") && $("mtFileB").files[0];
+  if (!fa || !fb){
+    mtShowValid("Please select BOTH recordings before comparing" + (!fa && !fb ? " (A and B are both missing)." : (!fa ? " (Recording A is missing)." : " (Recording B is missing).")));
+    mtSetStatus("Select both recordings to enable a valid comparison.");
+    return;
+  }
+  if (fa.size === 0 || fb.size === 0){
+    mtShowError((fa.size === 0 ? "Recording A is empty (0 bytes). " : "") + (fb.size === 0 ? "Recording B is empty (0 bytes)." : ""));
+    return;
+  }
+  const mode = $("mode").value;
+  MT.abort = false;
+  mtSetBusy(true);
+  const resEl = $("mtResults"); if (resEl) resEl.style.display = "none";
+  const bar = $("mtBar"); if (bar) bar.style.width = "0%";
+  const progress = (label, doneN, totalN) => {
+    const base = label === "A" ? 0 : 50;
+    if (bar) bar.style.width = Math.round(base + (totalN ? doneN / totalN * 50 : 0)) + "%";
+    mtSetStatus("Processing recording " + label + " through the backend… chunk " + doneN + " of " + totalN + " (mode: " + mode + ").");
+    const sEl = label === "A" ? $("mtStatusA") : $("mtStatusB");
+    if (sEl) sEl.textContent = "Processing… chunk " + doneN + "/" + totalN;
+  };
+  try {
+    mtSetStatus("Processing recording A through the backend (mode: " + mode + ")…");
+    const A = await mtProcess(fa, "A", mode, progress);
+    if ($("mtStatusA")) $("mtStatusA").textContent = "Done — " + A.speech.length + " speech update(s).";
+    mtSetStatus("Recording A done. Processing recording B through the backend (mode: " + mode + ")…");
+    const B = await mtProcess(fb, "B", mode, progress);
+    if ($("mtStatusB")) $("mtStatusB").textContent = "Done — " + B.speech.length + " speech update(s).";
+    if (bar) bar.style.width = "100%";
+    if (resEl) resEl.style.display = "";
+    mtRenderSide("A", A);
+    mtRenderSide("B", B);
+    mtRenderDiff(A, B);
+    mtSetStatus("Comparison complete. Values above are verbatim backend responses (final speech update per recording); means are derived and labelled as such.");
+  } catch (e) {
+    const msg = (e && e.message) ? e.message : String(e);
+    if (/cancel/i.test(msg)) mtSetStatus("Comparison cancelled. Partial results are not shown — run again to compare.");
+    else mtShowError(msg + " No comparison results are shown for a failed run.");
+    if (bar) bar.style.width = "0%";
+  } finally {
+    mtSetBusy(false);
+  }
+}
+
+/* ---------------- Task 4: recorder (consented, local WAV) + blind annotation ---------------- */
+const REC = {stream:null, recorder:null, chunks:[], timer:null, startedAt:0, wavBlob:null, saved:false, token:null};
+function recStatus(msg){ const el = $("recStatus"); if (el) el.textContent = msg; }
+function recButtons(){
+  const recording = !!(REC.recorder && REC.recorder.state === "recording");
+  if ($("recStart")) $("recStart").disabled = recording || !$("recConsent").checked;
+  if ($("recStop")) $("recStop").disabled = !recording;
+  if ($("recSave")) $("recSave").disabled = recording || !REC.wavBlob || REC.saved;
+}
+function recStopTracks(){
+  if (REC.stream){ REC.stream.getTracks().forEach(t => { try{ t.stop(); }catch(e){} }); REC.stream = null; }
+  if (REC.timer){ clearInterval(REC.timer); REC.timer = null; }
+}
+function recEncodeWav16(samples){
+  const n = samples.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const wstr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  wstr(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); wstr(8, "WAVE");
+  wstr(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  wstr(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++){
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return new Blob([buf], {type: "audio/wav"});
+}
+async function recStart(){
+  if (!$("recConsent").checked){ recStatus("Please tick the consent box first — recording cannot start without consent."); return; }
+  recStopTracks(); REC.wavBlob = null; REC.saved = false; REC.chunks = [];
+  if ($("recSavedId")) $("recSavedId").textContent = "";
+  const au = $("recAudio"); if (au){ au.removeAttribute("src"); au.style.display = "none"; }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+  } catch (e){ recStatus("Microphone access denied: " + e.message); return; }
+  REC.stream = stream;
+  const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
+  try { REC.recorder = mime ? new MediaRecorder(stream, {mimeType: mime}) : new MediaRecorder(stream); }
+  catch (e){ recStatus("Recording is not supported in this browser: " + e.message); recStopTracks(); return; }
+  REC.recorder.ondataavailable = e => { if (e.data && e.data.size) REC.chunks.push(e.data); };
+  REC.recorder.onstop = async () => {
+    recStopTracks();
+    try {
+      const raw = new Blob(REC.chunks, {type: REC.recorder.mimeType || "audio/webm"});
+      const actx = new AudioContext();
+      const decoded = await actx.decodeAudioData(await raw.arrayBuffer());
+      await actx.close();
+      const off = new OfflineAudioContext(1, Math.ceil(decoded.duration * SR), SR);
+      const srcNode = off.createBufferSource(); srcNode.buffer = decoded; srcNode.connect(off.destination); srcNode.start();
+      const samples = (await off.startRendering()).getChannelData(0);
+      REC.wavBlob = recEncodeWav16(samples);
+      const url = URL.createObjectURL(REC.wavBlob);
+      const au2 = $("recAudio"); au2.src = url; au2.style.display = "block";
+      $("recDuration").textContent = (samples.length / SR).toFixed(1) + " s";
+      recStatus("Stopped. Play it back, re-record if needed, then save locally as 16 kHz mono WAV.");
+    } catch (e){ recStatus("Could not process the recording (" + e.message + "). Please re-record."); }
+    REC.recorder = null; recButtons();
+  };
+  REC.recorder.start();
+  REC.startedAt = Date.now();
+  $("recDuration").textContent = "0.0 s";
+  REC.timer = setInterval(() => { $("recDuration").textContent = ((Date.now() - REC.startedAt) / 1000).toFixed(1) + " s"; }, 100);
+  recStatus("Recording… speak the sentence exactly as written. Duration updates live.");
+  recButtons();
+}
+function recStop(){
+  if (REC.recorder && REC.recorder.state === "recording"){ recStatus("Processing recording…"); REC.recorder.stop(); }
+}
+async function recSave(){
+  if (!REC.wavBlob){ recStatus("Nothing to save yet — record and stop first."); return; }
+  if (!$("recConsent").checked){ recStatus("Consent is required to save. Tick the consent box."); return; }
+  const cond = $("recCondition").value;
+  try {
+    // Condition + participant token travel in headers, never the URL.
+    const headers = {"Content-Type":"audio/wav", "X-Intended-Condition": cond};
+    if (REC.token) headers["X-Participant-Token"] = REC.token;
+    const res = await fetch("/api/recordings?text_id=matched_fine_01&consent=true",
+                            {method:"POST", headers: headers, body: REC.wavBlob});
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok){ recStatus("Save rejected by the server: " + (body.error || res.status) + ". Nothing was stored."); return; }
+    REC.saved = true;
+    if (body.participant_token){
+      REC.token = body.participant_token;
+      if ($("recSavedId")) $("recSavedId").textContent = "Saved locally. Recording ID: " + body.recording_id + ". Participant deletion token (shown once — keep it private; anyone holding it can delete all your linked recordings): " + body.participant_token;
+    } else {
+      if ($("recSavedId")) $("recSavedId").textContent = "Saved locally. Recording ID: " + body.recording_id + " — linked to your participant token from your first save.";
+    }
+    recStatus("Saved locally as 16 kHz mono WAV under a random recording ID. Annotators will only see that ID.");
+  } catch (e){ recStatus("Save failed (network/server): " + e.message); }
+  recButtons();
+}
+async function recDelete(){
+  const id = ($("recDeleteId").value || "").trim();
+  const st = $("recDeleteStatus");
+  if (!id){ st.textContent = "Enter the recording ID to delete."; return; }
+  if (!confirm("Permanently delete recording " + id + " and all its annotations? This cannot be undone.")) return;
+  try {
+    const res = await fetch("/api/recordings/" + encodeURIComponent(id), {method:"DELETE"});
+    const body = await res.json().catch(() => ({}));
+    st.textContent = res.ok ? "Deleted recording and its annotations." : "Delete rejected: " + (body.error || res.status);
+  } catch (e){ st.textContent = "Delete failed: " + e.message; }
+}
+async function recBulkDelete(){
+  const token = ($("recParticipantToken").value || "").trim();
+  const st = $("recDeleteStatus");
+  if (!token){ st.textContent = "Enter your participant deletion token first."; return; }
+  if (!confirm("Permanently delete ALL recordings linked to this participant token, with their annotations? This cannot be undone.")) return;
+  try {
+    const res = await fetch("/api/participant-recordings/delete", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({token: token})});
+    const body = await res.json().catch(() => ({}));
+    st.textContent = res.ok ? ("Deleted " + body.recordings_deleted + " linked recording(s) and their annotations.") : "Delete rejected: " + (body.error || res.status);
+    if (res.ok){ REC.token = null; }
+  } catch (e){ st.textContent = "Delete failed: " + e.message; }
+}
+if ($("recConsent")) $("recConsent").addEventListener("change", recButtons);
+if ($("recStart")) $("recStart").addEventListener("click", recStart);
+if ($("recStop")) $("recStop").addEventListener("click", recStop);
+if ($("recSave")) $("recSave").addEventListener("click", recSave);
+if ($("recDelete")) $("recDelete").addEventListener("click", recDelete);
+if ($("recBulkDelete")) $("recBulkDelete").addEventListener("click", recBulkDelete);
+recButtons();
+
+const ANN = {currentId: null, currentSource: "browser"};
+function annStatus(msg){ const el = $("annStatus"); if (el) el.textContent = msg; }
+async function annLoad(source){
+  const imported = source === "imported";
+  const pseudo = ($("annPseudo").value || "").trim();
+  if (!pseudo){ annStatus("Enter your annotator pseudonym first — the queue uses it to avoid showing recordings you already labelled."); return; }
+  try {
+    // Server-side blind queue (Task 4.2): one random recording not yet
+    // annotated by this pseudonym; only the recording_id is returned.
+    // Imported set: separate queue that also excludes the annotator's own
+    // voice server-side. Pseudonyms are unauthenticated: changing
+    // pseudonym can bypass this — please keep one pseudonym.
+    const res = await fetch(imported ? "/api/imported/annotation-queue" : "/api/annotation-queue", {headers:{"X-Annotator-Pseudonym": pseudo}});
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok){ annStatus("Queue request rejected: " + (body.error || res.status)); return; }
+    if (!body.recording_id){
+      ANN.currentId = null; $("annRecId").textContent = "—";
+      const au = $("annAudio"); au.removeAttribute("src"); au.style.display = "none";
+      annStatus("No unlabelled recordings remain for this pseudonym. (Using a different pseudonym would bypass this — please keep one pseudonym.)");
+      $("annMsg").textContent = "";
+      return;
+    }
+    ANN.currentId = body.recording_id;
+    ANN.currentSource = imported ? "imported" : "browser";
+    $("annRecId").textContent = body.recording_id;
+    const au = $("annAudio");
+    au.src = (imported ? "/api/imported/recordings/" : "/api/recordings/") + encodeURIComponent(body.recording_id) + "/audio";
+    au.style.display = "block";
+    annStatus("Loaded. Press play, then label what you hear — or mark Uncertain.");
+    $("annMsg").textContent = "";
+  } catch (e){ annStatus("Could not load recordings: " + e.message); }
+}
+async function annSubmit(){
+  const msg = $("annMsg");
+  if (!ANN.currentId){ msg.textContent = "Load a recording first."; return; }
+  const payload = {
+    annotator_pseudonym: $("annPseudo").value.trim(),
+    arousal: parseFloat($("annArousal").value),
+    valence: parseFloat($("annValence").value),
+    state: $("annState").value,
+    perceived_distress: $("annDistress").value,
+    confidence: parseFloat($("annConf").value),
+    reason: $("annReason").value.trim()
+  };
+  try {
+    const prefix = ANN.currentSource === "imported" ? "/api/imported/recordings/" : "/api/recordings/";
+    const res = await fetch(prefix + encodeURIComponent(ANN.currentId) + "/annotations",
+                            {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload)});
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok){
+      msg.textContent = body.error === "duplicate_annotation"
+        ? "Already annotated: this pseudonym has already labelled this recording, so no duplicate was saved."
+        : "Annotation rejected: " + (body.error || res.status);
+      return;
+    }
+    msg.textContent = "Annotation saved. Thank you — no condition or model values were shown during labelling.";
+    $("annReason").value = "";
+  } catch (e){ msg.textContent = "Submit failed: " + e.message; }
+}
+if ($("annLoad")) $("annLoad").addEventListener("click", () => annLoad("browser"));
+if ($("annLoadImported")) $("annLoadImported").addEventListener("click", () => annLoad("imported"));
+if ($("annSubmit")) $("annSubmit").addEventListener("click", annSubmit);
+[["annArousal","annArousalVal"],["annValence","annValenceVal"],["annConf","annConfVal"]].forEach(([a,b]) => {
+  const el = $(a); if (el) el.addEventListener("input", () => { const o = $(b); if (o) o.textContent = parseFloat(el.value).toFixed(2); });
+});
+
+/* ---------------- Routing / views ---------------- */
+const TITLES = {overview:"Overview Dashboard", live:"Live Voice Monitoring", emotion:"Emotion Intelligence", analytics:"Arousal & Valence Analytics", safety:"Distress Detection & Safety", decision:"Decision Intelligence", matched:"Matched-Text Experiment", evaluation:"Evaluation & Limitations", collect:"Record Speech (Matched Text)", annotate:"Blind Annotation", lab:"Audio & Demo Lab", system:"System Information"};
+function showView(name){
+  if (!TITLES[name]) name = "overview";
+  $$("[data-panel]").forEach(p => p.classList.toggle("active", p.dataset.panel === name));
+  $$("#nav button, .side nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  $("viewTitle").textContent = TITLES[name];
+  requestAnimationFrame(() => { drawAllCharts(); if (!(S.running && S.source === "mic")) drawWaveIdle(); });
+}
+function routeFromHash(){
+  const m = location.hash.replace(/^#\/?/, "");
+  showView(m || "overview");
+}
+
+/* ---------------- Wiring ---------------- */
+function onModeChange(){ syncModeUI(); }
+$("mode").addEventListener("change", onModeChange);
+$$("[data-mode-set]").forEach(b => b.addEventListener("click", () => { $("mode").value = b.dataset.modeSet; syncModeUI(); }));
+$$(".js-btn-mic").forEach(b => b.addEventListener("click", startMic));
+$$(".js-btn-file").forEach(b => b.addEventListener("click", () => $("file").click()));
+$$(".js-btn-stop").forEach(b => b.addEventListener("click", () => stopAll("Stopped")));
+$("file").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) runFile(f); });
+["rt","rtLab"].forEach(id => { const el = $(id); if (el) el.addEventListener("change", () => { const v = el.checked; if ($("rt")) $("rt").checked = v; if ($("rtLab")) $("rtLab").checked = v; }); });
+const dz = $("dropzone");
+if (dz){
+  ["dragenter","dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("over"); }));
+  dz.addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f && !S.running) runFile(f); });
+}
+window.addEventListener("resize", () => { drawAllCharts(); if (!(S.running && S.source === "mic")) drawWaveIdle(); });
+if ($("mtPickA")) $("mtPickA").addEventListener("click", () => $("mtFileA").click());
+if ($("mtPickB")) $("mtPickB").addEventListener("click", () => $("mtFileB").click());
+if ($("mtFileA")) $("mtFileA").addEventListener("change", () => { mtFileLabel("mtFileA", "mtNameA"); mtShowValid(""); });
+if ($("mtFileB")) $("mtFileB").addEventListener("change", () => { mtFileLabel("mtFileB", "mtNameB"); mtShowValid(""); });
+if ($("mtRun")) $("mtRun").addEventListener("click", mtRunComparison);
+if ($("mtCancel")) $("mtCancel").addEventListener("click", () => { MT.abort = true; mtSetStatus("Cancelling…"); });
+window.addEventListener("hashchange", routeFromHash);
+$$(".side nav button").forEach(b => b.addEventListener("click", () => { location.hash = "#/" + b.dataset.view; }));
+
+const origWsUrl = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
+setAll(".js-ws-url", origWsUrl);
+syncModeUI();
+setRunning(false);
+renderEmotions();
+routeFromHash();
+drawAllCharts(); drawWaveIdle(); renderStatus(); renderCounts();
+</script>
+</body>
+</html>

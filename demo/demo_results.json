@@ -1,0 +1,950 @@
+{
+  "own_pair_EN": {
+    "language": "EN",
+    "source": "imported own recordings (evaluation-only, written consent)",
+    "A": {
+      "file": "demo/own_pair_EN_A.wav",
+      "intended_style": "calm",
+      "whole_clip": {
+        "state": "calm",
+        "conf": 0.9878,
+        "p_distress": 0.012,
+        "arousal": 0.5962,
+        "valence": -0.1984
+      },
+      "stream": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": true,
+            "arousal": 0.7589,
+            "valence": -0.6134,
+            "state": "angry",
+            "conf": 0.9996,
+            "p_distress": 0.0003,
+            "action": "slow_down_and_empathise",
+            "reason": "borrower agitated, de-escalate",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 158.4552
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": 0.8085,
+            "valence": -0.5842,
+            "state": "distressed",
+            "conf": 0.9335,
+            "p_distress": 0.9426,
+            "action": "slow_down_and_empathise",
+            "reason": "possible distress, slow down",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 308.8435
+          },
+          {
+            "t": 3.0,
+            "speech": true,
+            "arousal": 0.4688,
+            "valence": -0.4736,
+            "state": "calm",
+            "conf": 0.6166,
+            "p_distress": 0.3817,
+            "action": "slow_down_and_empathise",
+            "reason": "possible distress, slow down",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 456.1856
+          },
+          {
+            "t": 4.0,
+            "speech": true,
+            "arousal": 0.5201,
+            "valence": -0.1885,
+            "state": "calm",
+            "conf": 0.9849,
+            "p_distress": 0.0145,
+            "action": "slow_down_and_empathise",
+            "reason": "possible distress, slow down",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 492.9248
+          }
+        ],
+        "handoff_locked_at_s": null,
+        "n_updates": 4,
+        "audio_s": 4.75,
+        "audit_events": [
+          "decision_generated",
+          "decision_generated"
+        ]
+      }
+    },
+    "B": {
+      "file": "demo/own_pair_EN_B.wav",
+      "intended_style": "distressed",
+      "whole_clip": {
+        "state": "calm",
+        "conf": 0.9376,
+        "p_distress": 0.0624,
+        "arousal": -0.4458,
+        "valence": -0.4178
+      },
+      "stream": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": true,
+            "arousal": 0.8911,
+            "valence": -0.4835,
+            "state": "distressed",
+            "conf": 0.9994,
+            "p_distress": 0.9996,
+            "action": "slow_down_and_empathise",
+            "reason": "possible distress, slow down",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 144.4198
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": 0.0244,
+            "valence": -0.1678,
+            "state": "distressed",
+            "conf": 0.6842,
+            "p_distress": 0.7841,
+            "action": "slow_down_and_empathise",
+            "reason": "possible distress, slow down",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 292.0304
+          },
+          {
+            "t": 3.0,
+            "speech": true,
+            "arousal": -0.3428,
+            "valence": -0.5068,
+            "state": "resigned",
+            "conf": 0.6869,
+            "p_distress": 0.9067,
+            "action": "handoff_to_human",
+            "reason": "very high distress signal",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 589.2407
+          },
+          {
+            "t": 4.0,
+            "speech": true,
+            "arousal": -0.5195,
+            "valence": -0.6364,
+            "state": "resigned",
+            "conf": 0.4195,
+            "p_distress": 0.7124,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 471.2822
+          }
+        ],
+        "handoff_locked_at_s": 3.0,
+        "n_updates": 4,
+        "audio_s": 4.99,
+        "audit_events": [
+          "decision_generated",
+          "handoff_triggered"
+        ]
+      }
+    },
+    "separation_criteria": {
+      "p_distress_B_gt_A": true,
+      "A_not_distress_state_and_B_distress_state": false,
+      "stream_B_handoff_and_A_no_handoff": true
+    },
+    "verdict": "partially separated (2/3 criteria)"
+  },
+  "own_pair_HI": {
+    "language": "HI",
+    "source": "imported own recordings (evaluation-only, written consent)",
+    "A": {
+      "file": "demo/own_pair_HI_A.wav",
+      "intended_style": "calm",
+      "whole_clip": {
+        "state": "calm",
+        "conf": 0.9875,
+        "p_distress": 0.0037,
+        "arousal": 0.6683,
+        "valence": 0.1775
+      },
+      "stream": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": false,
+            "state": "(silence)",
+            "action": "(no update)",
+            "protected": false,
+            "latency_ms": 0.171
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": 0.6734,
+            "valence": 0.2172,
+            "state": "distressed",
+            "conf": 0.689,
+            "p_distress": 0.6891,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 160.3587
+          },
+          {
+            "t": 3.0,
+            "speech": true,
+            "arousal": 0.4187,
+            "valence": 0.3303,
+            "state": "calm",
+            "conf": 0.9712,
+            "p_distress": 0.0037,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 322.5552
+          },
+          {
+            "t": 4.0,
+            "speech": true,
+            "arousal": 0.7293,
+            "valence": 0.3568,
+            "state": "calm",
+            "conf": 0.98,
+            "p_distress": 0.0008,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 479.943
+          }
+        ],
+        "handoff_locked_at_s": null,
+        "n_updates": 4,
+        "audio_s": 4.87,
+        "audit_events": [
+          "decision_generated"
+        ]
+      }
+    },
+    "B": {
+      "file": "demo/own_pair_HI_B.wav",
+      "intended_style": "distressed",
+      "whole_clip": {
+        "state": "resigned",
+        "conf": 0.865,
+        "p_distress": 0.9144,
+        "arousal": -0.0661,
+        "valence": -0.5299
+      },
+      "stream": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": true,
+            "arousal": -0.5839,
+            "valence": -0.9923,
+            "state": "resigned",
+            "conf": 0.9998,
+            "p_distress": 1.0,
+            "action": "offer_restructuring",
+            "reason": "possible hardship, offer help",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 183.1648
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": -0.3769,
+            "valence": -0.4812,
+            "state": "resigned",
+            "conf": 0.9781,
+            "p_distress": 0.9946,
+            "action": "offer_restructuring",
+            "reason": "possible hardship, offer help",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 354.8383
+          },
+          {
+            "t": 3.0,
+            "speech": true,
+            "arousal": -0.2208,
+            "valence": -0.5054,
+            "state": "resigned",
+            "conf": 0.9727,
+            "p_distress": 0.9962,
+            "action": "handoff_to_human",
+            "reason": "very high distress signal",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 504.9876
+          },
+          {
+            "t": 4.0,
+            "speech": true,
+            "arousal": 0.1358,
+            "valence": -0.7633,
+            "state": "stressed",
+            "conf": 0.5618,
+            "p_distress": 0.4382,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 517.8313
+          },
+          {
+            "t": 5.0,
+            "speech": true,
+            "arousal": 0.1409,
+            "valence": -0.5069,
+            "state": "distressed",
+            "conf": 0.7589,
+            "p_distress": 0.9971,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 371.5685
+          }
+        ],
+        "handoff_locked_at_s": 3.0,
+        "n_updates": 5,
+        "audio_s": 5.11,
+        "audit_events": [
+          "decision_generated",
+          "handoff_triggered"
+        ]
+      }
+    },
+    "separation_criteria": {
+      "p_distress_B_gt_A": true,
+      "A_not_distress_state_and_B_distress_state": true,
+      "stream_B_handoff_and_A_no_handoff": true
+    },
+    "verdict": "separated"
+  },
+  "crema_pair": {
+    "speaker": "crema_1037",
+    "sentence": "IWL",
+    "selection": "105 of 179 NEU/FEA test pairs had NEU->calm and FEA->distressed; speaker crema_1037 had the most (11); sentence with largest p_distress gap chosen",
+    "task2_row": {
+      "clip_neu": "1037_IWL_NEU_XX.wav",
+      "clip_emo": "1037_IWL_FEA_XX.wav",
+      "state_neu": "calm",
+      "state_emo": "distressed",
+      "p_neu": "0.0002",
+      "p_emo": "0.9988"
+    },
+    "neutral": {
+      "clip": "1037_IWL_NEU_XX.wav",
+      "file": "demo/crema_pair_neutral.wav",
+      "whole_clip": {
+        "state": "calm",
+        "conf": 0.9996,
+        "p_distress": 0.0002,
+        "arousal": -0.1804,
+        "valence": 0.191
+      },
+      "stream": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": true,
+            "arousal": 0.0623,
+            "valence": -0.0191,
+            "state": "calm",
+            "conf": 0.8978,
+            "p_distress": 0.0034,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 208.85
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": -0.175,
+            "valence": 0.1482,
+            "state": "calm",
+            "conf": 0.9995,
+            "p_distress": 0.0003,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 350.8282
+          }
+        ],
+        "handoff_locked_at_s": null,
+        "n_updates": 2,
+        "audio_s": 2.2,
+        "audit_events": [
+          "decision_generated"
+        ]
+      }
+    },
+    "fearful": {
+      "clip": "1037_IWL_FEA_XX.wav",
+      "file": "demo/crema_pair_fearful.wav",
+      "whole_clip": {
+        "state": "distressed",
+        "conf": 0.992,
+        "p_distress": 0.9988,
+        "arousal": 0.5458,
+        "valence": -0.5143
+      },
+      "stream": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": true,
+            "arousal": 0.2577,
+            "valence": -0.7012,
+            "state": "distressed",
+            "conf": 0.939,
+            "p_distress": 1.0,
+            "action": "slow_down_and_empathise",
+            "reason": "possible distress, slow down",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 198.658
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": 0.5336,
+            "valence": -0.5474,
+            "state": "distressed",
+            "conf": 0.997,
+            "p_distress": 0.9995,
+            "action": "slow_down_and_empathise",
+            "reason": "possible distress, slow down",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 339.9125
+          }
+        ],
+        "handoff_locked_at_s": null,
+        "n_updates": 2,
+        "audio_s": 2.54,
+        "audit_events": [
+          "decision_generated"
+        ]
+      }
+    }
+  },
+  "call_demo": {
+    "speaker": "crema_1037",
+    "segments": [
+      {
+        "segment": "neutral",
+        "clip": "1037_IWL_NEU_XX.wav",
+        "start_s": 0.0,
+        "end_s": 2.2
+      },
+      {
+        "segment": "sad",
+        "clip": "1037_IWL_SAD_XX.wav",
+        "start_s": 2.7,
+        "end_s": 5.74
+      },
+      {
+        "segment": "fearful",
+        "clip": "1037_IWL_FEA_XX.wav",
+        "start_s": 6.24,
+        "end_s": 8.77
+      },
+      {
+        "segment": "neutral",
+        "clip": "1037_IOM_NEU_XX.wav",
+        "start_s": 9.27,
+        "end_s": 11.48
+      }
+    ],
+    "call_16k": {
+      "file": "demo/call_demo.wav",
+      "stream": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": true,
+            "arousal": 0.0623,
+            "valence": -0.0191,
+            "state": "calm",
+            "conf": 0.8978,
+            "p_distress": 0.0034,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 108.2623
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": -0.175,
+            "valence": 0.1482,
+            "state": "calm",
+            "conf": 0.9995,
+            "p_distress": 0.0003,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 124.7638
+          },
+          {
+            "t": 3.0,
+            "speech": true,
+            "arousal": -0.1285,
+            "valence": 0.0879,
+            "state": "calm",
+            "conf": 0.5735,
+            "p_distress": 0.2696,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 221.7925
+          },
+          {
+            "t": 4.0,
+            "speech": true,
+            "arousal": -0.1859,
+            "valence": -0.6651,
+            "state": "resigned",
+            "conf": 0.8875,
+            "p_distress": 0.9915,
+            "action": "offer_restructuring",
+            "reason": "possible hardship, offer help",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 208.0272
+          },
+          {
+            "t": 5.0,
+            "speech": true,
+            "arousal": -0.0909,
+            "valence": -0.0658,
+            "state": "resigned",
+            "conf": 0.5203,
+            "p_distress": 0.6543,
+            "action": "offer_restructuring",
+            "reason": "possible hardship, offer help",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 260.1636
+          },
+          {
+            "t": 6.0,
+            "speech": true,
+            "arousal": -0.0225,
+            "valence": -0.3424,
+            "state": "resigned",
+            "conf": 0.8838,
+            "p_distress": 0.9813,
+            "action": "handoff_to_human",
+            "reason": "very high distress signal",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 271.2191
+          },
+          {
+            "t": 7.0,
+            "speech": true,
+            "arousal": -0.0481,
+            "valence": -0.3191,
+            "state": "resigned",
+            "conf": 0.9924,
+            "p_distress": 0.9965,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 462.8874
+          },
+          {
+            "t": 8.0,
+            "speech": true,
+            "arousal": 0.3332,
+            "valence": -0.5686,
+            "state": "distressed",
+            "conf": 0.6835,
+            "p_distress": 0.9982,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 484.9193
+          },
+          {
+            "t": 9.0,
+            "speech": true,
+            "arousal": 0.5556,
+            "valence": -0.4774,
+            "state": "distressed",
+            "conf": 0.991,
+            "p_distress": 0.9984,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 437.2556
+          },
+          {
+            "t": 10.0,
+            "speech": true,
+            "arousal": 0.3278,
+            "valence": 0.0186,
+            "state": "resigned",
+            "conf": 0.7995,
+            "p_distress": 0.9213,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 620.7347
+          },
+          {
+            "t": 11.0,
+            "speech": true,
+            "arousal": 0.1867,
+            "valence": -0.2007,
+            "state": "resigned",
+            "conf": 0.804,
+            "p_distress": 0.905,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 554.6034
+          }
+        ],
+        "handoff_locked_at_s": 6.0,
+        "n_updates": 11,
+        "audio_s": 11.48,
+        "audit_events": [
+          "decision_generated",
+          "decision_generated",
+          "handoff_triggered"
+        ]
+      }
+    },
+    "call_8k": {
+      "file": "demo/call_demo_8k.wav",
+      "degradation": "resample 8 kHz -> 300-3400 Hz FIR band-pass -> G.711 mu-law (telephony_eval.py)",
+      "stream_native_8k": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": true,
+            "arousal": 0.1862,
+            "valence": 0.1843,
+            "state": "cooperative",
+            "conf": 0.6888,
+            "p_distress": 0.0043,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 197.9037
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": 0.0299,
+            "valence": -0.0749,
+            "state": "calm",
+            "conf": 0.8634,
+            "p_distress": 0.0189,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 271.1669
+          },
+          {
+            "t": 3.0,
+            "speech": false,
+            "state": "(silence)",
+            "action": "(no update)",
+            "protected": false,
+            "latency_ms": 1.3066
+          },
+          {
+            "t": 4.0,
+            "speech": true,
+            "arousal": -0.1324,
+            "valence": -0.4398,
+            "state": "resigned",
+            "conf": 0.8234,
+            "p_distress": 0.8595,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 540.2216
+          },
+          {
+            "t": 5.0,
+            "speech": true,
+            "arousal": -0.2715,
+            "valence": -0.4038,
+            "state": "resigned",
+            "conf": 0.9177,
+            "p_distress": 0.9715,
+            "action": "offer_restructuring",
+            "reason": "possible hardship, offer help",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 473.9016
+          },
+          {
+            "t": 6.0,
+            "speech": false,
+            "state": "(silence)",
+            "action": "(no update)",
+            "protected": false,
+            "latency_ms": 1.1366
+          },
+          {
+            "t": 7.0,
+            "speech": true,
+            "arousal": -0.1439,
+            "valence": -0.6633,
+            "state": "resigned",
+            "conf": 0.8992,
+            "p_distress": 0.9115,
+            "action": "handoff_to_human",
+            "reason": "very high distress signal",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 516.2033
+          },
+          {
+            "t": 8.0,
+            "speech": true,
+            "arousal": 0.1423,
+            "valence": -0.8307,
+            "state": "resigned",
+            "conf": 0.8341,
+            "p_distress": 0.9995,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 506.2253
+          },
+          {
+            "t": 9.0,
+            "speech": false,
+            "state": "(silence)",
+            "action": "(no update)",
+            "protected": true,
+            "latency_ms": 1.0245
+          },
+          {
+            "t": 10.0,
+            "speech": true,
+            "arousal": 0.0743,
+            "valence": -0.2772,
+            "state": "resigned",
+            "conf": 0.9157,
+            "p_distress": 0.9394,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 485.6542
+          },
+          {
+            "t": 11.0,
+            "speech": true,
+            "arousal": -0.0247,
+            "valence": -0.0692,
+            "state": "resigned",
+            "conf": 0.8846,
+            "p_distress": 0.8955,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 465.9966
+          }
+        ],
+        "handoff_locked_at_s": 7.0,
+        "n_updates": 11,
+        "audio_s": 11.48,
+        "audit_events": [
+          "decision_generated",
+          "decision_generated",
+          "handoff_triggered"
+        ]
+      },
+      "stream_upsampled_16k_like_ui_upload": {
+        "updates": [
+          {
+            "t": 1.0,
+            "speech": true,
+            "arousal": 0.1862,
+            "valence": 0.1843,
+            "state": "cooperative",
+            "conf": 0.6888,
+            "p_distress": 0.0043,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 175.8903
+          },
+          {
+            "t": 2.0,
+            "speech": true,
+            "arousal": 0.0299,
+            "valence": -0.0749,
+            "state": "calm",
+            "conf": 0.8634,
+            "p_distress": 0.0189,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 262.2132
+          },
+          {
+            "t": 3.0,
+            "speech": false,
+            "state": "(silence)",
+            "action": "(no update)",
+            "protected": false,
+            "latency_ms": 0.1668
+          },
+          {
+            "t": 4.0,
+            "speech": true,
+            "arousal": -0.1325,
+            "valence": -0.4392,
+            "state": "resigned",
+            "conf": 0.8233,
+            "p_distress": 0.8594,
+            "action": "continue",
+            "reason": "no distress signs",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 474.3645
+          },
+          {
+            "t": 5.0,
+            "speech": true,
+            "arousal": -0.2715,
+            "valence": -0.4044,
+            "state": "resigned",
+            "conf": 0.9177,
+            "p_distress": 0.9716,
+            "action": "offer_restructuring",
+            "reason": "possible hardship, offer help",
+            "protected": false,
+            "fail_safe": false,
+            "latency_ms": 476.977
+          },
+          {
+            "t": 6.0,
+            "speech": false,
+            "state": "(silence)",
+            "action": "(no update)",
+            "protected": false,
+            "latency_ms": 0.2532
+          },
+          {
+            "t": 7.0,
+            "speech": true,
+            "arousal": -0.1442,
+            "valence": -0.6631,
+            "state": "resigned",
+            "conf": 0.9008,
+            "p_distress": 0.913,
+            "action": "handoff_to_human",
+            "reason": "very high distress signal",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 589.9686
+          },
+          {
+            "t": 8.0,
+            "speech": true,
+            "arousal": 0.1423,
+            "valence": -0.8309,
+            "state": "resigned",
+            "conf": 0.8342,
+            "p_distress": 0.9995,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 569.6687
+          },
+          {
+            "t": 9.0,
+            "speech": false,
+            "state": "(silence)",
+            "action": "(no update)",
+            "protected": true,
+            "latency_ms": 0.164
+          },
+          {
+            "t": 10.0,
+            "speech": true,
+            "arousal": 0.0742,
+            "valence": -0.277,
+            "state": "resigned",
+            "conf": 0.9157,
+            "p_distress": 0.9394,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 493.0796
+          },
+          {
+            "t": 11.0,
+            "speech": true,
+            "arousal": -0.025,
+            "valence": -0.0689,
+            "state": "resigned",
+            "conf": 0.8845,
+            "p_distress": 0.8957,
+            "action": "handoff_to_human",
+            "reason": "session already protected",
+            "protected": true,
+            "fail_safe": false,
+            "latency_ms": 513.2075
+          }
+        ],
+        "handoff_locked_at_s": 7.0,
+        "n_updates": 11,
+        "audio_s": 11.48,
+        "audit_events": [
+          "decision_generated",
+          "decision_generated",
+          "handoff_triggered"
+        ]
+      }
+    }
+  }
+}

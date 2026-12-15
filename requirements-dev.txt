@@ -1,0 +1,5 @@
+# Test-only dependencies. Install with:  pip install -r requirements-dev.txt
+-r requirements.txt
+
+pytest>=8.0
+httpx==0.29.0   # required by fastapi.testclient.TestClient (tests/test_8k_input.py, tests/test_streaming_isolation.py)

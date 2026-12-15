@@ -1,0 +1,113 @@
+{
+  "split": "val",
+  "calls": 141,
+  "speakers": 17,
+  "call_seconds_total": 4196.7,
+  "snr_percentiles_p1_p5_p50_p95": {
+    "clean": [
+      9.83,
+      16.21,
+      88.99,
+      107.19
+    ],
+    "noise20dB": [
+      2.77,
+      6.34,
+      20.08,
+      30.95
+    ],
+    "noise10dB": [
+      0.97,
+      1.5,
+      10.79,
+      21.36
+    ],
+    "noise5dB": [
+      0.85,
+      1.03,
+      6.69,
+      16.53
+    ]
+  },
+  "clean_clip_ratio_max": 0.017729166666666667,
+  "chosen": {
+    "SNR_MIN_DB": 12.0,
+    "CLIP_MAX_RATIO": 0.018,
+    "QUALITY_BAD_K": 3
+  },
+  "at_chosen": {
+    "clean": {
+      "speech_updates": 3616,
+      "pct_updates_flagged": 1.9081858407079646,
+      "pct_updates_clip_flagged": 0.0,
+      "calls": 141,
+      "pct_calls_handed_off": 1.4184397163120568
+    },
+    "noise20dB": {
+      "speech_updates": 3787,
+      "pct_updates_flagged": 18.061790335357802,
+      "pct_updates_clip_flagged": 0.0,
+      "calls": 141,
+      "pct_calls_handed_off": 37.5886524822695
+    },
+    "noise10dB": {
+      "speech_updates": 4015,
+      "pct_updates_flagged": 56.28891656288916,
+      "pct_updates_clip_flagged": 0.0,
+      "calls": 141,
+      "pct_calls_handed_off": 86.52482269503547
+    },
+    "noise5dB": {
+      "speech_updates": 4049,
+      "pct_updates_flagged": 79.15534699925908,
+      "pct_updates_clip_flagged": 0.0,
+      "calls": 141,
+      "pct_calls_handed_off": 99.29078014184397
+    }
+  },
+  "sweep": {
+    "10": {
+      "clean": 1.11,
+      "noise20dB": 12.15,
+      "noise10dB": 45.9,
+      "noise5dB": 67.89
+    },
+    "12": {
+      "clean": 1.91,
+      "noise20dB": 18.06,
+      "noise10dB": 56.29,
+      "noise5dB": 79.16
+    },
+    "14": {
+      "clean": 3.12,
+      "noise20dB": 24.8,
+      "noise10dB": 65.58,
+      "noise5dB": 87.18
+    },
+    "15": {
+      "clean": 4.12,
+      "noise20dB": 28.86,
+      "noise10dB": 71.26,
+      "noise5dB": 90.84
+    },
+    "16": {
+      "clean": 4.76,
+      "noise20dB": 32.72,
+      "noise10dB": 76.19,
+      "noise5dB": 93.85
+    },
+    "18": {
+      "clean": 6.31,
+      "noise20dB": 40.98,
+      "noise10dB": 84.61,
+      "noise5dB": 97.97
+    },
+    "20": {
+      "clean": 7.44,
+      "noise20dB": 49.67,
+      "noise10dB": 91.33,
+      "noise5dB": 99.6
+    }
+  },
+  "runtime_s": 26.3
+}

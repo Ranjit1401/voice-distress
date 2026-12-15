@@ -1,0 +1,26 @@
+# Voice Distress Monitor — runtime + training/evaluation dependencies
+# Versions pinned to the working venv (Python 3.15). Install with:
+#   python -m venv venv
+#   venv\Scripts\activate        (Windows)  |  source venv/bin/activate (Linux/macOS)
+#   pip install -r requirements.txt
+# Test-only dependencies (pytest, httpx for FastAPI TestClient) are in requirements-dev.txt.
+
+# --- Core ML / inference ---
+torch==2.15.0
+transformers==5.26.0
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# --- Training / evaluation scripts ---
+pandas==3.1.2
+soundfile==0.14.0
+tqdm==4.70.1
+opensmile==2.6.0          # scripts/data_prep/extract_features.py (eGeMAPS)
+audioop-lts==0.2.2; python_version >= "3.13"  # provides stdlib `audioop` (removed in Python >=3.13); used by scripts/evaluation/telephony_eval.py (G.711)
+
+# --- Demo server (app/server.py) ---
+fastapi==0.165.2
+uvicorn==0.55.0
+websockets==17.4.0        # WebSocket protocol support for uvicorn (/ws endpoint)
+python-multipart==0.0.34

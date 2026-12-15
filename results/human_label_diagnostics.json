@@ -1,0 +1,1286 @@
+{
+  "scope": "aggregate-only read-only diagnostics",
+  "n_human": 50,
+  "group_sizes": {
+    "human_50": 50,
+    "train_cremad_sample": 400,
+    "train_ravdess_sample": 200,
+    "test_cremad_all": 1224,
+    "test_ravdess_all": 240
+  },
+  "acoustics": {
+    "human_50": {
+      "bandwidth_minus60db_hz": {
+        "n": 50,
+        "median": 8000.0,
+        "p10": 7950.0,
+        "p90": 8000.0,
+        "mean": 7969.6875
+      },
+      "clip_frac_pct": {
+        "n": 50,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "mean": 0.0
+      },
+      "crest_db": {
+        "n": 50,
+        "median": 11.7769,
+        "p10": 9.6559,
+        "p90": 16.3066,
+        "mean": 12.6065
+      },
+      "dur_raw_s": {
+        "n": 50,
+        "median": 4.2,
+        "p10": 3.336,
+        "p90": 5.316,
+        "mean": 4.248
+      },
+      "dur_trim_s": {
+        "n": 50,
+        "median": 2.984,
+        "p10": 2.1088,
+        "p90": 3.9872,
+        "mean": 3.0269
+      },
+      "energy_above_4k_pct": {
+        "n": 50,
+        "median": 0.5514,
+        "p10": 0.1163,
+        "p90": 2.1038,
+        "mean": 1.1832
+      },
+      "energy_above_7k_pct": {
+        "n": 50,
+        "median": 0.0281,
+        "p10": 0.0047,
+        "p90": 0.2014,
+        "mean": 0.0688
+      },
+      "f0_median_hz": {
+        "n": 50,
+        "median": 172.5205,
+        "p10": 133.3333,
+        "p90": 283.4008,
+        "mean": 194.467
+      },
+      "f0_sd_semitones": {
+        "n": 50,
+        "median": 2.972,
+        "p10": 1.7868,
+        "p90": 4.7101,
+        "mean": 3.0923
+      },
+      "noise_floor_dbfs": {
+        "n": 50,
+        "median": -64.0583,
+        "p10": -75.6345,
+        "p90": -55.7822,
+        "mean": -64.8519
+      },
+      "peak_dbfs": {
+        "n": 50,
+        "median": -2.4632,
+        "p10": -7.1818,
+        "p90": -2.404,
+        "mean": -3.9249
+      },
+      "rms_dbfs": {
+        "n": 50,
+        "median": -14.195,
+        "p10": -25.2725,
+        "p90": -12.1258,
+        "mean": -16.5313
+      },
+      "rolloff85_hz": {
+        "n": 50,
+        "median": 703.125,
+        "p10": 482.8125,
+        "p90": 1426.5625,
+        "mean": 851.25
+      },
+      "snr_est_db": {
+        "n": 50,
+        "median": 54.001,
+        "p10": 35.3031,
+        "p90": 65.5448,
+        "mean": 52.7061
+      },
+      "spec_centroid_hz": {
+        "n": 50,
+        "median": 563.2756,
+        "p10": 409.3137,
+        "p90": 804.2177,
+        "mean": 617.0515
+      },
+      "speech_frac": {
+        "n": 50,
+        "median": 0.7125,
+        "p10": 0.5465,
+        "p90": 0.8916,
+        "mean": 0.7235
+      },
+      "voiced_frac": {
+        "n": 50,
+        "median": 0.4397,
+        "p10": 0.2653,
+        "p90": 0.6728,
+        "mean": 0.457
+      }
+    },
+    "train_cremad_sample": {
+      "bandwidth_minus60db_hz": {
+        "n": 400,
+        "median": 8000.0,
+        "p10": 8000.0,
+        "p90": 8000.0,
+        "mean": 8000.0
+      },
+      "clip_frac_pct": {
+        "n": 400,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "mean": 0.0097
+      },
+      "crest_db": {
+        "n": 400,
+        "median": 17.756,
+        "p10": 15.1727,
+        "p90": 20.2945,
+        "mean": 17.7719
+      },
+      "dur_raw_s": {
+        "n": 400,
+        "median": 2.5025,
+        "p10": 1.9352,
+        "p90": 3.2065,
+        "mean": 2.5709
+      },
+      "dur_trim_s": {
+        "n": 400,
+        "median": 2.368,
+        "p10": 1.6144,
+        "p90": 3.168,
+        "mean": 2.396
+      },
+      "energy_above_4k_pct": {
+        "n": 400,
+        "median": 0.4833,
+        "p10": 0.0996,
+        "p90": 3.0575,
+        "mean": 1.4062
+      },
+      "energy_above_7k_pct": {
+        "n": 400,
+        "median": 0.0638,
+        "p10": 0.0153,
+        "p90": 0.7047,
+        "mean": 0.3176
+      },
+      "f0_median_hz": {
+        "n": 105,
+        "median": 192.7711,
+        "p10": 111.4219,
+        "p90": 283.208,
+        "mean": 199.1179
+      },
+      "f0_sd_semitones": {
+        "n": 105,
+        "median": 1.7022,
+        "p10": 0.63,
+        "p90": 4.3534,
+        "mean": 2.1316
+      },
+      "noise_floor_dbfs": {
+        "n": 400,
+        "median": -46.9074,
+        "p10": -49.1787,
+        "p90": -45.5557,
+        "mean": -47.1674
+      },
+      "peak_dbfs": {
+        "n": 400,
+        "median": -14.614,
+        "p10": -23.0019,
+        "p90": -2.2007,
+        "mean": -13.9036
+      },
+      "rms_dbfs": {
+        "n": 400,
+        "median": -33.1756,
+        "p10": -40.1946,
+        "p90": -19.6886,
+        "mean": -31.6755
+      },
+      "rolloff85_hz": {
+        "n": 400,
+        "median": 703.125,
+        "p10": 514.0625,
+        "p90": 1440.625,
+        "mean": 889.0625
+      },
+      "snr_est_db": {
+        "n": 400,
+        "median": 20.4892,
+        "p10": 12.6656,
+        "p90": 32.9583,
+        "mean": 21.5898
+      },
+      "spec_centroid_hz": {
+        "n": 400,
+        "median": 562.4935,
+        "p10": 374.6757,
+        "p90": 961.2839,
+        "mean": 627.7626
+      },
+      "speech_frac": {
+        "n": 400,
+        "median": 0.9954,
+        "p10": 0.6603,
+        "p90": 0.999,
+        "mean": 0.9312
+      },
+      "voiced_frac": {
+        "n": 105,
+        "median": 0.1546,
+        "p10": 0.0522,
+        "p90": 0.312,
+        "mean": 0.1755
+      }
+    },
+    "train_ravdess_sample": {
+      "bandwidth_minus60db_hz": {
+        "n": 200,
+        "median": 8000.0,
+        "p10": 8000.0,
+        "p90": 8000.0,
+        "mean": 8000.0
+      },
+      "clip_frac_pct": {
+        "n": 200,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "mean": 0.0
+      },
+      "crest_db": {
+        "n": 200,
+        "median": 16.3629,
+        "p10": 14.3377,
+        "p90": 18.938,
+        "mean": 16.6455
+      },
+      "dur_raw_s": {
+        "n": 200,
+        "median": 3.6369,
+        "p10": 3.2666,
+        "p90": 4.004,
+        "mean": 3.6345
+      },
+      "dur_trim_s": {
+        "n": 200,
+        "median": 1.744,
+        "p10": 1.376,
+        "p90": 2.432,
+        "mean": 1.833
+      },
+      "energy_above_4k_pct": {
+        "n": 200,
+        "median": 1.4388,
+        "p10": 0.4363,
+        "p90": 5.0928,
+        "mean": 2.25
+      },
+      "energy_above_7k_pct": {
+        "n": 200,
+        "median": 0.1594,
+        "p10": 0.0355,
+        "p90": 0.7977,
+        "mean": 0.3331
+      },
+      "f0_median_hz": {
+        "n": 67,
+        "median": 216.2557,
+        "p10": 115.7207,
+        "p90": 336.1702,
+        "mean": 217.5168
+      },
+      "f0_sd_semitones": {
+        "n": 67,
+        "median": 2.8633,
+        "p10": 1.2956,
+        "p90": 4.8505,
+        "mean": 2.8513
+      },
+      "noise_floor_dbfs": {
+        "n": 200,
+        "median": -100.3845,
+        "p10": -200.0,
+        "p90": -84.0791,
+        "mean": -115.5793
+      },
+      "peak_dbfs": {
+        "n": 200,
+        "median": -21.7384,
+        "p10": -31.5408,
+        "p90": -8.6452,
+        "mean": -21.1309
+      },
+      "rms_dbfs": {
+        "n": 200,
+        "median": -38.2796,
+        "p10": -48.025,
+        "p90": -25.0032,
+        "mean": -37.7764
+      },
+      "rolloff85_hz": {
+        "n": 200,
+        "median": 1031.25,
+        "p10": 639.0625,
+        "p90": 1642.1875,
+        "mean": 1104.2188
+      },
+      "snr_est_db": {
+        "n": 200,
+        "median": 64.8254,
+        "p10": 48.0968,
+        "p90": 164.4445,
+        "mean": 81.9225
+      },
+      "spec_centroid_hz": {
+        "n": 200,
+        "median": 752.541,
+        "p10": 531.6273,
+        "p90": 1053.08,
+        "mean": 772.805
+      },
+      "speech_frac": {
+        "n": 200,
+        "median": 0.471,
+        "p10": 0.4124,
+        "p90": 0.6505,
+        "mean": 0.5018
+      },
+      "voiced_frac": {
+        "n": 67,
+        "median": 0.359,
+        "p10": 0.1552,
+        "p90": 0.636,
+        "mean": 0.3893
+      }
+    },
+    "test_cremad_all": {
+      "bandwidth_minus60db_hz": {
+        "n": 1224,
+        "median": 8000.0,
+        "p10": 8000.0,
+        "p90": 8000.0,
+        "mean": 7999.5021
+      },
+      "clip_frac_pct": {
+        "n": 1224,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "mean": 0.012
+      },
+      "crest_db": {
+        "n": 1224,
+        "median": 17.6572,
+        "p10": 14.9568,
+        "p90": 20.3715,
+        "mean": 17.6234
+      },
+      "dur_raw_s": {
+        "n": 1224,
+        "median": 2.4358,
+        "p10": 1.9019,
+        "p90": 3.0597,
+        "mean": 2.4728
+      },
+      "dur_trim_s": {
+        "n": 1224,
+        "median": 2.256,
+        "p10": 1.5088,
+        "p90": 2.96,
+        "mean": 2.2627
+      },
+      "energy_above_4k_pct": {
+        "n": 1224,
+        "median": 0.3661,
+        "p10": 0.0986,
+        "p90": 1.9622,
+        "mean": 0.9518
+      },
+      "energy_above_7k_pct": {
+        "n": 1224,
+        "median": 0.059,
+        "p10": 0.0137,
+        "p90": 0.3778,
+        "mean": 0.1885
+      },
+      "f0_median_hz": {
+        "n": 139,
+        "median": 201.2658,
+        "p10": 141.3445,
+        "p90": 288.3897,
+        "mean": 207.2667
+      },
+      "f0_sd_semitones": {
+        "n": 139,
+        "median": 2.2716,
+        "p10": 0.8305,
+        "p90": 5.1443,
+        "mean": 2.6229
+      },
+      "noise_floor_dbfs": {
+        "n": 1224,
+        "median": -46.5136,
+        "p10": -47.7481,
+        "p90": -45.2437,
+        "mean": -46.4796
+      },
+      "peak_dbfs": {
+        "n": 1224,
+        "median": -13.394,
+        "p10": -22.1534,
+        "p90": -0.7979,
+        "mean": -12.5282
+      },
+      "rms_dbfs": {
+        "n": 1224,
+        "median": -32.0192,
+        "p10": -39.3157,
+        "p90": -17.6854,
+        "mean": -30.1516
+      },
+      "rolloff85_hz": {
+        "n": 1224,
+        "median": 671.875,
+        "p10": 546.875,
+        "p90": 1156.25,
+        "mean": 793.3645
+      },
+      "snr_est_db": {
+        "n": 1224,
+        "median": 21.3172,
+        "p10": 13.3596,
+        "p90": 33.5382,
+        "mean": 22.3811
+      },
+      "spec_centroid_hz": {
+        "n": 1224,
+        "median": 558.4072,
+        "p10": 386.6532,
+        "p90": 850.9245,
+        "mean": 594.4178
+      },
+      "speech_frac": {
+        "n": 1224,
+        "median": 0.9951,
+        "p10": 0.6326,
+        "p90": 0.999,
+        "mean": 0.9154
+      },
+      "voiced_frac": {
+        "n": 139,
+        "median": 0.1567,
+        "p10": 0.0628,
+        "p90": 0.328,
+        "mean": 0.1758
+      }
+    },
+    "test_ravdess_all": {
+      "bandwidth_minus60db_hz": {
+        "n": 240,
+        "median": 8000.0,
+        "p10": 8000.0,
+        "p90": 8000.0,
+        "mean": 8000.0
+      },
+      "clip_frac_pct": {
+        "n": 240,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0,
+        "mean": 0.0
+      },
+      "crest_db": {
+        "n": 240,
+        "median": 16.8119,
+        "p10": 14.8378,
+        "p90": 19.2274,
+        "mean": 16.9086
+      },
+      "dur_raw_s": {
+        "n": 240,
+        "median": 3.7538,
+        "p10": 3.3367,
+        "p90": 4.2376,
+        "mean": 3.8031
+      },
+      "dur_trim_s": {
+        "n": 240,
+        "median": 1.784,
+        "p10": 1.3584,
+        "p90": 2.3056,
+        "mean": 1.8455
+      },
+      "energy_above_4k_pct": {
+        "n": 240,
+        "median": 1.8816,
+        "p10": 0.5209,
+        "p90": 6.2957,
+        "mean": 2.7226
+      },
+      "energy_above_7k_pct": {
+        "n": 240,
+        "median": 0.1984,
+        "p10": 0.0524,
+        "p90": 0.9597,
+        "mean": 0.3892
+      },
+      "f0_median_hz": {
+        "n": 23,
+        "median": 197.5309,
+        "p10": 92.42,
+        "p90": 293.9781,
+        "mean": 205.6492
+      },
+      "f0_sd_semitones": {
+        "n": 23,
+        "median": 2.3125,
+        "p10": 1.5422,
+        "p90": 5.6107,
+        "mean": 3.0183
+      },
+      "noise_floor_dbfs": {
+        "n": 240,
+        "median": -106.0764,
+        "p10": -200.0,
+        "p90": -98.2574,
+        "mean": -125.6385
+      },
+      "peak_dbfs": {
+        "n": 240,
+        "median": -17.9512,
+        "p10": -27.0923,
+        "p90": -9.2479,
+        "mean": -17.9763
+      },
+      "rms_dbfs": {
+        "n": 240,
+        "median": -35.1392,
+        "p10": -44.2982,
+        "p90": -26.0071,
+        "mean": -34.8848
+      },
+      "rolloff85_hz": {
+        "n": 240,
+        "median": 1187.5,
+        "p10": 826.5625,
+        "p90": 1643.75,
+        "mean": 1292.3177
+      },
+      "snr_est_db": {
+        "n": 240,
+        "median": 76.6715,
+        "p10": 65.8861,
+        "p90": 168.3883,
+        "mean": 94.8568
+      },
+      "spec_centroid_hz": {
+        "n": 240,
+        "median": 846.0295,
+        "p10": 640.0289,
+        "p90": 1111.944,
+        "mean": 873.3429
+      },
+      "speech_frac": {
+        "n": 240,
+        "median": 0.4752,
+        "p10": 0.4059,
+        "p90": 0.5456,
+        "mean": 0.4807
+      },
+      "voiced_frac": {
+        "n": 23,
+        "median": 0.4,
+        "p10": 0.1268,
+        "p90": 0.6473,
+        "mean": 0.4111
+      }
+    }
+  },
+  "prediction_distribution": {
+    "human_50": {
+      "n": 50,
+      "pred_class_pct": {
+        "angry": 0.0,
+        "calm": 50.0,
+        "cooperative": 14.0,
+        "distressed": 32.0,
+        "resigned": 4.0,
+        "stressed": 0.0
+      },
+      "mean_prob": {
+        "angry": 0.002,
+        "calm": 0.457,
+        "cooperative": 0.176,
+        "distressed": 0.303,
+        "resigned": 0.04,
+        "stressed": 0.022
+      },
+      "pct_clips_class_prob_gt_0.3": {
+        "angry": 0.0,
+        "calm": 50.0,
+        "cooperative": 20.0,
+        "distressed": 36.0,
+        "resigned": 4.0,
+        "stressed": 2.0
+      },
+      "max_prob": {
+        "n": 50,
+        "median": 0.9284,
+        "p10": 0.5754,
+        "p90": 0.9987,
+        "mean": 0.8547
+      },
+      "norm_entropy": {
+        "n": 50,
+        "median": 0.158,
+        "p10": 0.0061,
+        "p90": 0.5009,
+        "mean": 0.2143
+      },
+      "distress_score": {
+        "n": 50,
+        "median": 0.0582,
+        "p10": 0.0001,
+        "p90": 0.9857,
+        "mean": 0.3437
+      },
+      "pct_above_thr": 32.0,
+      "pred_arousal": {
+        "n": 50,
+        "median": 0.4063,
+        "p10": 0.0221,
+        "p90": 0.9107,
+        "mean": 0.4572
+      },
+      "pred_valence": {
+        "n": 50,
+        "median": 0.0804,
+        "p10": -0.5136,
+        "p90": 0.6779,
+        "mean": 0.0934
+      }
+    },
+    "step7_test": {
+      "n": 1464,
+      "pred_class_pct": {
+        "angry": 15.7,
+        "calm": 16.3,
+        "cooperative": 15.3,
+        "distressed": 19.3,
+        "resigned": 14.3,
+        "stressed": 19.1
+      },
+      "mean_prob": {
+        "angry": 0.155,
+        "calm": 0.154,
+        "cooperative": 0.158,
+        "distressed": 0.203,
+        "resigned": 0.146,
+        "stressed": 0.183
+      },
+      "pct_clips_class_prob_gt_0.3": {
+        "angry": 17.6,
+        "calm": 17.4,
+        "cooperative": 17.8,
+        "distressed": 24.0,
+        "resigned": 18.1,
+        "stressed": 21.4
+      },
+      "max_prob": {
+        "n": 1464,
+        "median": 0.9043,
+        "p10": 0.5273,
+        "p90": 0.9985,
+        "mean": 0.8272
+      },
+      "norm_entropy": {
+        "n": 1464,
+        "median": 0.2084,
+        "p10": 0.0066,
+        "p90": 0.5639,
+        "mean": 0.2499
+      },
+      "distress_score": {
+        "n": 1464,
+        "median": 0.0866,
+        "p10": 0.0001,
+        "p90": 0.9891,
+        "mean": 0.3488
+      },
+      "pct_above_thr": 31.6,
+      "pred_arousal": {
+        "n": 1464,
+        "median": 0.3349,
+        "p10": -0.1644,
+        "p90": 0.7545,
+        "mean": 0.3206
+      },
+      "pred_valence": {
+        "n": 1464,
+        "median": -0.3421,
+        "p10": -0.7804,
+        "p90": 0.3228,
+        "mean": -0.2744
+      }
+    }
+  },
+  "step7_test_label_pct": {
+    "angry": 16.5,
+    "calm": 15.5,
+    "cooperative": 16.5,
+    "distressed": 16.5,
+    "resigned": 16.5,
+    "stressed": 18.6
+  },
+  "prediction_collapse": {
+    "pred_counts_human": {
+      "calm": 25,
+      "cooperative": 7,
+      "distressed": 16,
+      "resigned": 2
+    },
+    "human_label_counts": {
+      "distressed": 5,
+      "cooperative": 14,
+      "stressed": 7,
+      "angry": 7,
+      "calm": 9,
+      "resigned": 6,
+      "evasive": 2
+    },
+    "rank_of_human_class_in_model_probs": {
+      "mean": 3.1,
+      "pct_rank1": 14.6,
+      "pct_top2": 37.5,
+      "chance_mean_rank": 3.5
+    },
+    "mean_prob_by_human_class": {
+      "angry": {
+        "angry": 0.008,
+        "calm": 0.29,
+        "cooperative": 0.336,
+        "distressed": 0.359,
+        "resigned": 0.0,
+        "stressed": 0.008
+      },
+      "calm": {
+        "angry": 0.0,
+        "calm": 0.38,
+        "cooperative": 0.1,
+        "distressed": 0.433,
+        "resigned": 0.041,
+        "stressed": 0.046
+      },
+      "cooperative": {
+        "angry": 0.002,
+        "calm": 0.417,
+        "cooperative": 0.174,
+        "distressed": 0.376,
+        "resigned": 0.004,
+        "stressed": 0.026
+      },
+      "distressed": {
+        "angry": 0.0,
+        "calm": 0.852,
+        "cooperative": 0.036,
+        "distressed": 0.064,
+        "resigned": 0.01,
+        "stressed": 0.037
+      },
+      "resigned": {
+        "angry": 0.002,
+        "calm": 0.389,
+        "cooperative": 0.402,
+        "distressed": 0.079,
+        "resigned": 0.126,
+        "stressed": 0.002
+      },
+      "stressed": {
+        "angry": 0.0,
+        "calm": 0.548,
+        "cooperative": 0.072,
+        "distressed": 0.372,
+        "resigned": 0.002,
+        "stressed": 0.006
+      }
+    },
+    "corr_pred_arousal_vs_rms_dbfs": 0.2893,
+    "corr_human_arousal_vs_rms_dbfs": 0.5004,
+    "corr_P_angry_vs_rms_dbfs": 0.1404,
+    "corr_P_angry_vs_f0_median": 0.29,
+    "corr_P_stressed_vs_rms_dbfs": -0.082,
+    "corr_P_stressed_vs_f0_median": -0.1194,
+    "corr_P_calm_vs_rms_dbfs": 0.0456,
+    "corr_P_calm_vs_f0_median": -0.198,
+    "corr_P_distressed_vs_rms_dbfs": 0.2822,
+    "corr_P_distressed_vs_f0_median": -0.1204
+  },
+  "embedding_shift_avg_3_9": {
+    "rms_z_score": {
+      "step7_test": {
+        "n": 1464,
+        "median": 0.9225,
+        "p10": 0.753,
+        "p90": 1.2266,
+        "mean": 0.9775
+      },
+      "human_50": {
+        "n": 50,
+        "median": 1.3228,
+        "p10": 1.1952,
+        "p90": 1.4748,
+        "mean": 1.3288
+      },
+      "pct_human_above_test_p95": 74.0
+    },
+    "nearest_train_cosine": {
+      "step7_test": {
+        "n": 1464,
+        "median": 0.7686,
+        "p10": 0.657,
+        "p90": 0.8594,
+        "mean": 0.7631
+      },
+      "human_50": {
+        "n": 50,
+        "median": 0.4341,
+        "p10": 0.3771,
+        "p90": 0.4937,
+        "mean": 0.4379
+      },
+      "pct_human_below_test_p5": 100.0
+    },
+    "note": "z-scores use the frozen state-head StandardScaler (transform only); NN = max cosine to all train clips."
+  },
+  "perturbation_checks": {
+    "note": "In-memory only; diagnostic, not adopted; model unchanged.",
+    "baseline_human": {
+      "UAR_six_state": 0.1257,
+      "CCC_arousal": 0.2574,
+      "CCC_valence": -0.0841,
+      "distress_recall_vs_perceived": 0.2727,
+      "distress_FAR_vs_perceived": 0.4118,
+      "pred_counts": {
+        "calm": 25,
+        "cooperative": 7,
+        "distressed": 16,
+        "resigned": 2
+      }
+    },
+    "level_normalised_to_train_cremad_median_rms": {
+      "target_rms_dbfs": -33.1756,
+      "UAR_six_state": 0.1775,
+      "CCC_arousal": 0.2704,
+      "CCC_valence": -0.0629,
+      "distress_recall_vs_perceived": 0.303,
+      "distress_FAR_vs_perceived": 0.3529,
+      "pred_counts": {
+        "calm": 25,
+        "cooperative": 6,
+        "distressed": 17,
+        "resigned": 2
+      }
+    },
+    "step7_test_subset_lowpassed_to_human_bandwidth": {
+      "skipped": "human median bandwidth 8000.0 Hz not below 7.6 kHz"
+    }
+  },
+  "label_analysis": {
+    "state_x_perceived_distress_counts": {
+      "angry": {
+        "yes": 7,
+        "no": 0,
+        "uncertain": 0
+      },
+      "calm": {
+        "yes": 3,
+        "no": 6,
+        "uncertain": 0
+      },
+      "cooperative": {
+        "yes": 3,
+        "no": 11,
+        "uncertain": 0
+      },
+      "distressed": {
+        "yes": 5,
+        "no": 0,
+        "uncertain": 0
+      },
+      "evasive": {
+        "yes": 2,
+        "no": 0,
+        "uncertain": 0
+      },
+      "resigned": {
+        "yes": 6,
+        "no": 0,
+        "uncertain": 0
+      },
+      "stressed": {
+        "yes": 7,
+        "no": 0,
+        "uncertain": 0
+      }
+    },
+    "agreement_perceived_yes_vs_state_in_distressed_resigned": 0.56,
+    "human_av_mean_by_state": {
+      "angry": {
+        "arousal": 0.7,
+        "valence": -0.371,
+        "n": 7
+      },
+      "calm": {
+        "arousal": -0.307,
+        "valence": -0.006,
+        "n": 9
+      },
+      "cooperative": {
+        "arousal": 0.013,
+        "valence": -0.094,
+        "n": 14
+      },
+      "distressed": {
+        "arousal": 0.23,
+        "valence": -0.534,
+        "n": 5
+      },
+      "evasive": {
+        "arousal": -0.54,
+        "valence": -0.835,
+        "n": 2
+      },
+      "resigned": {
+        "arousal": 0.368,
+        "valence": -0.467,
+        "n": 6
+      },
+      "stressed": {
+        "arousal": -0.221,
+        "valence": -0.246,
+        "n": 7
+      }
+    },
+    "training_proxy_av_by_state": {
+      "calm": {
+        "arousal": -0.068,
+        "valence": 0.041
+      },
+      "cooperative": {
+        "arousal": 0.5,
+        "valence": 0.8
+      },
+      "resigned": {
+        "arousal": -0.5,
+        "valence": -0.6
+      },
+      "angry": {
+        "arousal": 0.8,
+        "valence": -0.7
+      },
+      "distressed": {
+        "arousal": 0.7,
+        "valence": -0.7
+      },
+      "stressed": {
+        "arousal": 0.345,
+        "valence": -0.499
+      }
+    },
+    "human_av_mean_by_perceived": {
+      "yes": {
+        "arousal": 0.092,
+        "valence": -0.336,
+        "n": 33
+      },
+      "no": {
+        "arousal": 0.001,
+        "valence": -0.102,
+        "n": 17
+      }
+    },
+    "human_confidence": {
+      "all": {
+        "n": 50,
+        "median": 0.575,
+        "p10": 0.41,
+        "p90": 0.81,
+        "mean": 0.605
+      },
+      "perceived_yes": {
+        "n": 33,
+        "median": 0.59,
+        "p10": 0.414,
+        "p90": 0.794,
+        "mean": 0.6106
+      },
+      "perceived_no": {
+        "n": 17,
+        "median": 0.51,
+        "p10": 0.434,
+        "p90": 0.824,
+        "mean": 0.5941
+      }
+    },
+    "model_dscore_by_state_x_perceived": {
+      "angry|yes": {
+        "n": 7,
+        "mean_dscore": 0.359
+      },
+      "calm|yes": {
+        "n": 3,
+        "mean_dscore": 0.426
+      },
+      "calm|no": {
+        "n": 6,
+        "mean_dscore": 0.497
+      },
+      "cooperative|yes": {
+        "n": 3,
+        "mean_dscore": 0.365
+      },
+      "cooperative|no": {
+        "n": 11,
+        "mean_dscore": 0.384
+      },
+      "distressed|yes": {
+        "n": 5,
+        "mean_dscore": 0.075
+      },
+      "evasive|yes": {
+        "n": 2,
+        "mean_dscore": 0.433
+      },
+      "resigned|yes": {
+        "n": 6,
+        "mean_dscore": 0.205
+      },
+      "stressed|yes": {
+        "n": 7,
+        "mean_dscore": 0.374
+      }
+    }
+  },
+  "intended_style_aggregate": {
+    "note": "Intended recording style from the private key, used only in aggregate. It is the acted intention, not ground truth.",
+    "intended_style_counts": {
+      "calm": 10,
+      "cooperative": 11,
+      "distressed": 10,
+      "angry": 13,
+      "stressed": 6
+    },
+    "human_state_x_intended_style_counts": {
+      "angry": {
+        "angry": 7,
+        "calm": 1,
+        "resigned": 3,
+        "stressed": 2
+      },
+      "calm": {
+        "distressed": 1,
+        "calm": 2,
+        "cooperative": 6,
+        "evasive": 1
+      },
+      "cooperative": {
+        "cooperative": 6,
+        "calm": 5
+      },
+      "distressed": {
+        "stressed": 3,
+        "distressed": 2,
+        "calm": 1,
+        "cooperative": 2,
+        "resigned": 1,
+        "evasive": 1
+      },
+      "stressed": {
+        "distressed": 2,
+        "stressed": 2,
+        "resigned": 2
+      }
+    },
+    "human_agreement_with_intended_style": 0.38,
+    "model_UAR_vs_intended_style": 0.2164,
+    "model_pred_x_intended_style_counts": {
+      "angry": {
+        "distressed": 6,
+        "cooperative": 3,
+        "calm": 4
+      },
+      "calm": {
+        "calm": 6,
+        "distressed": 3,
+        "cooperative": 1
+      },
+      "cooperative": {
+        "cooperative": 2,
+        "calm": 5,
+        "distressed": 4
+      },
+      "distressed": {
+        "distressed": 3,
+        "calm": 5,
+        "cooperative": 1,
+        "resigned": 1
+      },
+      "stressed": {
+        "calm": 5,
+        "resigned": 1
+      }
+    },
+    "human_arousal_mean_by_intended": {
+      "angry": 0.491,
+      "calm": -0.067,
+      "cooperative": -0.018,
+      "distressed": -0.239,
+      "stressed": -0.012
+    },
+    "model_arousal_mean_by_intended": {
+      "angry": 0.749,
+      "calm": 0.34,
+      "cooperative": 0.446,
+      "distressed": 0.261,
+      "stressed": 0.368
+    },
+    "model_dscore_mean_by_intended": {
+      "angry": 0.409,
+      "calm": 0.305,
+      "cooperative": 0.371,
+      "distressed": 0.38,
+      "stressed": 0.158
+    },
+    "perceived_yes_pct_by_intended": {
+      "angry": 100.0,
+      "calm": 40.0,
+      "cooperative": 18.2,
+      "distressed": 80.0,
+      "stressed": 100.0
+    }
+  },
+  "speaker_effects": {
+    "n_speakers_in_50": 6,
+    "clips_per_speaker_sorted": [
+      12,
+      12,
+      8,
+      7,
+      6,
+      5
+    ],
+    "eta2_by_speaker": {
+      "model_dscore": 0.2312,
+      "model_arousal": 0.0594,
+      "human_arousal": 0.3359,
+      "human_valence": 0.1109
+    },
+    "eta2_by_human_state": {
+      "model_dscore": 0.0798,
+      "model_arousal": 0.2596
+    },
+    "eta2_by_intended_style": {
+      "model_dscore": 0.0355,
+      "model_arousal": 0.3569
+    },
+    "step7_test_eta2": {
+      "model_dscore_by_speaker": 0.0647,
+      "model_dscore_by_label": 0.5437,
+      "model_arousal_by_speaker": 0.0814,
+      "model_arousal_by_label": 0.5293
+    },
+    "mean_share_of_speaker_clips_in_its_most_common_predicted_class": {
+      "human_50_speakers_with_3plus": 0.602,
+      "n_speakers": 6,
+      "step7_test": 0.278
+    },
+    "pct_human_label_variation_note": "eta2 = share of variance explained by grouping; not corrected for small groups."
+  },
+  "language": {
+    "EN": {
+      "n": 23,
+      "n_speakers": 5,
+      "human_state_counts": {
+        "distressed": 3,
+        "angry": 3,
+        "cooperative": 5,
+        "stressed": 3,
+        "calm": 3,
+        "resigned": 5,
+        "evasive": 1
+      },
+      "model_pred_counts": {
+        "calm": 14,
+        "cooperative": 4,
+        "distressed": 4,
+        "resigned": 1
+      },
+      "perceived_yes_pct": 78.3,
+      "UAR_six_state": 0.0889,
+      "human_agreement_with_intended": 0.3913,
+      "model_UAR_vs_intended": 0.19,
+      "rms_dbfs_median": -13.9191,
+      "nearest_train_cosine_median": 0.4438
+    },
+    "HI": {
+      "n": 27,
+      "n_speakers": 5,
+      "human_state_counts": {
+        "distressed": 2,
+        "cooperative": 9,
+        "stressed": 4,
+        "angry": 4,
+        "calm": 6,
+        "resigned": 1,
+        "evasive": 1
+      },
+      "model_pred_counts": {
+        "calm": 11,
+        "cooperative": 3,
+        "distressed": 12,
+        "resigned": 1
+      },
+      "perceived_yes_pct": 55.6,
+      "UAR_six_state": 0.1204,
+      "human_agreement_with_intended": 0.3704,
+      "model_UAR_vs_intended": 0.2333,
+      "rms_dbfs_median": -14.2464,
+      "nearest_train_cosine_median": 0.4262
+    }
+  },
+  "provenance": {
+    "annotations_sha256": "cdf90ea2d6587965e872887458880ab08503d3c78f31908f318a393efbd0ea54",
+    "annotations_sha256_after": "cdf90ea2d6587965e872887458880ab08503d3c78f31908f318a393efbd0ea54",
+    "threshold": 0.5908,
+    "layers": {
+      "arousal": "layer_07",
+      "valence": "avg_3_9",
+      "state": "avg_3_9"
+    },
+    "seed": 42,
+    "train_sample_sizes": {
+      "cremad": 400,
+      "ravdess": 200
+    },
+    "pitch_sample": "numpy YIN (thr 0.15, 60-500 Hz, frames within 35 dB of clip max) on human 50 + 200 test + 200 train clips"
+  }
+}

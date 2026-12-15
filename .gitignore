@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.env
+*.egg-info/
+human_recordings_v2/
+EVALUATION_PLAN_FOR_RANJIT.md
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.kilo/
+# Raw datasets & generated features stay out of git (see download_data.sh).
+# Exception: data/metadata.csv (8,882-row index: paths, speaker codes, split
+# assignments; no names or sensitive attributes) is tracked for reproducibility.
+data/*
+!data/metadata.csv
+
+
+# Local datasets & artifacts (large; not tracked)
+# NOTE: models/ and results/ ARE tracked in this hackathon project.
+# Raw audio (data/ravdess/, data/cremad/) and feature arrays (data/*.npy)
+# are excluded by the data/* rule above; do not force-add them.
+
+# Audio files (any location): raw or demo recordings must never be committed
+*.wav
+*.mp3
+
+# Other audio formats (browser recordings, phone exports): never commit
+*.flac
+*.m4a
+*.ogg
+*.webm
+*.aac
+*.opus
+*.amr
+
+# Consent forms and signed paperwork: keep outside the repo, never commit
+consent_forms/
+consent/
+*consent*.pdf
+*consent*.jpg
+*consent*.jpeg
+*consent*.png
+*consent*.heic
+*consent*.docx
+
+# Private keys, speaker/annotator mappings and recovery backups (any location)
+private_*.csv
+*.bak_pre_recovery
+
+# Large / downloaded model weights (WavLM is fetched from Hugging Face).
+# The small trained heads in models/*.joblib (public-data only) stay tracked.
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Archives (e.g. demo_backup.zip holds own recordings): never commit
+*.zip
+
+# Private local note with own-recording demo IDs: never commit
+demo/PRIVATE_ids.md

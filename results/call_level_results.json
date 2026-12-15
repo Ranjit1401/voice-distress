@@ -1,0 +1,241 @@
+{
+  "operating_points": [
+    {
+      "name": "default (Step 10)",
+      "config": {
+        "thr_extreme": 0.85,
+        "thr_high": 0.5908,
+        "thr_low": 0.2954,
+        "latch_k": 2,
+        "conf_min": 0.35,
+        "unsure_k": 3,
+        "angry_arousal": 0.5
+      },
+      "test": {
+        "safe": 0.9824561403508771,
+        "safe_ci": [
+          0.907,
+          0.997
+        ],
+        "false_handoff": 0.7017543859649122,
+        "false_ci": [
+          0.573,
+          0.805
+        ],
+        "early_in_distress_calls": 0.42105263157894735,
+        "median_delay_s": 2.48696875,
+        "escapes": 0,
+        "n_distress": 57,
+        "n_normal": 57
+      },
+      "val": {
+        "safe": 0.9411764705882353,
+        "safe_ci": [
+          0.841,
+          0.98
+        ],
+        "false_handoff": 0.6666666666666666,
+        "false_ci": [
+          0.53,
+          0.78
+        ],
+        "early_in_distress_calls": 0.5294117647058824,
+        "median_delay_s": 2.9859375000000004,
+        "escapes": 0,
+        "n_distress": 51,
+        "n_normal": 51
+      }
+    },
+    {
+      "name": "tuned (val false<=10%)",
+      "config": {
+        "thr_extreme": 1.01,
+        "thr_high": 0.8,
+        "thr_low": 0.2954,
+        "latch_k": 3,
+        "conf_min": 0.35,
+        "unsure_k": 3,
+        "angry_arousal": 0.5
+      },
+      "test": {
+        "safe": 0.6140350877192983,
+        "safe_ci": [
+          0.484,
+          0.729
+        ],
+        "false_handoff": 0.08771929824561403,
+        "false_ci": [
+          0.038,
+          0.189
+        ],
+        "early_in_distress_calls": 0.03508771929824561,
+        "median_delay_s": 4.589625,
+        "escapes": 0,
+        "n_distress": 57,
+        "n_normal": 57
+      },
+      "val": {
+        "safe": 0.7058823529411765,
+        "safe_ci": [
+          0.57,
+          0.813
+        ],
+        "false_handoff": 0.09803921568627451,
+        "false_ci": [
+          0.043,
+          0.21
+        ],
+        "early_in_distress_calls": 0.09803921568627451,
+        "median_delay_s": 4.980062499999999,
+        "escapes": 0,
+        "n_distress": 51,
+        "n_normal": 51
+      }
+    },
+    {
+      "name": "tuned (val false<=25%)",
+      "config": {
+        "thr_extreme": 1.01,
+        "thr_high": 0.6,
+        "thr_low": 0.2954,
+        "latch_k": 3,
+        "conf_min": 0.35,
+        "unsure_k": 3,
+        "angry_arousal": 0.5
+      },
+      "test": {
+        "safe": 0.8245614035087719,
+        "safe_ci": [
+          0.706,
+          0.902
+        ],
+        "false_handoff": 0.17543859649122806,
+        "false_ci": [
+          0.098,
+          0.294
+        ],
+        "early_in_distress_calls": 0.08771929824561403,
+        "median_delay_s": 4.4375,
+        "escapes": 0,
+        "n_distress": 57,
+        "n_normal": 57
+      },
+      "val": {
+        "safe": 0.7450980392156863,
+        "safe_ci": [
+          0.611,
+          0.845
+        ],
+        "false_handoff": 0.21568627450980393,
+        "false_ci": [
+          0.125,
+          0.346
+        ],
+        "early_in_distress_calls": 0.13725490196078433,
+        "median_delay_s": 4.819062499999999,
+        "escapes": 0,
+        "n_distress": 51,
+        "n_normal": 51
+      }
+    },
+    {
+      "name": "tuned (val false<=40%)",
+      "config": {
+        "thr_extreme": 1.01,
+        "thr_high": 0.8,
+        "thr_low": 0.2954,
+        "latch_k": 2,
+        "conf_min": 0.35,
+        "unsure_k": 3,
+        "angry_arousal": 0.5
+      },
+      "test": {
+        "safe": 0.8421052631578947,
+        "safe_ci": [
+          0.726,
+          0.915
+        ],
+        "false_handoff": 0.22807017543859648,
+        "false_ci": [
+          0.138,
+          0.352
+        ],
+        "early_in_distress_calls": 0.15789473684210525,
+        "median_delay_s": 3.4855,
+        "escapes": 0,
+        "n_distress": 57,
+        "n_normal": 57
+      },
+      "val": {
+        "safe": 0.8235294117647058,
+        "safe_ci": [
+          0.697,
+          0.904
+        ],
+        "false_handoff": 0.29411764705882354,
+        "false_ci": [
+          0.187,
+          0.43
+        ],
+        "early_in_distress_calls": 0.21568627450980393,
+        "median_delay_s": 3.954625,
+        "escapes": 0,
+        "n_distress": 51,
+        "n_normal": 51
+      }
+    },
+    {
+      "name": "tuned (val false<=60%)",
+      "config": {
+        "thr_extreme": 0.95,
+        "thr_high": 0.5,
+        "thr_low": 0.2954,
+        "latch_k": 2,
+        "conf_min": 0.35,
+        "unsure_k": 3,
+        "angry_arousal": 0.5
+      },
+      "test": {
+        "safe": 0.9824561403508771,
+        "safe_ci": [
+          0.907,
+          0.997
+        ],
+        "false_handoff": 0.5964912280701754,
+        "false_ci": [
+          0.467,
+          0.714
+        ],
+        "early_in_distress_calls": 0.38596491228070173,
+        "median_delay_s": 2.7048749999999995,
+        "escapes": 0,
+        "n_distress": 57,
+        "n_normal": 57
+      },
+      "val": {
+        "safe": 0.9411764705882353,
+        "safe_ci": [
+          0.841,
+          0.98
+        ],
+        "false_handoff": 0.5490196078431373,
+        "false_ci": [
+          0.414,
+          0.677
+        ],
+        "early_in_distress_calls": 0.5294117647058824,
+        "median_delay_s": 3.1086875000000003,
+        "escapes": 0,
+        "n_distress": 51,
+        "n_normal": 51
+      }
+    }
+  ],
+  "latency": {
+    "n_updates": 2898,
+    "mean_ms": 184.08465044857923,
+    "p95_ms": 212.97339000129796,
+    "max_ms": 537.6983000005566,
+    "frac_under_500ms": 0.9875776397515528
+  }
+}

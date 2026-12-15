@@ -1,0 +1,10 @@
+{
+  "CCC_arousal": 0.6441,
+  "CCC_valence": 0.4121,
+  "UAR_state": 0.5218,
+  "distress_threshold": 0.5387,
+  "distress_recall": 0.5415,
+  "distress_false_alarm_test": 0.1293,
+  "UAR_state_ravdess": 0.4245,
+  "UAR_state_cremad": 0.5241
+}

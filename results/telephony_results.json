@@ -1,0 +1,182 @@
+{
+  "experiment": "Telephony degradation robustness of existing WavLM heads (no retraining)",
+  "seed": 42,
+  "samples": {
+    "split": "test (speaker-independent, unchanged)",
+    "selection": "deterministic stratified subset: up to 30 clips per state, RNG seed 42, paths sorted before permutation",
+    "n_total": 180,
+    "per_state": {
+      "angry": 30,
+      "calm": 30,
+      "cooperative": 30,
+      "distressed": 30,
+      "resigned": 30,
+      "stressed": 30
+    },
+    "n_speakers": 19,
+    "by_dataset": {
+      "ravdess": 31,
+      "cremad": 149
+    }
+  },
+  "thresholds": {
+    "distress_threshold": 0.5908,
+    "source": "results/wavlm_results.json (validation-calibrated; unchanged)"
+  },
+  "conditions": {
+    "clean": {
+      "label": "Original clean audio (16 kHz)",
+      "ccc_arousal": 0.6984,
+      "ccc_valence": 0.6535,
+      "uar": 0.7278,
+      "distress_recall": 0.75,
+      "distress_false_alarm_rate": 0.1167,
+      "n": 180
+    },
+    "resample_8k": {
+      "label": "Resampled 16 kHz -> 8 kHz -> 16 kHz",
+      "ccc_arousal": 0.6448,
+      "ccc_valence": 0.5907,
+      "uar": 0.6556,
+      "distress_recall": 0.7167,
+      "distress_false_alarm_rate": 0.1083,
+      "n": 180
+    },
+    "bandlimited": {
+      "label": "8 kHz + 300-3400 Hz FIR band-pass",
+      "ccc_arousal": 0.5742,
+      "ccc_valence": 0.5583,
+      "uar": 0.5778,
+      "distress_recall": 0.7,
+      "distress_false_alarm_rate": 0.2333,
+      "n": 180
+    },
+    "bandlimited_g711": {
+      "label": "Band-limited + G.711 mu-law encode/decode",
+      "ccc_arousal": 0.5733,
+      "ccc_valence": 0.5463,
+      "uar": 0.5833,
+      "distress_recall": 0.7167,
+      "distress_false_alarm_rate": 0.2333,
+      "n": 180
+    },
+    "bandlimited_noise20": {
+      "label": "Band-limited + white noise @ 20 dB SNR",
+      "ccc_arousal": 0.4524,
+      "ccc_valence": 0.5471,
+      "uar": 0.5056,
+      "distress_recall": 0.7833,
+      "distress_false_alarm_rate": 0.2917,
+      "n": 180
+    },
+    "bandlimited_noise10": {
+      "label": "Band-limited + white noise @ 10 dB SNR",
+      "ccc_arousal": 0.2675,
+      "ccc_valence": 0.1886,
+      "uar": 0.2833,
+      "distress_recall": 0.95,
+      "distress_false_alarm_rate": 0.7083,
+      "n": 180
+    },
+    "bandlimited_noise5": {
+      "label": "Band-limited + white noise @ 5 dB SNR",
+      "ccc_arousal": 0.2581,
+      "ccc_valence": 0.0518,
+      "uar": 0.2611,
+      "distress_recall": 0.9333,
+      "distress_false_alarm_rate": 0.6167,
+      "n": 180
+    },
+    "combined_g711_noise20": {
+      "label": "Band-limited + noise @ 20 dB SNR + G.711 mu-law",
+      "ccc_arousal": 0.4532,
+      "ccc_valence": 0.5335,
+      "uar": 0.5222,
+      "distress_recall": 0.8167,
+      "distress_false_alarm_rate": 0.3083,
+      "n": 180
+    },
+    "combined_g711_noise10": {
+      "label": "Band-limited + noise @ 10 dB SNR + G.711 mu-law",
+      "ccc_arousal": 0.2739,
+      "ccc_valence": 0.186,
+      "uar": 0.2833,
+      "distress_recall": 0.9667,
+      "distress_false_alarm_rate": 0.6917,
+      "n": 180
+    },
+    "combined_g711_noise5": {
+      "label": "Band-limited + noise @ 5 dB SNR + G.711 mu-law",
+      "ccc_arousal": 0.2583,
+      "ccc_valence": 0.0533,
+      "uar": 0.2611,
+      "distress_recall": 0.9333,
+      "distress_false_alarm_rate": 0.6083,
+      "n": 180
+    }
+  },
+  "degradation_order": "16kHz -> 8kHz resample -> 300-3400Hz FIR band-pass -> optional noise (white Gaussian, SNR vs band-limited RMS, peak-scaled to <=0.99 to prevent clipping) -> optional G.711 mu-law round-trip -> 16kHz resample for model input. Duration preserved (sample counts round +-1 on resample).",
+  "g711": {
+    "status": "implemented",
+    "implementation": "audioop.lin2ulaw/ulaw2lin (ITU-T G.711 mu-law, 8-bit code, 16-bit linear PCM)"
+  },
+  "amr_nb": {
+    "status": "not_implemented: ffmpeg executable not found in PATH; no AMR-NB encoder available in this environment. AMR-NB was NOT approximated."
+  },
+  "streaming_check": {
+    "condition": "combined_g711_noise10 (bandlimited + noise 10 dB + G.711), upsampled to 16 kHz",
+    "n_clips": 6,
+    "total_updates": 15,
+    "speech_updates": 15,
+    "errors": 0,
+    "accepted_successfully": true,
+    "one_second_updates_continue": true,
+    "native_8khz_input_supported": false,
+    "note": "StreamingEngine.feed assumes 16 kHz chunks (SR=16000); degraded audio was upsampled 8k->16k before feeding, as a gateway would. Native 8 kHz chunk input is not supported by the existing pipeline.",
+    "clips": [
+      {
+        "clip": 0,
+        "state_true": "angry",
+        "ok": true,
+        "speech_updates": 4
+      },
+      {
+        "clip": 36,
+        "state_true": "calm",
+        "ok": true,
+        "speech_updates": 2
+      },
+      {
+        "clip": 72,
+        "state_true": "cooperative",
+        "ok": true,
+        "speech_updates": 3
+      },
+      {
+        "clip": 107,
+        "state_true": "distressed",
+        "ok": true,
+        "speech_updates": 2
+      },
+      {
+        "clip": 143,
+        "state_true": "resigned",
+        "ok": true,
+        "speech_updates": 2
+      },
+      {
+        "clip": 179,
+        "state_true": "stressed",
+        "ok": true,
+        "speech_updates": 2
+      }
+    ],
+    "speech_latency_ms": {
+      "n": 15,
+      "mean": 176.36,
+      "p95": 253.06,
+      "max": 258.71
+    }
+  },
+  "runtime_sec": 994.5
+}

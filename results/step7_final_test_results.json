@@ -1,0 +1,3203 @@
+{
+  "protocol": {
+    "note": "FROZEN final test evaluation. No tuning, no retraining, no test-set selection.",
+    "production_threshold": 0.5908,
+    "candidate_threshold": 0.4997,
+    "production_artifact": "models\\wavlm_state.joblib",
+    "candidate_artifact": "models\\step6_candidate_wavlm_state_C0.01.joblib",
+    "train_clips": 6112,
+    "val_clips": 1306,
+    "test_clips": 1464,
+    "train_speakers": 79,
+    "val_speakers": 17,
+    "test_speakers": 19,
+    "speaker_disjoint": true,
+    "ccc_heads_frozen": true
+  },
+  "hashes": {
+    "production_before": "1823e53b6ae137788a7f6e984910e9586d9b44fd1bf120055eaa0c8fda154e5f",
+    "candidate_before": "ad7960b3317b79c977b9d867857295b004ec6a7ba9d69a6c3f43380c15db3dc9",
+    "production_after": "1823e53b6ae137788a7f6e984910e9586d9b44fd1bf120055eaa0c8fda154e5f",
+    "candidate_after": "ad7960b3317b79c977b9d867857295b004ec6a7ba9d69a6c3f43380c15db3dc9",
+    "unchanged": true
+  },
+  "clip_level": {
+    "CCC_arousal": 0.6873124412028192,
+    "CCC_valence": 0.6630552334925824,
+    "production_UAR": 0.7393940207565523,
+    "candidate_UAR": 0.7554355779628597,
+    "production_per_class_recall": {
+      "angry": {
+        "recall": 0.8091286307053942,
+        "support": 241
+      },
+      "calm": {
+        "recall": 0.8458149779735683,
+        "support": 227
+      },
+      "cooperative": {
+        "recall": 0.7053941908713693,
+        "support": 241
+      },
+      "distressed": {
+        "recall": 0.7219917012448133,
+        "support": 241
+      },
+      "resigned": {
+        "recall": 0.6141078838174274,
+        "support": 241
+      },
+      "stressed": {
+        "recall": 0.73992673992674,
+        "support": 273
+      }
+    },
+    "candidate_per_class_recall": {
+      "angry": {
+        "recall": 0.8298755186721992,
+        "support": 241
+      },
+      "calm": {
+        "recall": 0.8854625550660793,
+        "support": 227
+      },
+      "cooperative": {
+        "recall": 0.7219917012448133,
+        "support": 241
+      },
+      "distressed": {
+        "recall": 0.7634854771784232,
+        "support": 241
+      },
+      "resigned": {
+        "recall": 0.6431535269709544,
+        "support": 241
+      },
+      "stressed": {
+        "recall": 0.6886446886446886,
+        "support": 273
+      }
+    },
+    "production_confusion_matrix": [
+      [
+        195,
+        2,
+        11,
+        11,
+        1,
+        21
+      ],
+      [
+        4,
+        192,
+        7,
+        12,
+        11,
+        1
+      ],
+      [
+        10,
+        13,
+        170,
+        25,
+        5,
+        18
+      ],
+      [
+        7,
+        3,
+        15,
+        174,
+        24,
+        18
+      ],
+      [
+        3,
+        27,
+        9,
+        35,
+        148,
+        19
+      ],
+      [
+        11,
+        2,
+        12,
+        26,
+        20,
+        202
+      ]
+    ],
+    "candidate_confusion_matrix": [
+      [
+        200,
+        1,
+        14,
+        8,
+        0,
+        18
+      ],
+      [
+        1,
+        201,
+        4,
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        10,
+        174,
+        28,
+        4,
+        12
+      ],
+      [
+        5,
+        4,
+        11,
+        184,
+        23,
+        14
+      ],
+      [
+        3,
+        30,
+        7,
+        27,
+        155,
+        19
+      ],
+      [
+        15,
+        2,
+        14,
+        29,
+        25,
+        188
+      ]
+    ],
+    "classes": [
+      "angry",
+      "calm",
+      "cooperative",
+      "distressed",
+      "resigned",
+      "stressed"
+    ],
+    "production_distress": {
+      "threshold": 0.5908,
+      "recall": 0.7676348547717843,
+      "FAR": 0.09368635437881874,
+      "precision": 0.8008658008658008,
+      "confusion": {
+        "TP": 370,
+        "FP": 92,
+        "TN": 890,
+        "FN": 112
+      },
+      "scores_min_max": [
+        6.446139622084956e-08,
+        0.9999995827674866
+      ],
+      "score_mean_distress": 0.7719076871871948,
+      "score_mean_nondistress": 0.14108705520629883
+    },
+    "candidate_distress": {
+      "threshold": 0.4997,
+      "recall": 0.7966804979253111,
+      "FAR": 0.10590631364562118,
+      "precision": 0.7868852459016393,
+      "confusion": {
+        "TP": 384,
+        "FP": 104,
+        "TN": 878,
+        "FN": 98
+      },
+      "scores_min_max": [
+        2.882771696022246e-05,
+        0.9997243881225586
+      ],
+      "score_mean_distress": 0.7455307841300964,
+      "score_mean_nondistress": 0.16349124908447266
+    },
+    "candidate_distress_at_production_thr": {
+      "threshold": 0.5908,
+      "recall": 0.7531120331950207,
+      "FAR": 0.09164969450101833,
+      "precision": 0.8013245033112583,
+      "confusion": {
+        "TP": 363,
+        "FP": 90,
+        "TN": 892,
+        "FN": 119
+      },
+      "scores_min_max": [
+        2.882771696022246e-05,
+        0.9997243881225586
+      ],
+      "score_mean_distress": 0.7455307841300964,
+      "score_mean_nondistress": 0.16349124908447266
+    },
+    "speaker_bootstrap_UAR_candidate_minus_production": {
+      "n_speakers": 19,
+      "speakers": [
+        "crema_1009",
+        "crema_1013",
+        "crema_1014",
+        "crema_1015",
+        "crema_1020",
+        "crema_1023",
+        "crema_1036",
+        "crema_1037",
+        "crema_1042",
+        "crema_1048",
+        "crema_1054",
+        "crema_1065",
+        "crema_1066",
+        "crema_1067",
+        "crema_1078",
+        "rav_21",
+        "rav_22",
+        "rav_23",
+        "rav_24"
+      ],
+      "repetitions": 2000,
+      "mean_diff": 0.016265885108580045,
+      "ci95": [
+        -0.0015671091153121512,
+        0.03328508999951136
+      ],
+      "pct_positive": 0.962,
+      "warning": "Only 19 test speakers (4 RAVDESS + 15 CREMA); cluster bootstrap interval is rough and not confirmatory."
+    }
+  },
+  "fairness_test": {
+    "dataset_cremad": {
+      "n": 1224,
+      "speakers": 15,
+      "production_UAR": 0.7402724688817014,
+      "candidate_UAR": 0.754368144841535,
+      "production_distress": {
+        "threshold": 0.5908,
+        "recall": 0.8038277511961722,
+        "FAR": 0.10918114143920596,
+        "precision": 0.7924528301886793,
+        "confusion": {
+          "TP": 336,
+          "FP": 88,
+          "TN": 718,
+          "FN": 82
+        },
+        "scores_min_max": [
+          2.330922654891765e-07,
+          0.9999995827674866
+        ],
+        "score_mean_distress": 0.7999948859214783,
+        "score_mean_nondistress": 0.162918359041214
+      },
+      "candidate_distress": {
+        "threshold": 0.4997,
+        "recall": 0.8301435406698564,
+        "FAR": 0.12406947890818859,
+        "precision": 0.7762863534675615,
+        "confusion": {
+          "TP": 347,
+          "FP": 100,
+          "TN": 706,
+          "FN": 71
+        },
+        "scores_min_max": [
+          6.302015390247107e-05,
+          0.9997243881225586
+        ],
+        "score_mean_distress": 0.7725274562835693,
+        "score_mean_nondistress": 0.18479275703430176
+      },
+      "candidate_distress_at_prod_thr": {
+        "threshold": 0.5908,
+        "recall": 0.7894736842105263,
+        "FAR": 0.10669975186104218,
+        "precision": 0.7932692307692307,
+        "confusion": {
+          "TP": 330,
+          "FP": 86,
+          "TN": 720,
+          "FN": 88
+        },
+        "scores_min_max": [
+          6.302015390247107e-05,
+          0.9997243881225586
+        ],
+        "score_mean_distress": 0.7725274562835693,
+        "score_mean_nondistress": 0.18479275703430176
+      },
+      "per_class_recall_prod": {
+        "angry": {
+          "recall": 0.8229665071770335,
+          "support": 209
+        },
+        "calm": {
+          "recall": 0.8100558659217877,
+          "support": 179
+        },
+        "cooperative": {
+          "recall": 0.7464114832535885,
+          "support": 209
+        },
+        "distressed": {
+          "recall": 0.7320574162679426,
+          "support": 209
+        },
+        "resigned": {
+          "recall": 0.6507177033492823,
+          "support": 209
+        },
+        "stressed": {
+          "recall": 0.6794258373205742,
+          "support": 209
+        }
+      },
+      "per_class_recall_cand": {
+        "angry": {
+          "recall": 0.84688995215311,
+          "support": 209
+        },
+        "calm": {
+          "recall": 0.8659217877094972,
+          "support": 179
+        },
+        "cooperative": {
+          "recall": 0.7416267942583732,
+          "support": 209
+        },
+        "distressed": {
+          "recall": 0.7703349282296651,
+          "support": 209
+        },
+        "resigned": {
+          "recall": 0.6842105263157895,
+          "support": 209
+        },
+        "stressed": {
+          "recall": 0.6172248803827751,
+          "support": 209
+        }
+      },
+      "class_support": {
+        "angry": 209,
+        "stressed": 209,
+        "distressed": 209,
+        "cooperative": 209,
+        "calm": 179,
+        "resigned": 209
+      }
+    },
+    "dataset_ravdess": {
+      "n": 240,
+      "speakers": 4,
+      "production_UAR": 0.6840277777777777,
+      "candidate_UAR": 0.7144097222222223,
+      "production_distress": {
+        "threshold": 0.5908,
+        "recall": 0.53125,
+        "FAR": 0.022727272727272728,
+        "precision": 0.8947368421052632,
+        "confusion": {
+          "TP": 34,
+          "FP": 4,
+          "TN": 172,
+          "FN": 30
+        },
+        "scores_min_max": [
+          6.446139622084956e-08,
+          0.9998616576194763
+        ],
+        "score_mean_distress": 0.5884631872177124,
+        "score_mean_nondistress": 0.04110967740416527
+      },
+      "candidate_distress": {
+        "threshold": 0.4997,
+        "recall": 0.578125,
+        "FAR": 0.022727272727272728,
+        "precision": 0.9024390243902439,
+        "confusion": {
+          "TP": 37,
+          "FP": 4,
+          "TN": 172,
+          "FN": 27
+        },
+        "scores_min_max": [
+          2.882771696022246e-05,
+          0.9947963953018188
+        ],
+        "score_mean_distress": 0.5692090392112732,
+        "score_mean_nondistress": 0.0659399926662445
+      },
+      "candidate_distress_at_prod_thr": {
+        "threshold": 0.5908,
+        "recall": 0.515625,
+        "FAR": 0.022727272727272728,
+        "precision": 0.8918918918918919,
+        "confusion": {
+          "TP": 33,
+          "FP": 4,
+          "TN": 172,
+          "FN": 31
+        },
+        "scores_min_max": [
+          2.882771696022246e-05,
+          0.9947963953018188
+        ],
+        "score_mean_distress": 0.5692090392112732,
+        "score_mean_nondistress": 0.0659399926662445
+      },
+      "per_class_recall_prod": {
+        "angry": {
+          "recall": 0.71875,
+          "support": 32
+        },
+        "calm": {
+          "recall": 0.9791666666666666,
+          "support": 48
+        },
+        "cooperative": {
+          "recall": 0.4375,
+          "support": 32
+        },
+        "distressed": {
+          "recall": 0.65625,
+          "support": 32
+        },
+        "resigned": {
+          "recall": 0.375,
+          "support": 32
+        },
+        "stressed": {
+          "recall": 0.9375,
+          "support": 64
+        }
+      },
+      "per_class_recall_cand": {
+        "angry": {
+          "recall": 0.71875,
+          "support": 32
+        },
+        "calm": {
+          "recall": 0.9583333333333334,
+          "support": 48
+        },
+        "cooperative": {
+          "recall": 0.59375,
+          "support": 32
+        },
+        "distressed": {
+          "recall": 0.71875,
+          "support": 32
+        },
+        "resigned": {
+          "recall": 0.375,
+          "support": 32
+        },
+        "stressed": {
+          "recall": 0.921875,
+          "support": 64
+        }
+      },
+      "class_support": {
+        "calm": 48,
+        "cooperative": 32,
+        "resigned": 32,
+        "angry": 32,
+        "distressed": 32,
+        "stressed": 64
+      }
+    },
+    "gender_male": {
+      "n": 120,
+      "speakers": 2,
+      "production_UAR": 0.6145833333333334,
+      "candidate_UAR": 0.6510416666666666,
+      "production_distress": {
+        "threshold": 0.5908,
+        "recall": 0.375,
+        "FAR": 0.011363636363636364,
+        "precision": 0.9230769230769231,
+        "confusion": {
+          "TP": 12,
+          "FP": 1,
+          "TN": 87,
+          "FN": 20
+        },
+        "scores_min_max": [
+          6.446139622084956e-08,
+          0.9992266893386841
+        ],
+        "score_mean_distress": 0.47357600927352905,
+        "score_mean_nondistress": 0.0250911433249712
+      },
+      "candidate_distress": {
+        "threshold": 0.4997,
+        "recall": 0.40625,
+        "FAR": 0.011363636363636364,
+        "precision": 0.9285714285714286,
+        "confusion": {
+          "TP": 13,
+          "FP": 1,
+          "TN": 87,
+          "FN": 19
+        },
+        "scores_min_max": [
+          2.882771696022246e-05,
+          0.9942165613174438
+        ],
+        "score_mean_distress": 0.44882962107658386,
+        "score_mean_nondistress": 0.035063859075307846
+      },
+      "candidate_distress_at_prod_thr": {
+        "threshold": 0.5908,
+        "recall": 0.34375,
+        "FAR": 0.011363636363636364,
+        "precision": 0.9166666666666666,
+        "confusion": {
+          "TP": 11,
+          "FP": 1,
+          "TN": 87,
+          "FN": 21
+        },
+        "scores_min_max": [
+          2.882771696022246e-05,
+          0.9942165613174438
+        ],
+        "score_mean_distress": 0.44882962107658386,
+        "score_mean_nondistress": 0.035063859075307846
+      },
+      "per_class_recall_prod": {
+        "angry": {
+          "recall": 0.5625,
+          "support": 16
+        },
+        "calm": {
+          "recall": 1.0,
+          "support": 24
+        },
+        "cooperative": {
+          "recall": 0.375,
+          "support": 16
+        },
+        "distressed": {
+          "recall": 0.5,
+          "support": 16
+        },
+        "resigned": {
+          "recall": 0.25,
+          "support": 16
+        },
+        "stressed": {
+          "recall": 1.0,
+          "support": 32
+        }
+      },
+      "per_class_recall_cand": {
+        "angry": {
+          "recall": 0.5625,
+          "support": 16
+        },
+        "calm": {
+          "recall": 1.0,
+          "support": 24
+        },
+        "cooperative": {
+          "recall": 0.6875,
+          "support": 16
+        },
+        "distressed": {
+          "recall": 0.5625,
+          "support": 16
+        },
+        "resigned": {
+          "recall": 0.125,
+          "support": 16
+        },
+        "stressed": {
+          "recall": 0.96875,
+          "support": 32
+        }
+      },
+      "class_support": {
+        "calm": 24,
+        "cooperative": 16,
+        "resigned": 16,
+        "angry": 16,
+        "distressed": 16,
+        "stressed": 32
+      }
+    },
+    "gender_female": {
+      "n": 120,
+      "speakers": 2,
+      "production_UAR": 0.7534722222222223,
+      "candidate_UAR": 0.7777777777777777,
+      "production_distress": {
+        "threshold": 0.5908,
+        "recall": 0.6875,
+        "FAR": 0.03409090909090909,
+        "precision": 0.88,
+        "confusion": {
+          "TP": 22,
+          "FP": 3,
+          "TN": 85,
+          "FN": 10
+        },
+        "scores_min_max": [
+          1.950647430248864e-07,
+          0.9998616576194763
+        ],
+        "score_mean_distress": 0.703350305557251,
+        "score_mean_nondistress": 0.057128217071294785
+      },
+      "candidate_distress": {
+        "threshold": 0.4997,
+        "recall": 0.75,
+        "FAR": 0.03409090909090909,
+        "precision": 0.8888888888888888,
+        "confusion": {
+          "TP": 24,
+          "FP": 3,
+          "TN": 85,
+          "FN": 8
+        },
+        "scores_min_max": [
+          6.602848588954657e-05,
+          0.9947963953018188
+        ],
+        "score_mean_distress": 0.6895885467529297,
+        "score_mean_nondistress": 0.09681612998247147
+      },
+      "candidate_distress_at_prod_thr": {
+        "threshold": 0.5908,
+        "recall": 0.6875,
+        "FAR": 0.03409090909090909,
+        "precision": 0.88,
+        "confusion": {
+          "TP": 22,
+          "FP": 3,
+          "TN": 85,
+          "FN": 10
+        },
+        "scores_min_max": [
+          6.602848588954657e-05,
+          0.9947963953018188
+        ],
+        "score_mean_distress": 0.6895885467529297,
+        "score_mean_nondistress": 0.09681612998247147
+      },
+      "per_class_recall_prod": {
+        "angry": {
+          "recall": 0.875,
+          "support": 16
+        },
+        "calm": {
+          "recall": 0.9583333333333334,
+          "support": 24
+        },
+        "cooperative": {
+          "recall": 0.5,
+          "support": 16
+        },
+        "distressed": {
+          "recall": 0.8125,
+          "support": 16
+        },
+        "resigned": {
+          "recall": 0.5,
+          "support": 16
+        },
+        "stressed": {
+          "recall": 0.875,
+          "support": 32
+        }
+      },
+      "per_class_recall_cand": {
+        "angry": {
+          "recall": 0.875,
+          "support": 16
+        },
+        "calm": {
+          "recall": 0.9166666666666666,
+          "support": 24
+        },
+        "cooperative": {
+          "recall": 0.5,
+          "support": 16
+        },
+        "distressed": {
+          "recall": 0.875,
+          "support": 16
+        },
+        "resigned": {
+          "recall": 0.625,
+          "support": 16
+        },
+        "stressed": {
+          "recall": 0.875,
+          "support": 32
+        }
+      },
+      "class_support": {
+        "calm": 24,
+        "cooperative": 16,
+        "resigned": 16,
+        "angry": 16,
+        "distressed": 16,
+        "stressed": 32
+      }
+    },
+    "gender_unknown": {
+      "n": 1224,
+      "speakers": 15,
+      "production_UAR": 0.7402724688817014,
+      "candidate_UAR": 0.754368144841535,
+      "production_distress": {
+        "threshold": 0.5908,
+        "recall": 0.8038277511961722,
+        "FAR": 0.10918114143920596,
+        "precision": 0.7924528301886793,
+        "confusion": {
+          "TP": 336,
+          "FP": 88,
+          "TN": 718,
+          "FN": 82
+        },
+        "scores_min_max": [
+          2.330922654891765e-07,
+          0.9999995827674866
+        ],
+        "score_mean_distress": 0.7999948859214783,
+        "score_mean_nondistress": 0.162918359041214
+      },
+      "candidate_distress": {
+        "threshold": 0.4997,
+        "recall": 0.8301435406698564,
+        "FAR": 0.12406947890818859,
+        "precision": 0.7762863534675615,
+        "confusion": {
+          "TP": 347,
+          "FP": 100,
+          "TN": 706,
+          "FN": 71
+        },
+        "scores_min_max": [
+          6.302015390247107e-05,
+          0.9997243881225586
+        ],
+        "score_mean_distress": 0.7725274562835693,
+        "score_mean_nondistress": 0.18479275703430176
+      },
+      "candidate_distress_at_prod_thr": {
+        "threshold": 0.5908,
+        "recall": 0.7894736842105263,
+        "FAR": 0.10669975186104218,
+        "precision": 0.7932692307692307,
+        "confusion": {
+          "TP": 330,
+          "FP": 86,
+          "TN": 720,
+          "FN": 88
+        },
+        "scores_min_max": [
+          6.302015390247107e-05,
+          0.9997243881225586
+        ],
+        "score_mean_distress": 0.7725274562835693,
+        "score_mean_nondistress": 0.18479275703430176
+      },
+      "per_class_recall_prod": {
+        "angry": {
+          "recall": 0.8229665071770335,
+          "support": 209
+        },
+        "calm": {
+          "recall": 0.8100558659217877,
+          "support": 179
+        },
+        "cooperative": {
+          "recall": 0.7464114832535885,
+          "support": 209
+        },
+        "distressed": {
+          "recall": 0.7320574162679426,
+          "support": 209
+        },
+        "resigned": {
+          "recall": 0.6507177033492823,
+          "support": 209
+        },
+        "stressed": {
+          "recall": 0.6794258373205742,
+          "support": 209
+        }
+      },
+      "per_class_recall_cand": {
+        "angry": {
+          "recall": 0.84688995215311,
+          "support": 209
+        },
+        "calm": {
+          "recall": 0.8659217877094972,
+          "support": 179
+        },
+        "cooperative": {
+          "recall": 0.7416267942583732,
+          "support": 209
+        },
+        "distressed": {
+          "recall": 0.7703349282296651,
+          "support": 209
+        },
+        "resigned": {
+          "recall": 0.6842105263157895,
+          "support": 209
+        },
+        "stressed": {
+          "recall": 0.6172248803827751,
+          "support": 209
+        }
+      },
+      "class_support": {
+        "angry": 209,
+        "stressed": 209,
+        "distressed": 209,
+        "cooperative": 209,
+        "calm": 179,
+        "resigned": 209
+      }
+    }
+  },
+  "call_level": {
+    "production_C0.1": {
+      "n_calls": 114,
+      "n_distress": 57,
+      "n_normal": 57,
+      "call_distress_recall": 1.0,
+      "false_handoff_rate": 1.0,
+      "missed_distress_calls": [],
+      "false_handoff_calls": [
+        "crema_1009_n0",
+        "crema_1009_n1",
+        "crema_1009_n2",
+        "crema_1013_n0",
+        "crema_1013_n1",
+        "crema_1013_n2",
+        "crema_1014_n0",
+        "crema_1014_n1",
+        "crema_1014_n2",
+        "crema_1015_n0",
+        "crema_1015_n1",
+        "crema_1015_n2",
+        "crema_1020_n0",
+        "crema_1020_n1",
+        "crema_1020_n2",
+        "crema_1023_n0",
+        "crema_1023_n1",
+        "crema_1023_n2",
+        "crema_1036_n0",
+        "crema_1036_n1",
+        "crema_1036_n2",
+        "crema_1037_n0",
+        "crema_1037_n1",
+        "crema_1037_n2",
+        "crema_1042_n0",
+        "crema_1042_n1",
+        "crema_1042_n2",
+        "crema_1048_n0",
+        "crema_1048_n1",
+        "crema_1048_n2",
+        "crema_1054_n0",
+        "crema_1054_n1",
+        "crema_1054_n2",
+        "crema_1065_n0",
+        "crema_1065_n1",
+        "crema_1065_n2",
+        "crema_1066_n0",
+        "crema_1066_n1",
+        "crema_1066_n2",
+        "crema_1067_n0",
+        "crema_1067_n1",
+        "crema_1067_n2",
+        "crema_1078_n0",
+        "crema_1078_n1",
+        "crema_1078_n2",
+        "rav_21_n0",
+        "rav_21_n1",
+        "rav_21_n2",
+        "rav_22_n0",
+        "rav_22_n1",
+        "rav_22_n2",
+        "rav_23_n0",
+        "rav_23_n1",
+        "rav_23_n2",
+        "rav_24_n0",
+        "rav_24_n1",
+        "rav_24_n2"
+      ],
+      "delay_qual_to_ho": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "action_counts": {
+        "continue": 495,
+        "handoff_to_human": 944,
+        "slow_down_and_empathise": 1292,
+        "offer_restructuring": 167
+      },
+      "per_call": [
+        {
+          "id": "crema_1009_n0",
+          "speaker": "crema_1009",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_d0",
+          "speaker": "crema_1009",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_n1",
+          "speaker": "crema_1009",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_d1",
+          "speaker": "crema_1009",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_n2",
+          "speaker": "crema_1009",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_d2",
+          "speaker": "crema_1009",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_n0",
+          "speaker": "crema_1013",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_d0",
+          "speaker": "crema_1013",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_n1",
+          "speaker": "crema_1013",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_d1",
+          "speaker": "crema_1013",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_n2",
+          "speaker": "crema_1013",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_d2",
+          "speaker": "crema_1013",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_n0",
+          "speaker": "crema_1014",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_d0",
+          "speaker": "crema_1014",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_n1",
+          "speaker": "crema_1014",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_d1",
+          "speaker": "crema_1014",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_n2",
+          "speaker": "crema_1014",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_d2",
+          "speaker": "crema_1014",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_n0",
+          "speaker": "crema_1015",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_d0",
+          "speaker": "crema_1015",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_n1",
+          "speaker": "crema_1015",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_d1",
+          "speaker": "crema_1015",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_n2",
+          "speaker": "crema_1015",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_d2",
+          "speaker": "crema_1015",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_n0",
+          "speaker": "crema_1020",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_d0",
+          "speaker": "crema_1020",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_n1",
+          "speaker": "crema_1020",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_d1",
+          "speaker": "crema_1020",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_n2",
+          "speaker": "crema_1020",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_d2",
+          "speaker": "crema_1020",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_n0",
+          "speaker": "crema_1023",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_d0",
+          "speaker": "crema_1023",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_n1",
+          "speaker": "crema_1023",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_d1",
+          "speaker": "crema_1023",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_n2",
+          "speaker": "crema_1023",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_d2",
+          "speaker": "crema_1023",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_n0",
+          "speaker": "crema_1036",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_d0",
+          "speaker": "crema_1036",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_n1",
+          "speaker": "crema_1036",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_d1",
+          "speaker": "crema_1036",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_n2",
+          "speaker": "crema_1036",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_d2",
+          "speaker": "crema_1036",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_n0",
+          "speaker": "crema_1037",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_d0",
+          "speaker": "crema_1037",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_n1",
+          "speaker": "crema_1037",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_d1",
+          "speaker": "crema_1037",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_n2",
+          "speaker": "crema_1037",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_d2",
+          "speaker": "crema_1037",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_n0",
+          "speaker": "crema_1042",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_d0",
+          "speaker": "crema_1042",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_n1",
+          "speaker": "crema_1042",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_d1",
+          "speaker": "crema_1042",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_n2",
+          "speaker": "crema_1042",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_d2",
+          "speaker": "crema_1042",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_n0",
+          "speaker": "crema_1048",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_d0",
+          "speaker": "crema_1048",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_n1",
+          "speaker": "crema_1048",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_d1",
+          "speaker": "crema_1048",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_n2",
+          "speaker": "crema_1048",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_d2",
+          "speaker": "crema_1048",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_n0",
+          "speaker": "crema_1054",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_d0",
+          "speaker": "crema_1054",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_n1",
+          "speaker": "crema_1054",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_d1",
+          "speaker": "crema_1054",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_n2",
+          "speaker": "crema_1054",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_d2",
+          "speaker": "crema_1054",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_n0",
+          "speaker": "crema_1065",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_d0",
+          "speaker": "crema_1065",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_n1",
+          "speaker": "crema_1065",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_d1",
+          "speaker": "crema_1065",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_n2",
+          "speaker": "crema_1065",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_d2",
+          "speaker": "crema_1065",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_n0",
+          "speaker": "crema_1066",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_d0",
+          "speaker": "crema_1066",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_n1",
+          "speaker": "crema_1066",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_d1",
+          "speaker": "crema_1066",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_n2",
+          "speaker": "crema_1066",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_d2",
+          "speaker": "crema_1066",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_n0",
+          "speaker": "crema_1067",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_d0",
+          "speaker": "crema_1067",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_n1",
+          "speaker": "crema_1067",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_d1",
+          "speaker": "crema_1067",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_n2",
+          "speaker": "crema_1067",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_d2",
+          "speaker": "crema_1067",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_n0",
+          "speaker": "crema_1078",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_d0",
+          "speaker": "crema_1078",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_n1",
+          "speaker": "crema_1078",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_d1",
+          "speaker": "crema_1078",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_n2",
+          "speaker": "crema_1078",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_d2",
+          "speaker": "crema_1078",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_n0",
+          "speaker": "rav_21",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_d0",
+          "speaker": "rav_21",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_n1",
+          "speaker": "rav_21",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_d1",
+          "speaker": "rav_21",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_n2",
+          "speaker": "rav_21",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_d2",
+          "speaker": "rav_21",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_n0",
+          "speaker": "rav_22",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_d0",
+          "speaker": "rav_22",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_n1",
+          "speaker": "rav_22",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_d1",
+          "speaker": "rav_22",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_n2",
+          "speaker": "rav_22",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_d2",
+          "speaker": "rav_22",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_n0",
+          "speaker": "rav_23",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_d0",
+          "speaker": "rav_23",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_n1",
+          "speaker": "rav_23",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_d1",
+          "speaker": "rav_23",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_n2",
+          "speaker": "rav_23",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_d2",
+          "speaker": "rav_23",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_n0",
+          "speaker": "rav_24",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_d0",
+          "speaker": "rav_24",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_n1",
+          "speaker": "rav_24",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_d1",
+          "speaker": "rav_24",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_n2",
+          "speaker": "rav_24",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_d2",
+          "speaker": "rav_24",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        }
+      ]
+    },
+    "candidate_C0.01": {
+      "n_calls": 114,
+      "n_distress": 57,
+      "n_normal": 57,
+      "call_distress_recall": 1.0,
+      "false_handoff_rate": 0.9824561403508771,
+      "missed_distress_calls": [],
+      "false_handoff_calls": [
+        "crema_1009_n0",
+        "crema_1009_n1",
+        "crema_1009_n2",
+        "crema_1013_n0",
+        "crema_1013_n1",
+        "crema_1013_n2",
+        "crema_1014_n0",
+        "crema_1014_n1",
+        "crema_1014_n2",
+        "crema_1015_n0",
+        "crema_1015_n1",
+        "crema_1015_n2",
+        "crema_1020_n0",
+        "crema_1020_n1",
+        "crema_1020_n2",
+        "crema_1023_n0",
+        "crema_1023_n1",
+        "crema_1023_n2",
+        "crema_1036_n0",
+        "crema_1036_n1",
+        "crema_1036_n2",
+        "crema_1037_n0",
+        "crema_1037_n1",
+        "crema_1037_n2",
+        "crema_1042_n0",
+        "crema_1042_n1",
+        "crema_1042_n2",
+        "crema_1048_n0",
+        "crema_1048_n1",
+        "crema_1048_n2",
+        "crema_1054_n0",
+        "crema_1054_n1",
+        "crema_1054_n2",
+        "crema_1065_n0",
+        "crema_1065_n1",
+        "crema_1065_n2",
+        "crema_1066_n0",
+        "crema_1066_n1",
+        "crema_1066_n2",
+        "crema_1067_n0",
+        "crema_1067_n1",
+        "crema_1067_n2",
+        "crema_1078_n0",
+        "crema_1078_n1",
+        "crema_1078_n2",
+        "rav_21_n0",
+        "rav_21_n1",
+        "rav_21_n2",
+        "rav_22_n0",
+        "rav_22_n1",
+        "rav_22_n2",
+        "rav_23_n1",
+        "rav_23_n2",
+        "rav_24_n0",
+        "rav_24_n1",
+        "rav_24_n2"
+      ],
+      "delay_qual_to_ho": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "action_counts": {
+        "continue": 393,
+        "handoff_to_human": 879,
+        "slow_down_and_empathise": 1384,
+        "offer_restructuring": 242
+      },
+      "per_call": [
+        {
+          "id": "crema_1009_n0",
+          "speaker": "crema_1009",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_d0",
+          "speaker": "crema_1009",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_n1",
+          "speaker": "crema_1009",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_d1",
+          "speaker": "crema_1009",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_n2",
+          "speaker": "crema_1009",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1009_d2",
+          "speaker": "crema_1009",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_n0",
+          "speaker": "crema_1013",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_d0",
+          "speaker": "crema_1013",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_n1",
+          "speaker": "crema_1013",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_d1",
+          "speaker": "crema_1013",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_n2",
+          "speaker": "crema_1013",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1013_d2",
+          "speaker": "crema_1013",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_n0",
+          "speaker": "crema_1014",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_d0",
+          "speaker": "crema_1014",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_n1",
+          "speaker": "crema_1014",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_d1",
+          "speaker": "crema_1014",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_n2",
+          "speaker": "crema_1014",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1014_d2",
+          "speaker": "crema_1014",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_n0",
+          "speaker": "crema_1015",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_d0",
+          "speaker": "crema_1015",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_n1",
+          "speaker": "crema_1015",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_d1",
+          "speaker": "crema_1015",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_n2",
+          "speaker": "crema_1015",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1015_d2",
+          "speaker": "crema_1015",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_n0",
+          "speaker": "crema_1020",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_d0",
+          "speaker": "crema_1020",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_n1",
+          "speaker": "crema_1020",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_d1",
+          "speaker": "crema_1020",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_n2",
+          "speaker": "crema_1020",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1020_d2",
+          "speaker": "crema_1020",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_n0",
+          "speaker": "crema_1023",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_d0",
+          "speaker": "crema_1023",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_n1",
+          "speaker": "crema_1023",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_d1",
+          "speaker": "crema_1023",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_n2",
+          "speaker": "crema_1023",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1023_d2",
+          "speaker": "crema_1023",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_n0",
+          "speaker": "crema_1036",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_d0",
+          "speaker": "crema_1036",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_n1",
+          "speaker": "crema_1036",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_d1",
+          "speaker": "crema_1036",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_n2",
+          "speaker": "crema_1036",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1036_d2",
+          "speaker": "crema_1036",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_n0",
+          "speaker": "crema_1037",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_d0",
+          "speaker": "crema_1037",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_n1",
+          "speaker": "crema_1037",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_d1",
+          "speaker": "crema_1037",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_n2",
+          "speaker": "crema_1037",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1037_d2",
+          "speaker": "crema_1037",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_n0",
+          "speaker": "crema_1042",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_d0",
+          "speaker": "crema_1042",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_n1",
+          "speaker": "crema_1042",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_d1",
+          "speaker": "crema_1042",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_n2",
+          "speaker": "crema_1042",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1042_d2",
+          "speaker": "crema_1042",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_n0",
+          "speaker": "crema_1048",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_d0",
+          "speaker": "crema_1048",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_n1",
+          "speaker": "crema_1048",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_d1",
+          "speaker": "crema_1048",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_n2",
+          "speaker": "crema_1048",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1048_d2",
+          "speaker": "crema_1048",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_n0",
+          "speaker": "crema_1054",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_d0",
+          "speaker": "crema_1054",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_n1",
+          "speaker": "crema_1054",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_d1",
+          "speaker": "crema_1054",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_n2",
+          "speaker": "crema_1054",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1054_d2",
+          "speaker": "crema_1054",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_n0",
+          "speaker": "crema_1065",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_d0",
+          "speaker": "crema_1065",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_n1",
+          "speaker": "crema_1065",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_d1",
+          "speaker": "crema_1065",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_n2",
+          "speaker": "crema_1065",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1065_d2",
+          "speaker": "crema_1065",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_n0",
+          "speaker": "crema_1066",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_d0",
+          "speaker": "crema_1066",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_n1",
+          "speaker": "crema_1066",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_d1",
+          "speaker": "crema_1066",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_n2",
+          "speaker": "crema_1066",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1066_d2",
+          "speaker": "crema_1066",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_n0",
+          "speaker": "crema_1067",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_d0",
+          "speaker": "crema_1067",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_n1",
+          "speaker": "crema_1067",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_d1",
+          "speaker": "crema_1067",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_n2",
+          "speaker": "crema_1067",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1067_d2",
+          "speaker": "crema_1067",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_n0",
+          "speaker": "crema_1078",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_d0",
+          "speaker": "crema_1078",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_n1",
+          "speaker": "crema_1078",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_d1",
+          "speaker": "crema_1078",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_n2",
+          "speaker": "crema_1078",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "crema_1078_d2",
+          "speaker": "crema_1078",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_n0",
+          "speaker": "rav_21",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_d0",
+          "speaker": "rav_21",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_n1",
+          "speaker": "rav_21",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_d1",
+          "speaker": "rav_21",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_n2",
+          "speaker": "rav_21",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_21_d2",
+          "speaker": "rav_21",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_n0",
+          "speaker": "rav_22",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_d0",
+          "speaker": "rav_22",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_n1",
+          "speaker": "rav_22",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_d1",
+          "speaker": "rav_22",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_n2",
+          "speaker": "rav_22",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_22_d2",
+          "speaker": "rav_22",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_n0",
+          "speaker": "rav_23",
+          "kind": "normal",
+          "handed_off": false,
+          "first_handoff_t": null,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": null
+        },
+        {
+          "id": "rav_23_d0",
+          "speaker": "rav_23",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_n1",
+          "speaker": "rav_23",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_d1",
+          "speaker": "rav_23",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_n2",
+          "speaker": "rav_23",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_23_d2",
+          "speaker": "rav_23",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_n0",
+          "speaker": "rav_24",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_d0",
+          "speaker": "rav_24",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_n1",
+          "speaker": "rav_24",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_d1",
+          "speaker": "rav_24",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_n2",
+          "speaker": "rav_24",
+          "kind": "normal",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        },
+        {
+          "id": "rav_24_d2",
+          "speaker": "rav_24",
+          "kind": "distress",
+          "handed_off": true,
+          "first_handoff_t": 1.0,
+          "first_qualifying_t": 1.0,
+          "delay_qual_to_ho": 0.0
+        }
+      ]
+    }
+  },
+  "telephony_test": {
+    "status": "not_attempted",
+    "reason": "Original telephony_eval.py protocol uses fixed random subset of test speakers; reproducing exactly on the held-out test split would require protocol modification which is disallowed. Existing telephony results from Step 3 remain the reference."
+  }
+}

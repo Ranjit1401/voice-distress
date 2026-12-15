@@ -1,0 +1,331 @@
+{
+  "n_annotation_rows": 50,
+  "n_valid_annotations": 50,
+  "rejected_rows": {},
+  "annotators": 1,
+  "dimensional": {
+    "arousal": {
+      "n": 50,
+      "CCC": 0.2574,
+      "CCC_ci": {
+        "ci95": [
+          0.08284367615583552,
+          0.40870644457879174
+        ],
+        "n_boot_valid": 2000
+      },
+      "pearson_r": 0.4258,
+      "pearson_ci": {
+        "ci95": [
+          0.16450734818348767,
+          0.6438770714315804
+        ],
+        "n_boot_valid": 2000
+      },
+      "MAE": 0.5297,
+      "human_mean_sd": [
+        0.061,
+        0.5874
+      ],
+      "model_mean_sd": [
+        0.4572,
+        0.3068
+      ]
+    },
+    "valence": {
+      "n": 50,
+      "CCC": -0.0841,
+      "CCC_ci": {
+        "ci95": [
+          -0.2795788407526319,
+          0.13018083577252895
+        ],
+        "n_boot_valid": 2000
+      },
+      "pearson_r": -0.1077,
+      "pearson_ci": {
+        "ci95": [
+          -0.3641541805919828,
+          0.15666212103138571
+        ],
+        "n_boot_valid": 2000
+      },
+      "MAE": 0.6439,
+      "human_mean_sd": [
+        -0.2566,
+        0.4732
+      ],
+      "model_mean_sd": [
+        0.0934,
+        0.4615
+      ]
+    }
+  },
+  "six_state": {
+    "n": 48,
+    "excluded": {
+      "evasive": 2
+    },
+    "UAR": 0.1257,
+    "UAR_ci": {
+      "ci95": [
+        0.04893037518037517,
+        0.21488896520146514
+      ],
+      "n_boot_valid": 2000
+    },
+    "UAR_classes": [
+      "angry",
+      "calm",
+      "cooperative",
+      "distressed",
+      "resigned",
+      "stressed"
+    ],
+    "accuracy": 0.1458,
+    "cohen_kappa": -0.0336,
+    "chance_UAR": 0.1667,
+    "per_class": {
+      "angry": {
+        "support": 7,
+        "recall": 0.0,
+        "predicted": 0
+      },
+      "calm": {
+        "support": 9,
+        "recall": 0.4444,
+        "predicted": 24
+      },
+      "cooperative": {
+        "support": 14,
+        "recall": 0.1429,
+        "predicted": 7
+      },
+      "distressed": {
+        "support": 5,
+        "recall": 0.0,
+        "predicted": 16
+      },
+      "resigned": {
+        "support": 6,
+        "recall": 0.1667,
+        "predicted": 1
+      },
+      "stressed": {
+        "support": 7,
+        "recall": 0.0,
+        "predicted": 0
+      }
+    },
+    "confusion_matrix": {
+      "labels_rows_human_cols_model": [
+        "angry",
+        "calm",
+        "cooperative",
+        "distressed",
+        "resigned",
+        "stressed"
+      ],
+      "matrix": [
+        [
+          0,
+          2,
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          2,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    "model_predictions_on_excluded": {
+      "calm": 1,
+      "resigned": 1
+    }
+  },
+  "distress": {
+    "threshold": 0.5908,
+    "score_definition": "P(distressed)+P(resigned)",
+    "vs_perceived_distress": {
+      "recall": 0.2727272727272727,
+      "FAR": 0.4117647058823529,
+      "precision": 0.5625,
+      "accuracy": 0.38,
+      "confusion": {
+        "TP": 9,
+        "FP": 7,
+        "TN": 10,
+        "FN": 24
+      },
+      "n_positive": 33,
+      "n_negative": 17,
+      "n": 50,
+      "excluded_uncertain": 0,
+      "recall_ci": {
+        "ci95": [
+          0.12121212121212122,
+          0.43243243243243246
+        ],
+        "n_boot_valid": 2000
+      },
+      "FAR_ci": {
+        "ci95": [
+          0.18168449197860964,
+          0.6666666666666666
+        ],
+        "n_boot_valid": 2000
+      }
+    },
+    "vs_human_state_distressed_or_resigned": {
+      "recall": 0.09090909090909091,
+      "FAR": 0.38461538461538464,
+      "precision": 0.0625,
+      "accuracy": 0.5,
+      "confusion": {
+        "TP": 1,
+        "FP": 15,
+        "TN": 24,
+        "FN": 10
+      },
+      "n_positive": 11,
+      "n_negative": 39,
+      "n": 50,
+      "recall_ci": {
+        "ci95": [
+          0.0,
+          0.3
+        ],
+        "n_boot_valid": 2000
+      },
+      "FAR_ci": {
+        "ci95": [
+          0.23910455486542445,
+          0.5365853658536586
+        ],
+        "n_boot_valid": 2000
+      }
+    },
+    "score_mean_by_perceived": {
+      "yes": 0.3022,
+      "no": 0.4242
+    },
+    "label_consistency_perceived_yes_but_state_not_distress_class": 22
+  },
+  "by_language": {
+    "EN": {
+      "n": 23,
+      "n_six_state": 22,
+      "UAR": 0.0889,
+      "CCC_arousal": 0.2905
+    },
+    "HI": {
+      "n": 27,
+      "n_six_state": 26,
+      "UAR": 0.1204,
+      "CCC_arousal": 0.2497
+    }
+  },
+  "human_label_distribution": {
+    "state": {
+      "distressed": 5,
+      "cooperative": 14,
+      "stressed": 7,
+      "angry": 7,
+      "calm": 9,
+      "resigned": 6,
+      "evasive": 2
+    },
+    "perceived_distress": {
+      "yes": 33,
+      "no": 17
+    },
+    "language": {
+      "HI": 27,
+      "EN": 23
+    }
+  },
+  "model_state_distribution": {
+    "calm": 25,
+    "cooperative": 7,
+    "distressed": 16,
+    "resigned": 2
+  },
+  "provenance": {
+    "run_utc": "2026-12-14T16:03:13+00:00",
+    "inference_only": true,
+    "no_training_refit_calibration_tuning": true,
+    "wavlm": "microsoft/wavlm-base-plus",
+    "preprocessing": "src.audio_utils.load_audio + trim_silence(top_db=30), keep trim if >=0.3 s, cap 6 s, 13-layer mean-pool (= extract_wavlm.py)",
+    "layers": {
+      "arousal": "layer_07",
+      "valence": "avg_3_9",
+      "state": "avg_3_9"
+    },
+    "state_head_C": 0.1,
+    "distress_threshold": 0.5908,
+    "head_sha256": {
+      "arousal": "5a67f70f567044c30f63e19fcf3543e30324f3fac6c7c39774ad58c60f21e768",
+      "valence": "94aa17ee77247e1320295ebb3e820696dd157547b5368fc540bafd73cfb3e033",
+      "state": "1823e53b6ae137788a7f6e984910e9586d9b44fd1bf120055eaa0c8fda154e5f"
+    },
+    "feature_parity_vs_feat_wavlm_npy": {
+      "n_clips": 6,
+      "datasets": {
+        "ravdess": 1,
+        "cremad": 5
+      },
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    "annotations_sha256_before": "cdf90ea2d6587965e872887458880ab08503d3c78f31908f318a393efbd0ea54",
+    "annotations_sha256_after": "cdf90ea2d6587965e872887458880ab08503d3c78f31908f318a393efbd0ea54",
+    "annotations_unchanged": true,
+    "bootstrap": "clip-level percentile, B=2000, seed=42",
+    "reference_step7_test": {
+      "UAR": 0.7394,
+      "CCC_arousal": 0.6873,
+      "CCC_valence": 0.6631,
+      "distress_recall": 0.768,
+      "distress_FAR": 0.094
+    }
+  }
+}

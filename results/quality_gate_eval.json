@@ -1,0 +1,89 @@
+{
+  "split": "test",
+  "calls": 158,
+  "speakers": 19,
+  "call_seconds_total": 4592.5,
+  "thresholds": {
+    "SNR_MIN_DB": 12.0,
+    "CLIP_MAX_RATIO": 0.018,
+    "CLIP_LEVEL": 0.99,
+    "QUALITY_BAD_K": 3
+  },
+  "snr_percentiles_p1_p5_p50_p95": {
+    "clean": [
+      10.17,
+      18.45,
+      90.02,
+      105.02
+    ],
+    "noise20dB": [
+      5.05,
+      8.76,
+      20.34,
+      30.62
+    ],
+    "noise10dB": [
+      1.27,
+      2.53,
+      11.11,
+      20.99
+    ],
+    "noise5dB": [
+      0.96,
+      1.26,
+      7.02,
+      16.16
+    ]
+  },
+  "gate": {
+    "clean": {
+      "speech_updates": 4078,
+      "pct_updates_flagged": 1.765571358509073,
+      "pct_updates_clip_flagged": 0.0,
+      "calls": 158,
+      "pct_calls_handed_off": 0.0
+    },
+    "noise20dB": {
+      "speech_updates": 4143,
+      "pct_updates_flagged": 12.961622013034033,
+      "pct_updates_clip_flagged": 0.0,
+      "calls": 158,
+      "pct_calls_handed_off": 34.81012658227848
+    },
+    "noise10dB": {
+      "speech_updates": 4422,
+      "pct_updates_flagged": 54.22885572139303,
+      "pct_updates_clip_flagged": 0.0,
+      "calls": 158,
+      "pct_calls_handed_off": 85.44303797468355
+    },
+    "noise5dB": {
+      "speech_updates": 4476,
+      "pct_updates_flagged": 79.28954423592494,
+      "pct_updates_clip_flagged": 0.0,
+      "calls": 158,
+      "pct_calls_handed_off": 99.36708860759494
+    }
+  },
+  "assess_ms_per_update": 0.229,
+  "latency_calls": 20,
+  "latency": {
+    "gate_off": {
+      "updates": 557,
+      "updates_with_quality_field": 0,
+      "mean_ms": 156.4,
+      "p50_ms": 163.1,
+      "p95_ms": 204.2,
+      "max_ms": 238.4
+    },
+    "gate_on": {
+      "updates": 557,
+      "updates_with_quality_field": 557,
+      "mean_ms": 157.8,
+      "p50_ms": 165.0,
+      "p95_ms": 202.2,
+      "max_ms": 307.3
+    }
+  },
+  "runtime_s": 201.9
+}
